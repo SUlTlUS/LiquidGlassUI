@@ -121,15 +121,18 @@ class MeloXTabBarTest {
         assertEquals(9f, search.translationY, 1e-4f)
     }
 
-    @Test fun lensScaleGrowsBy16dpAndAppliesJellyAspectDeformation() {
-        val density = 2f
-        val (restSx, restSy) = tabBarLensScale(100f, 50f, lift = 0f, jelly = 0f, density = density)
+    @Test fun dropletScaleUsesNativePressedScaleAndVelocityStretch() {
+        val (restSx, restSy) = tabBarDropletScale(baseScaleX = 1f, baseScaleY = 1f, velocity = 0f)
         assertEquals(1f, restSx, 1e-5f)
         assertEquals(1f, restSy, 1e-5f)
 
-        val (liftedSx, liftedSy) = tabBarLensScale(100f, 50f, lift = 1f, jelly = 0.1f, density = density)
-        assertEquals((100f + 32f) / 100f * 1.1f, liftedSx, 1e-4f)
-        assertEquals((50f + 32f) / 50f * (1f - 0.14f), liftedSy, 1e-4f)
+        val (movingSx, movingSy) = tabBarDropletScale(
+            baseScaleX = TAB_BAR_DROPLET_PRESSED_SCALE,
+            baseScaleY = TAB_BAR_DROPLET_PRESSED_SCALE,
+            velocity = 2f,
+        )
+        assertEquals(TAB_BAR_DROPLET_PRESSED_SCALE / (1f - 0.15f), movingSx, 1e-4f)
+        assertEquals(TAB_BAR_DROPLET_PRESSED_SCALE * (1f - 0.05f), movingSy, 1e-4f)
     }
 
     @Test fun fusionBlendMatchesFlutterFormula() {
@@ -139,13 +142,15 @@ class MeloXTabBarTest {
         assertEquals(12f, tabBarFusionBlendDp(0.5f, 0.25f), 1e-5f)
     }
 
-    @Test fun dockMotionDropsPromptlyWithNativeSpringsAndCommitsOnDrag() {
+    @Test fun dockMotionUsesOriginalDampedDragSpringsAndCommitsOnDrag() {
         val tabs = listOf(AppTab.Home, AppTab.Explore, AppTab.Library, AppTab.Settings)
         val motion = TabBarDockMotion(initialIndex = 0, count = tabs.size)
         motion.press(localX = 40f, position = 0f, hasSelection = true)
         assertEquals(0, motion.pressedIndex)
+        assertEquals(TAB_BAR_DROPLET_PRESSED_SCALE, motion.scaleX.target, 1e-5f)
+        assertEquals(TAB_BAR_DROPLET_PRESSED_SCALE, motion.scaleY.target, 1e-5f)
 
-        // Quick tap on the already-selected tab drops lift immediately on release without waiting for 0.975.
+        // Quick tap on the already-selected tab drops lift and scale back to rest immediately on release.
         repeat(2) { motion.advance(1f / 60f) }
         val quickTap = motion.release(
             commit = true,
@@ -159,8 +164,12 @@ class MeloXTabBarTest {
         )
         assertNull(quickTap.commitIndex)
         assertEquals(0f, motion.lift.target, 1e-5f)
-        repeat(30) { motion.advance(1f / 60f) }
+        assertEquals(1f, motion.scaleX.target, 1e-5f)
+        assertEquals(1f, motion.scaleY.target, 1e-5f)
+        repeat(60) { motion.advance(1f / 60f) }
         assertEquals(0f, motion.lift.value, 1e-3f)
+        assertEquals(1f, motion.scaleX.value, 1e-2f)
+        assertEquals(1f, motion.scaleY.value, 1e-2f)
 
         // Press and drag across tabs.
         motion.press(localX = 40f, position = 0f, hasSelection = true)
@@ -174,7 +183,9 @@ class MeloXTabBarTest {
         assertTrue(motion.stretch.target > 0f)
 
         repeat(4) { motion.advance(1f / 60f) }
-        assertTrue(abs(motion.jelly.value) > 0.001f)
+        assertTrue(abs(motion.velocity.value) > 0.01f)
+        assertTrue(motion.scaleX.value > 1f)
+        assertTrue(motion.scaleY.value > 1f)
 
         val release = motion.release(
             commit = true,
@@ -190,8 +201,11 @@ class MeloXTabBarTest {
         assertFalse(release.flingChanged)
         assertNull(motion.pressedIndex)
 
-        repeat(60) { motion.advance(1f / 60f) }
+        repeat(90) { motion.advance(1f / 60f) }
         assertEquals(0f, motion.lift.value, 1e-3f)
+        assertEquals(1f, motion.scaleX.value, 1e-2f)
+        assertEquals(1f, motion.scaleY.value, 1e-2f)
+        assertEquals(0f, motion.velocity.value, 1e-2f)
         assertEquals(2f, motion.lens.value, 1e-2f)
         assertEquals(0f, motion.stretch.value, 1e-2f)
     }

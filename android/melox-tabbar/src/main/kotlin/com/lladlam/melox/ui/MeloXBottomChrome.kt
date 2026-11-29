@@ -940,15 +940,13 @@ internal fun MeloXBottomChrome(
                             panelBackdrop = tabsBackdrop,
                             pressProgress = lensLift,
                             layerBlock = {
-                                val (sx, sy) = tabBarLensScale(
-                                    baseWidthPx = size.width,
-                                    baseHeightPx = size.height,
-                                    lift = safeProgress(dockMotion.lift.value),
-                                    jelly = dockMotion.jelly.value,
-                                    density = density.density,
+                                val (sx, sy) = tabBarDropletScale(
+                                    baseScaleX = dockMotion.scaleX.value,
+                                    baseScaleY = dockMotion.scaleY.value,
+                                    velocity = dockMotion.velocity.value,
                                 )
-                                scaleX = sx * navTransform.scaleX
-                                scaleY = sy * navTransform.scaleY
+                                scaleX = sx
+                                scaleY = sy
                             },
                         )
                         .height(dropletHeight)
@@ -1312,20 +1310,16 @@ internal fun tabBarSearchTransform(
     )
 }
 
-internal fun tabBarLensScale(
-    baseWidthPx: Float,
-    baseHeightPx: Float,
-    lift: Float,
-    jelly: Float,
-    density: Float,
+internal const val TAB_BAR_DROPLET_PRESSED_SCALE = 78f / 56f
+
+internal fun tabBarDropletScale(
+    baseScaleX: Float,
+    baseScaleY: Float,
+    velocity: Float,
 ): Pair<Float, Float> {
-    val p = safeProgress(lift)
-    val growthPx = 16f * density * p
-    val w = baseWidthPx.coerceAtLeast(1f)
-    val h = baseHeightPx.coerceAtLeast(1f)
-    val j = jelly.finiteOrZero().coerceIn(-0.25f, 0.3f)
-    val sx = ((w + growthPx) / w * (1f + j)).coerceAtLeast(0.5f)
-    val sy = ((h + growthPx) / h * (1f - j * 1.4f)).coerceAtLeast(0.5f)
+    val v = velocity.finiteOrZero() / 10f
+    val sx = (baseScaleX.finiteOrZero() / (1f - (v * 0.75f).coerceIn(-0.2f, 0.2f))).coerceAtLeast(0.5f)
+    val sy = (baseScaleY.finiteOrZero() * (1f - (v * 0.25f).coerceIn(-0.2f, 0.2f))).coerceAtLeast(0.5f)
     return sx to sy
 }
 
@@ -1422,11 +1416,13 @@ internal class TabBarRetargetSpring(initial: Float = 0f, private val rest: Float
 internal class TabBarDockMotion(initialIndex: Int, val count: Int) {
     val lens = TabBarRetargetSpring(initialIndex.coerceIn(0, (count - 1).coerceAtLeast(0)).toFloat())
     val lift = TabBarRetargetSpring()
+    val scaleX = TabBarRetargetSpring(initial = 1f)
+    val scaleY = TabBarRetargetSpring(initial = 1f)
+    val velocity = TabBarRetargetSpring(rest = 0.01f)
     val swell = TabBarRetargetSpring()
     val stretch = TabBarRetargetSpring()
-    val jelly = TabBarRetargetSpring(rest = 0.003f)
 
-    private val channels = listOf(lens, lift, swell, stretch, jelly)
+    private val channels = listOf(lens, lift, scaleX, scaleY, velocity, swell, stretch)
     var pressedIndex: Int? by mutableStateOf(null)
         private set
     var dragging: Boolean = false
@@ -1435,12 +1431,14 @@ internal class TabBarDockMotion(initialIndex: Int, val count: Int) {
     private var pressX = 0f
     private var dropping = false
 
-    // Restore original Android native DampedDragState & InteractiveHighlight spring specs.
+    // Original Android native DampedDragState & InteractiveHighlight spring specs.
     private val travelSpec = spring<Float>(dampingRatio = 1f, stiffness = 1000f, visibilityThreshold = 0.001f)
     private val bouncyReturnSpec = spring<Float>(dampingRatio = 0.6f, stiffness = 380f, visibilityThreshold = 0.001f)
     private val liftSpec = spring<Float>(dampingRatio = 1f, stiffness = 1000f, visibilityThreshold = 0.001f)
+    private val scaleXSpec = spring<Float>(dampingRatio = 0.6f, stiffness = 250f, visibilityThreshold = 0.001f)
+    private val scaleYSpec = spring<Float>(dampingRatio = 0.7f, stiffness = 250f, visibilityThreshold = 0.001f)
+    private val velocitySpec = spring<Float>(dampingRatio = 0.5f, stiffness = 300f, visibilityThreshold = 0.01f)
     private val followSpec = spring<Float>(dampingRatio = 1f, stiffness = 1000f, visibilityThreshold = 0.001f)
-    private val jellySpec = spring<Float>(dampingRatio = 0.5f, stiffness = 300f, visibilityThreshold = 0.003f)
     private val pressSpec = spring<Float>(dampingRatio = 0.5f, stiffness = 300f, visibilityThreshold = 0.001f)
     private val trackSpec = spring<Float>(dampingRatio = 1f, stiffness = 1000f, visibilityThreshold = 0.001f)
 
@@ -1452,7 +1450,21 @@ internal class TabBarDockMotion(initialIndex: Int, val count: Int) {
         if (selected == clamped && !bouncy) return
         selected = clamped
         if (pressedIndex == null) {
-            lens.springTo(clamped.toFloat(), if (bouncy) bouncyReturnSpec else travelSpec)
+            if (bouncy) {
+                lens.springTo(clamped.toFloat(), bouncyReturnSpec)
+                velocity.springTo(0f, velocitySpec)
+            } else {
+                val alreadyMovingThere = dropping && abs(lens.target - clamped.toFloat()) <= 0.001f
+                if (!alreadyMovingThere) {
+                    dropping = true
+                    lift.springTo(1f, liftSpec)
+                    scaleX.springTo(TAB_BAR_DROPLET_PRESSED_SCALE, scaleXSpec)
+                    scaleY.springTo(TAB_BAR_DROPLET_PRESSED_SCALE, scaleYSpec)
+                    lens.springTo(clamped.toFloat(), travelSpec)
+                    velocity.springTo(0f, velocitySpec)
+                    dropLift()
+                }
+            }
         }
     }
 
@@ -1467,6 +1479,8 @@ internal class TabBarDockMotion(initialIndex: Int, val count: Int) {
         }
         swell.springTo(1f, pressSpec)
         lift.springTo(1f, liftSpec)
+        scaleX.springTo(TAB_BAR_DROPLET_PRESSED_SCALE, scaleXSpec)
+        scaleY.springTo(TAB_BAR_DROPLET_PRESSED_SCALE, scaleYSpec)
         lens.springTo(index.toFloat(), travelSpec)
     }
 
@@ -1516,6 +1530,7 @@ internal class TabBarDockMotion(initialIndex: Int, val count: Int) {
         val safeSelected = selectedIndex.coerceIn(0, (count - 1).coerceAtLeast(0))
         val restIndex = if (commit && !isAction) flingTarget else safeSelected
         lens.springTo(restIndex.toFloat(), travelSpec)
+        velocity.springTo(0f, velocitySpec)
         stretch.springTo(0f, pressSpec)
         swell.springTo(0f, pressSpec)
         dropLift()
@@ -1533,6 +1548,7 @@ internal class TabBarDockMotion(initialIndex: Int, val count: Int) {
         dropping = true
         val safeSelected = selectedIndex.coerceIn(0, (count - 1).coerceAtLeast(0))
         lens.springTo(safeSelected.toFloat(), travelSpec)
+        velocity.springTo(0f, velocitySpec)
         stretch.springTo(0f, pressSpec)
         swell.springTo(0f, pressSpec)
         dropLift()
@@ -1543,15 +1559,16 @@ internal class TabBarDockMotion(initialIndex: Int, val count: Int) {
         if (dropping && pressedIndex == null && abs(lens.target - lens.value) <= threshold) {
             dropping = false
             lift.springTo(0f, liftSpec)
+            scaleX.springTo(1f, scaleXSpec)
+            scaleY.springTo(1f, scaleYSpec)
         }
     }
 
     fun advance(seconds: Float) {
         lens.advance(seconds)
-        fun saturate(v: Float): Float = (1.0 - 2.0 / (exp(2.0 * v) + 1.0)).toFloat()
-        val braking = maxOf(0f, -lens.acceleration * sign(lens.velocity))
-        val jellyTarget = 0.2f * saturate(abs(lens.velocity) / 3f) - 0.15f * saturate(braking / 25f)
-        if (jellyTarget != jelly.target) jelly.springTo(jellyTarget, jellySpec)
+        val span = (count - 1).coerceAtLeast(1).toFloat()
+        val velocityTarget = if (dragging) (lens.velocity / span).finiteOrZero() else 0f
+        if (velocityTarget != velocity.target) velocity.springTo(velocityTarget, velocitySpec)
         for (channel in channels) if (channel !== lens) channel.advance(seconds)
         dropLift()
     }
