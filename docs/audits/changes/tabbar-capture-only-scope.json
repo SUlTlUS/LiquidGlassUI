@@ -1,0 +1,57 @@
+{
+  "date": "2026-11-29",
+  "authorization": "User corrected the scope: only the sampled view inside the pressed upper capsule was originally wrong; avoid adding complexity or rewriting the visible dock.",
+  "scope": "Withdraw the draw-node mask recorder and the proposed full visible-material rewrite. Preserve visible nav/search bodies, fusion, shadows and input. Only align nav/search hidden reference geometry and glyph position in the same vertical capture frame.",
+  "files": [
+    {
+      "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/TabBarFusion.kt",
+      "beforeSha256": "59e7bb477c47767e7d3feccb105299575964a555247645dd7685f7b250e35234",
+      "mergedSha256": "54141e45751e4f8cf47cd7a4046f2330da4ae52042b5b4224155fd5cdc670d7e"
+    },
+    {
+      "path": "android/liquidglass-ios27/src/test/java/dev/liquidglass/TabBarDragAndFusionTest.kt",
+      "beforeSha256": "48cced2f8a1500d2c0029a12b2b08c799f2a2ab9d184d904a165cdf92d771db0",
+      "mergedSha256": "032d79c59c0f35a64dd906ed48cfd074115fccbc0015e5a4545f4fb3e9a2a5be"
+    },
+    {
+      "path": "android/melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/GlassNavigationStyle.kt",
+      "beforeSha256": "c35e6b1c122695f679fbcb70db5b8d7770ec29f17c35ea86a2f48905b4a2d9dd",
+      "mergedSha256": "da46b058a17f53dd692ccb0d4a65c5b6fa7b9c5bb7de12cb6213d5072f16ffc2"
+    },
+    {
+      "path": "android/melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/MeloXBottomChrome.kt",
+      "beforeSha256": "cff82c37992dfc553f0dbf8b2be2a2cd91eb338e04628fcd87053b910268fcfd",
+      "mergedSha256": "9823587dac177f4075d0ea35e41c4e338c6b0c16acf8099b24d2ae601678b836"
+    }
+  ],
+  "validation": {
+    "focusedTests": "7/7 passed",
+    "fullIos27Tests": {
+      "tests": 386,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0
+    },
+    "existingFailures": [
+      "dev.liquidglass.GooGeometrySlotsTest.pairFallbackNeverAppendsAnIntersectingBridge",
+      "dev.liquidglass.PopupPresentationTest.popupUsesTheMenuSurfaceAndCornerScheduleInsteadOfASeparateRim"
+    ],
+    "passed": [
+      ":sample:assembleDebug",
+      ":verifyLiquidGlassSpec",
+      ":liquidglass:testDebugUnitTest",
+      ":liquidglass-ios27:lintDebug",
+      ":verifyDebugArtifacts",
+      "packageLibrary",
+      "verify-extraction.mjs",
+      "generate-ios27-tokens.mjs --check",
+      "verify-ios27-merge.mjs",
+      "native-examples.test.mjs (4/4)",
+      "archived sample APK v2 signature verification"
+    ],
+    "scopeCheck": "Visible chrome before L2 and after L2 is byte-equivalent to the pre-turn snapshot; wrapper APIs unchanged. Previous mask recorder withdrawn.",
+    "sampleApk": "C:\\IDE\\Android\\liquidglass_sketch\\dist\\releases\\2.1.4\\capture-only\\sample-debug.apk",
+    "sampleApkSha256": "2dfb6cb564d375c64a9eb2fa9d6069c4a1615d5c6de626f91bf1dc898ffeb419",
+    "deviceAcceptance": "No installation or visual verification. Consumer apps must rebuild against the refreshed local Maven 2.1.4 artifacts."
+  }
+}

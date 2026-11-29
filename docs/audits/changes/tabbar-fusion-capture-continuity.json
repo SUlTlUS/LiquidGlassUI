@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-29",
+  "authorization": "User reported broken highlight joins in the sampled nav/search fusion and provided left-overdrag clipping and right-fusion screenshots.",
+  "reason": "Record one hidden union material and highlight in dock coordinates, retain the droplet-height reference and live transforms, remove visible search/bridge sampling and narrow capture cutouts.",
+  "files": [
+    {
+      "path": "android/melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/GlassNavigationStyle.kt",
+      "beforeSha256": "a6d9f84b75a3e867a6e3a08d50320921ed5b1f9b5fac01e2a0692e69122894c4",
+      "mergedSha256": "c35e6b1c122695f679fbcb70db5b8d7770ec29f17c35ea86a2f48905b4a2d9dd"
+    },
+    {
+      "path": "android/melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/MeloXBottomChrome.kt",
+      "beforeSha256": "c98fa81ee8183a1cd7e3d664fad30c30810a0511d9fca96dadca6817e46132e6",
+      "mergedSha256": "cff82c37992dfc553f0dbf8b2be2a2cd91eb338e04628fcd87053b910268fcfd"
+    },
+    {
+      "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassTabBar.kt",
+      "beforeSha256": "4dfc8f65c5076448691f4f9dc39031f5b55b6da225635ad7f7123c05c876e73c",
+      "mergedSha256": "f02dd9b76b2fca96f1202d2c5a85c75027dbf5ffa4dcead0716816386432cdb0"
+    },
+    {
+      "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/TabBarFusion.kt",
+      "beforeSha256": "e56e1e294e650c8c255495812fa03cb65f212106745a781431177b9b7075c865",
+      "mergedSha256": "54141e45751e4f8cf47cd7a4046f2330da4ae52042b5b4224155fd5cdc670d7e"
+    },
+    {
+      "path": "android/liquidglass-ios27/src/test/java/dev/liquidglass/TabBarDragAndFusionTest.kt",
+      "beforeSha256": "c96912120408b339e9f29b25e477aa12deca78a3da33f574414069be67d8b463",
+      "mergedSha256": "9da3e2caf5ad9f070b5c30dc24f1fd2d80eedbfda51b52b7c9bc91f3a1b8dadf"
+    }
+  ],
+  "validation": {
+    "passed": [
+      ":sample:assembleDebug",
+      ":verifyLiquidGlassSpec",
+      ":verifyDebugArtifacts",
+      "packageLibrary",
+      ":liquidglass-ios27:lintDebug",
+      "verify-extraction.mjs",
+      "generate-ios27-tokens.mjs --check",
+      "verify-ios27-merge.mjs",
+      "native-examples.test.mjs (4/4)"
+    ],
+    "unitTests": {
+      "liquidglass": "67/67",
+      "melox-tabbar": "11/11",
+      "liquidglass-ios27": "383/385",
+      "TabBarDragAndFusionTest": "6/6"
+    },
+    "existingFailures": [
+      "GooGeometrySlotsTest.pairFallbackNeverAppendsAnIntersectingBridge (expects the old contours variable in source)",
+      "PopupPresentationTest.popupUsesTheMenuSurfaceAndCornerScheduleInsteadOfASeparateRim (rejects existing ContentScale.FillBounds)"
+    ],
+    "failureScope": "Both failing tests and both owning source files match HEAD and were not modified by this task.",
+    "consumerBuild": "PASS: ToScreen native testDebugUnitTest (29/29), assembleRelease, assembleDebug, lintVitalRelease; refreshed local 2.1.4 dependencies; archived APK, mapping and v2 signature verification.",
+    "deviceAcceptance": "Not installed or visually verified; user must compare the same left overdrag and right fusion positions.",
+    "consumerApk": "C:\\IDE\\Android\\transfer\\toscreen\\artifacts\\releases\\android\\0.3.10-preview\\ToScreen-0.3.10-preview-fusion-capture-fix.apk",
+    "consumerApkSha256": "fe1f43decb410158e1e2c2ae345e4eadc4b21c78f0e28944acc25adf706c8572"
+  }
+}

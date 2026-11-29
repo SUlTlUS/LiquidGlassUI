@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-06",
+  "authorization": "User reverted the previous broadening change and clarified that the lit segment along the capsule edge is too long",
+  "reason": "Shorten capsule highlight segments with a smooth position mask and continuous light-facing center movement. Preserve the squared light response, line width, light intensity, capsule normals, sensor inputs, material and geometry. Apply to shared 26 navigation/search/player highlights only.",
+  "files": [
+    {
+      "path": "liquidglass/src/main/java/dev/liquidglass/rendering/GyroscopeHighlight.kt",
+      "baselineSha256": "0f6039a54cfeec82ed76c0abf8843ccd03c72262400bdcc20e8aec79e51da053",
+      "mergedSha256": "6c09d9e1b67e8967e37eba7142094b5318c0e56ef0e7a7b98deb89929552b7ff"
+    },
+    {
+      "path": "liquidglass/src/test/java/dev/liquidglass/rendering/GyroscopeHighlightMathTest.kt",
+      "baselineSha256": "09a38bc41b0af412dfadfaaf83921003375b84ebb275aa9c2a8e30f59de3eaec",
+      "mergedSha256": "16b9a068da4d024f571533fefc7bbc694b0182ee69e2b50a926ea5d7a555ad9a"
+    }
+  ],
+  "validation": "Passed :sample:assembleDebug and :liquidglass:compileDebugUnitTestKotlin (BUILD SUCCESSFUL). Tests, Lint, verification scripts and device interactions not run. No ADB devices connected; not installed; visual acceptance pending.",
+  "status": "reverted by user"
+}

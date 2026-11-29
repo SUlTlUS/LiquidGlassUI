@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-06",
+  "authorization": "User requested fixing the 26 tab bar highlight falloff and explicitly added the player to the same repair",
+  "reason": "Use analytic capsule normals for the shared 26 outer navigation/search/player highlight. Preserve all other controls, both light sources, sensor behavior, intensity, material, geometry and interaction.",
+  "files": [
+    {
+      "path": "liquidglass/src/main/java/dev/liquidglass/rendering/GyroscopeHighlight.kt",
+      "baselineSha256": "a828d137f78ab52d6cb5f9504be43bee6a6fa03f06992f059e8a1676d7359e7a",
+      "mergedSha256": "d9cb618f28ca9be89682d60e4cd30d4fb96f5aa02883bb8baba1f20a2e520487"
+    },
+    {
+      "path": "liquidglass/src/main/java/com/zeaze/tianyinwallpaper/backdrop/highlight/HighlightStyle.kt",
+      "baselineSha256": "6ce7adb3ddbb7042bd6db7175c33735e89a6f062efbe9922d302093e006b7cc4",
+      "mergedSha256": "5cdabed2a1f3c0bbf03b8b39eefedfcf552e6d690feebd0687c77c8c992a2200"
+    },
+    {
+      "path": "liquidglass/src/main/java/com/zeaze/tianyinwallpaper/backdrop/highlight/HighlightModifier.kt",
+      "baselineSha256": "9143f047500eb95535b78708a9a56df15ccb6a9cc67ae61ecc65e9bbe8d3756a",
+      "mergedSha256": "57ebd57fcfb874f04aeb33be3a69750a18dbb228f36e7132087a2c7822f00999"
+    },
+    {
+      "path": "melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/glass/MeloXBackdropComponents.kt",
+      "baselineSha256": "f0d542790fbdb1975afde31ddb6c85db5a9abf09863101f5ff43430a93b5979c",
+      "mergedSha256": "c4e70036c792ce221aba712664b2d71777d3ca39353ab764acfc9d33cd7c200e"
+    },
+    {
+      "path": "liquidglass-ios27/src/test/java/dev/liquidglass/Ios27DockBodyTest.kt",
+      "baselineSha256": "07832db3188e7f9f1669340648385a73265820abbd5875cdbe6a4ff85183b296",
+      "mergedSha256": "db1dc4fc3b40e5bc1c439b566db4c34175531049e54ac928fed683eaf056ce0d"
+    }
+  ],
+  "validation": "Passed :sample:assembleDebug, :liquidglass:compileDebugUnitTestKotlin and :liquidglass-ios27:compileDebugUnitTestKotlin (BUILD SUCCESSFUL). Tests, Lint, verification scripts and device interactions not run. No ADB devices connected; not installed; visual acceptance pending.",
+  "status": "retained by latest user instruction"
+}

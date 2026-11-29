@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-06",
+  "authorization": "User requested turning off the fixed highlight components",
+  "reason": "Disable the fixed base stroke and secondary light in the shared 26 navigation/search/player surfaces and tab capture/indicator highlights. Keep the moving primary light and all material, geometry, interaction and other-control defaults unchanged.",
+  "files": [
+    {
+      "path": "liquidglass/src/main/java/dev/liquidglass/rendering/GyroscopeHighlight.kt",
+      "baselineSha256": "6c09d9e1b67e8967e37eba7142094b5318c0e56ef0e7a7b98deb89929552b7ff",
+      "mergedSha256": "f94cdb2a8ae89525e0b527108f10fd48a53a1474320d003fde7c8b92f1ddd7b8"
+    },
+    {
+      "path": "liquidglass/src/main/java/com/zeaze/tianyinwallpaper/backdrop/highlight/HighlightStyle.kt",
+      "baselineSha256": "5cdabed2a1f3c0bbf03b8b39eefedfcf552e6d690feebd0687c77c8c992a2200",
+      "mergedSha256": "dc469338693bbb2bda20cb7b35acdc4ec8525579aaf54df783a7e7caa15bd1a9"
+    },
+    {
+      "path": "liquidglass/src/main/java/com/zeaze/tianyinwallpaper/backdrop/highlight/HighlightModifier.kt",
+      "baselineSha256": "57ebd57fcfb874f04aeb33be3a69750a18dbb228f36e7132087a2c7822f00999",
+      "mergedSha256": "a77ceab1696b3f5b5b642537b735b3452bbc1b0a9853a43ef1306d7384e45137"
+    },
+    {
+      "path": "melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/glass/MeloXBackdropComponents.kt",
+      "baselineSha256": "c4e70036c792ce221aba712664b2d71777d3ca39353ab764acfc9d33cd7c200e",
+      "mergedSha256": "6810715d8ee721ba2987bc71eca6eede5cbd5fd93b769cd36087d4d9885db5d7"
+    },
+    {
+      "path": "liquidglass-ios27/src/test/java/dev/liquidglass/Ios27DockBodyTest.kt",
+      "baselineSha256": "db1dc4fc3b40e5bc1c439b566db4c34175531049e54ac928fed683eaf056ce0d",
+      "mergedSha256": "098004a9b32a7af9f15671e53395c862005278cb02dfd7110ee96f6257f5658d"
+    }
+  ],
+  "validation": "Passed :sample:assembleDebug, :liquidglass:compileDebugUnitTestKotlin and :liquidglass-ios27:compileDebugUnitTestKotlin (BUILD SUCCESSFUL). Tests, Lint, verification scripts and device interactions not run. No ADB devices connected; not installed; visual acceptance pending."
+}

@@ -1,0 +1,32 @@
+.gradle/
+.kotlin/
+.idea/
+**/build/
+**/.dart_tool/
+local.properties
+*.iml
+vendor/MeloX-Android/
+/.tmp/
+/docs/tmp-*/
+/docs/tmp-*.png
+/docs/tmp-*.txt
+/NUL
+tools/**/tmp-*.mjs
+/dist/
+/build-library-api-*.log
+/build-effect-switch-*.log
+/build-animation-switch-*.log
+
+# Local tooling and scratch artifacts (published outputs stay in dist/).
+/.tools/
+/build-*.log
+/build-*.png
+/.tmp-*.log
+/androidx/
+/META-INF/
+
+# Large local-only baselines and validation outputs
+/docs/baselines/coloros17-extracted/
+/docs/baselines/figma-community-source/
+/docs/baselines/progressive-blur-extracted/
+/docs/validation/

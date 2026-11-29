@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-06",
+  "authorization": "User superseded the full rollback and requested restoring the highlight range to before the message clarifying that the lit segment is too large",
+  "reason": "Retain the capsule-normal repair and original squared angular response; remove the later spatial segment mask and range restriction. Keep fixed base-stroke and secondary-light disablement. Preserve the user-reverted 0.75 broadening as reverted. Apply to existing 26 navigation/search/player highlight scope only.",
+  "files": [
+    {
+      "path": "liquidglass/src/main/java/dev/liquidglass/rendering/GyroscopeHighlight.kt",
+      "baselineSha256": "4817c58c7947e12dd9d2016f96bddf6d67ab43e3a614fa1443d3fa2daa9353dc",
+      "mergedSha256": "6d04b0060df99957d6a4a8af8b3940c62b52bffde915d4d25b7ba5f913beea85"
+    },
+    {
+      "path": "liquidglass/src/main/java/com/zeaze/tianyinwallpaper/backdrop/highlight/HighlightStyle.kt",
+      "baselineSha256": "7da6e0bbafece55c1482ccffa52083dbbe80b575c477f81988d94f34d97068ad",
+      "mergedSha256": "dc469338693bbb2bda20cb7b35acdc4ec8525579aaf54df783a7e7caa15bd1a9"
+    },
+    {
+      "path": "liquidglass/src/main/java/com/zeaze/tianyinwallpaper/backdrop/highlight/HighlightModifier.kt",
+      "baselineSha256": "0d56d4ccfe3bc3293ee1d4d305fa2ce924831bed7eb4576761201127e55290c2",
+      "mergedSha256": "a77ceab1696b3f5b5b642537b735b3452bbc1b0a9853a43ef1306d7384e45137"
+    },
+    {
+      "path": "melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/glass/MeloXBackdropComponents.kt",
+      "baselineSha256": "2aed7ddbf9ef0545d32da7a3400c032125f2deb528704289ef19543508d9d317",
+      "mergedSha256": "6810715d8ee721ba2987bc71eca6eede5cbd5fd93b769cd36087d4d9885db5d7"
+    },
+    {
+      "path": "liquidglass-ios27/src/test/java/dev/liquidglass/Ios27DockBodyTest.kt",
+      "baselineSha256": "e3a5a321a0b090786f31c08d8f837f7f12f427855c89c4d93520d1fc97910743",
+      "mergedSha256": "67a9bb8ea765185e0bcf42340278284c691cca2b01832de6c2618e1f1dac3bf5"
+    }
+  ],
+  "validation": "Passed :sample:assembleDebug, :liquidglass:compileDebugUnitTestKotlin and :liquidglass-ios27:compileDebugUnitTestKotlin (BUILD SUCCESSFUL). Tests, Lint, verification scripts and device interactions not run. No ADB devices connected; not installed; visual acceptance pending."
+}

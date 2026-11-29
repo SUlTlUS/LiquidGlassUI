@@ -1,0 +1,25 @@
+name: liquidglass_ui
+description: >-
+  Flutter iOS 27 Liquid Glass UI component library adapted from FlClash,
+  aligned 1-to-1 with the native Compose dev.liquidglass components for
+  Android < 13 and cross-platform Flutter apps.
+version: 2.1.4
+publish_to: none
+
+environment:
+  sdk: '>=3.10.0 <4.0.0'
+  flutter: '>=3.29.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_color_utilities: ^0.13.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  shaders:
+    - shaders/liquid_glass.frag

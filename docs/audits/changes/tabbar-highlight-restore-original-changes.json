@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-06",
+  "authorization": "User requested restoring the highlight to before the first left/right falloff question, then disabling fixed highlights",
+  "reason": "Restore the original radial normal and squared light shader, remove later capsule-normal, coverage and segment-range changes, and retain fixed base-stroke/secondary-light disablement for the 26 tab bar/search/player and internal capture/selection highlights. Preserve the earlier preset-alpha alignment and 27 capture gating.",
+  "files": [
+    {
+      "path": "liquidglass/src/main/java/dev/liquidglass/rendering/GyroscopeHighlight.kt",
+      "baselineSha256": "f94cdb2a8ae89525e0b527108f10fd48a53a1474320d003fde7c8b92f1ddd7b8",
+      "mergedSha256": "4817c58c7947e12dd9d2016f96bddf6d67ab43e3a614fa1443d3fa2daa9353dc"
+    },
+    {
+      "path": "liquidglass/src/main/java/com/zeaze/tianyinwallpaper/backdrop/highlight/HighlightStyle.kt",
+      "baselineSha256": "dc469338693bbb2bda20cb7b35acdc4ec8525579aaf54df783a7e7caa15bd1a9",
+      "mergedSha256": "7da6e0bbafece55c1482ccffa52083dbbe80b575c477f81988d94f34d97068ad"
+    },
+    {
+      "path": "liquidglass/src/main/java/com/zeaze/tianyinwallpaper/backdrop/highlight/HighlightModifier.kt",
+      "baselineSha256": "a77ceab1696b3f5b5b642537b735b3452bbc1b0a9853a43ef1306d7384e45137",
+      "mergedSha256": "0d56d4ccfe3bc3293ee1d4d305fa2ce924831bed7eb4576761201127e55290c2"
+    },
+    {
+      "path": "melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/glass/MeloXBackdropComponents.kt",
+      "baselineSha256": "6810715d8ee721ba2987bc71eca6eede5cbd5fd93b769cd36087d4d9885db5d7",
+      "mergedSha256": "2aed7ddbf9ef0545d32da7a3400c032125f2deb528704289ef19543508d9d317"
+    },
+    {
+      "path": "liquidglass-ios27/src/test/java/dev/liquidglass/Ios27DockBodyTest.kt",
+      "baselineSha256": "098004a9b32a7af9f15671e53395c862005278cb02dfd7110ee96f6257f5658d",
+      "mergedSha256": "e3a5a321a0b090786f31c08d8f837f7f12f427855c89c4d93520d1fc97910743"
+    },
+    {
+      "path": "liquidglass/src/test/java/dev/liquidglass/rendering/GyroscopeHighlightMathTest.kt",
+      "baselineSha256": "16b9a068da4d024f571533fefc7bbc694b0182ee69e2b50a926ea5d7a555ad9a",
+      "mergedSha256": "09a38bc41b0af412dfadfaaf83921003375b84ebb275aa9c2a8e30f59de3eaec"
+    }
+  ],
+  "validation": "Build pending; tests, Lint, verification scripts and device interactions not run.",
+  "status": "superseded by later user instruction"
+}

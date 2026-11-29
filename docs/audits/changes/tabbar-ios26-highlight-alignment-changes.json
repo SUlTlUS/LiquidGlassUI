@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-06",
+  "authorization": "User: align the iOS 26 MeloX tab bar highlight with the Standard preset; only change highlight",
+  "reason": "Use alpha 1f for the existing 26 outer highlight in both presets. The hidden capture and selection highlight already match and are unchanged. Remove only the tone read/comment made unused by the highlight alignment.",
+  "files": [
+    {
+      "path": "melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/glass/MeloXBackdropComponents.kt",
+      "baselineSha256": "1c7327329179b26f53329f36ec8c9f78d7bf33c5e58cc483985b712d3e981d2a",
+      "mergedSha256": "f0d542790fbdb1975afde31ddb6c85db5a9abf09863101f5ff43430a93b5979c"
+    },
+    {
+      "path": "liquidglass-ios27/src/test/java/dev/liquidglass/Ios27DockBodyTest.kt",
+      "baselineSha256": "e0abbe0487576e9432df83cafc99cf7350bebfc7950344dcd03686c406de0957",
+      "mergedSha256": "07832db3188e7f9f1669340648385a73265820abbd5875cdbe6a4ff85183b296"
+    }
+  ],
+  "validation": "Passed :sample:assembleDebug and :liquidglass-ios27:compileDebugUnitTestKotlin (BUILD SUCCESSFUL). Tests, Lint, verification scripts and device interactions not run. No ADB devices connected; not installed; visual acceptance pending."
+}

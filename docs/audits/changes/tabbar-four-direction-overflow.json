@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-29",
+  "authorization": "User reports the entire bottom bar being clipped on all four sides when dragged beyond its layout and asks to fix it in the component library.",
+  "reason": "Replace the layout-sized fusion-mask RenderEffect with a draw-node-owned offscreen recording whose bounds follow both live pills plus their existing 24dp shadows. Translate drawing and shader coordinates together, then draw back at the original origin; layout, input and drag ranges are unchanged.",
+  "files": [
+    {
+      "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/TabBarFusion.kt",
+      "beforeSha256": "54141e45751e4f8cf47cd7a4046f2330da4ae52042b5b4224155fd5cdc670d7e",
+      "mergedSha256": "59e7bb477c47767e7d3feccb105299575964a555247645dd7685f7b250e35234"
+    },
+    {
+      "path": "android/liquidglass-ios27/src/test/java/dev/liquidglass/TabBarDragAndFusionTest.kt",
+      "beforeSha256": "9da3e2caf5ad9f070b5c30dc24f1fd2d80eedbfda51b52b7c9bc91f3a1b8dadf",
+      "mergedSha256": "48cced2f8a1500d2c0029a12b2b08c799f2a2ab9d184d904a165cdf92d771db0"
+    }
+  ],
+  "validation": {
+    "passed": [
+      "TabBarDragAndFusionTest: 7/7",
+      ":sample:assembleDebug",
+      ":verifyLiquidGlassSpec",
+      ":liquidglass:testDebugUnitTest",
+      ":liquidglass-ios27:lintDebug",
+      "packageLibrary",
+      "verify-extraction.mjs",
+      "generate-ios27-tokens.mjs --check",
+      "verify-ios27-merge.mjs",
+      "native-examples.test.mjs: 4/4"
+    ],
+    "fullIos27UnitSuite": "384/386; same existing GooGeometrySlotsTest and PopupPresentationTest source-contract failures as preceding task; no new failures.",
+    "consumerBuild": "ToScreen native release/debug built with refreshed local 2.1.4 dependencies; 29/29 unit tests, lintVitalRelease and v2 signature verification passed.",
+    "consumerApk": "C:\\IDE\\Android\\transfer\\toscreen\\artifacts\\releases\\android\\0.3.10-preview\\ToScreen-0.3.10-preview-overflow-fix.apk",
+    "consumerApkSha256": "930ca7500ec0a822bad0373edb48c9d5d324d0328ac998bcaebc208b864baf6c",
+    "deviceAcceptance": "Not installed or visually verified on device."
+  },
+  "status": "withdrawn",
+  "supersededBy": "docs/audits/changes/tabbar-capture-only-scope.json"
+}

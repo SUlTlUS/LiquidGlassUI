@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-06",
+  "authorization": "User requested more light highlight area and less dark area on the repaired tab bar/player highlight",
+  "reason": "Broaden only the capsule highlight angular falloff from power 2 to power 0.75. Keep peak intensity, zero-facing minimum, light sources, sensor motion, material, geometry and radial-default controls unchanged.",
+  "files": [
+    {
+      "path": "liquidglass/src/main/java/dev/liquidglass/rendering/GyroscopeHighlight.kt",
+      "baselineSha256": "d9cb618f28ca9be89682d60e4cd30d4fb96f5aa02883bb8baba1f20a2e520487",
+      "mergedSha256": "f226faf94df374362419ffc13bb68c23187141c5566e775902c4f768433d537b"
+    },
+    {
+      "path": "liquidglass/src/test/java/dev/liquidglass/rendering/GyroscopeHighlightMathTest.kt",
+      "baselineSha256": "e678b629cb06a70a6b6f6224aac4a480c61e7596ee95c3dfb2f802f06849d675",
+      "mergedSha256": "397fe9936b994c1792aa1edaad95b43c88a32011398fe25e053fcf4f4d2f5fa6"
+    }
+  ],
+  "validation": "Passed :sample:assembleDebug and :liquidglass:compileDebugUnitTestKotlin (BUILD SUCCESSFUL). Tests, Lint, verification scripts and device interactions not run. No ADB devices connected; not installed; visual acceptance pending.",
+  "status": "reverted by user"
+}

@@ -1,0 +1,184 @@
+{
+  "date": "2026-11-03",
+  "authorization": "User: merge both; switchable presets, default MeloX",
+  "originalManifest": "docs/baselines/melox-tabbar-extracted/manifest.json",
+  "playerUpdate": {
+    "date": "2026-11-19",
+    "version": "0.7.5",
+    "upstreamCommit": "077a23c08e29e85242e414a2dfcadd0e75bfabf9",
+    "sources": {
+      "MeloXIOSMiniPlayer.kt": "e5a4544a26170f3382c6607abe7e7e896c8b7ab586f9b2b502c40b4ec2dc1c39",
+      "MeloXIOSNowPlayingSharedHost.kt": "326f8afcd5bb100228f513d5235ac0f9013cc049fcfdc5676cd66a09bef17682",
+      "MeloXIOSNowPlayingV2.kt": "f6078501f8c8727f846029b154b3953927938a3323ac5c35af96353032fe781c"
+    }
+  },
+  "files": [
+    {
+      "path": "android/melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/glass/MeloXSymbol.kt",
+      "baselineSha256": "c98da46e140d3db00dd7526fd939f4d342a54ed4bd1aa8a5b4951cb096b2240c",
+      "mergedSha256": "de5f6c0495bc664c9989cadd28ec33ae531d12159384ce2947ef1a2ba25fb9d5",
+      "reason": "Render the existing icon inventory using Material vector paths instead of a bundled SF font."
+    },
+    {
+      "path": "android/melox-tabbar/src/main/res/font/mi_lan_pro.xml",
+      "baselineSha256": "a8bc086bb6c455c9c0b5f4d5b473e1408b7d8de2b2a982e74bf4e0340c5fc67c",
+      "mergedSha256": null,
+      "reason": "Move the original font resource to the sample app.",
+      "movedTo": "android/sample/src/main/res/font/mi_lan_pro.xml",
+      "removed": true
+    },
+    {
+      "path": "android/melox-tabbar/src/main/res/font/mi_lan_pro_vf.ttf",
+      "baselineSha256": "15fc7accb0afcbb7cf3bbf776536a37398e552f082bb13af70602bf1d7ed676f",
+      "mergedSha256": null,
+      "reason": "Move the original font resource to the sample app.",
+      "movedTo": "android/sample/src/main/res/font/mi_lan_pro_vf.ttf",
+      "removed": true
+    },
+    {
+      "path": "android/melox-tabbar/src/main/res/font/sf_pro_subset.ttf",
+      "baselineSha256": "a1437c6761541136922aa9dd5b43bb54f07bc8d161f7f074a11fe96dffd40d30",
+      "mergedSha256": null,
+      "reason": "Remove the bundled SF font from the active runtime in favor of vector icons.",
+      "removed": true
+    },
+    {
+      "path": "android/melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/player/MeloXIOSMiniPlayer.kt",
+      "baselineSha256": "ebe22f3c3de64303d978984ae26d5be5ab4fa077802c0e3b8eb926efd6aa8ef7",
+      "beforeThisChange": "ebe22f3c3de64303d978984ae26d5be5ab4fa077802c0e3b8eb926efd6aa8ef7",
+      "beforePlayerUpdateSha256": "b7072d9c5299492a9042cd368f9f326b6401aee888d188586ceedce0726a1bf5",
+      "beforePerformanceSha256": "e1cd7bad58d73209dcf7d23ac82b5dcd4ad01d4ef6968f7fbbbca899d4ea2307",
+      "mergedSha256": "5bfc32547e5358babc1b69a6352f4700020eb31ab42247c6b67987bd46436b71",
+      "performanceReview": "Keep the glass surface outside opacity layers at rest and redraw audio bars only when their heights change.",
+      "latestReview": "Provide opt-in controls in the spectrum and next positions and allow a centered single-line title.",
+      "playerUpdateReview": "Smooth the four audio bars in the draw phase and stop requesting frames when hidden or settled.",
+      "reason": "Accept every completed mini-player track swipe independently of the slide animation, and dispatch requests in order using the latest confirmed track."
+    },
+    {
+      "path": "android/melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/MeloXBottomChrome.kt",
+      "baselineSha256": "4ac7388d686e35be565ce5451f0f455b9456aa5b4062d6e889c7de281c00ae90",
+      "beforeThisChange": "4ac7388d686e35be565ce5451f0f455b9456aa5b4062d6e889c7de281c00ae90",
+      "mergedSha256": "9823587dac177f4075d0ea35e41c4e338c6b0c16acf8099b24d2ae601678b836",
+      "reason": "Use analytic capsule geometry for standalone 27 button highlights, including inverse motion transforms; share the 27 tab bar overlay with its mini-player while retaining 26 defaults",
+      "beforeLibraryApiSha256": "fddde75016230c3e13fa0a4664e830180e7dda9ed192b38d72b603b878775b8a",
+      "notes": "docs/audits/changes/button-rim-player-tint-changes.json",
+      "beforeDeepCleanupSha256": "5c67f97bf22d2a4c8c71323614c36a5a48072732ff26da83d788c6dee27e4895",
+      "beforeDockButtonColorSha256": "554f67f527f99e955c209d234657cc212bf487215f579ab6e86fac7763341004",
+      "beforeButtonRimPlayerTintSha256": "1586a94a686e8c721ed1c1fc7aff53082afbbc891cae1304eb27bcfeeacd4928",
+      "latestReview": "Revert only L2 capture height/bounds alignment: restore dropletHeight and navWidth recording bounds; retain the fusion cutout in capture-local coordinates and existing drag behavior.",
+      "fusionCaptureReview": "docs/audits/changes/tabbar-fusion-capture-continuity.json",
+      "captureOnlyScopeReview": "docs/audits/changes/tabbar-capture-only-scope.json"
+    },
+    {
+      "path": "android/melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/glass/MeloXBackdropComponents.kt",
+      "baselineSha256": "cd3b483ac01d213e2edde04b66371222f176e9e9e26e891885691e09b8f493b7",
+      "beforeThisChange": "cd3b483ac01d213e2edde04b66371222f176e9e9e26e891885691e09b8f493b7",
+      "mergedSha256": "01fb3a34ac694a888265b8c07355a3a60dc7cb491350672f9e1c69a0a1f8eaf1",
+      "reason": "Keep the existing outer Track highlight; enable hidden capture Track lighting only while the existing press/drag progress exceeds 0.001, so the resting inner pill samples no rim. No geometry or motion changes.",
+      "beforeLibraryApiSha256": "7a521d1113a43622e3e3a55419a940fb05de6a4cbc030438af96579037d39c78",
+      "notes": "docs/notes/tabbar-track-rim-capture.md",
+      "beforeDeepCleanupSha256": "167665202b9290d49fb4bb78aac6a5d3814a993f1e91affde4c88fc8f4da6cfa",
+      "beforePressedIndicatorHighlightSha256": "ad191ccd819d85fa1cf5c2271f5d24261be0a6c9f60e22193af238019836a275",
+      "beforeButtonRimPlayerTintSha256": "e8deefa937b575f6f694d5c64b20cf29b1b03a33bac75a94664013e0eff09c0e",
+      "beforeTrackRimCaptureSha256": "bfc846dd6ba0f5162dc613e1092e7526b6513fd92f06da720f8c3775c91be7a6",
+      "beforeIos26HighlightAlignmentSha256": "1c7327329179b26f53329f36ec8c9f78d7bf33c5e58cc483985b712d3e981d2a",
+      "ios26HighlightAlignmentReview": "docs/audits/changes/tabbar-ios26-highlight-alignment-changes.json",
+      "beforeTabBarHighlightNormalSha256": "f0d542790fbdb1975afde31ddb6c85db5a9abf09863101f5ff43430a93b5979c",
+      "tabBarHighlightNormalReview": "docs/audits/changes/tabbar-highlight-normal-changes.json",
+      "beforeFixedHighlightRemovalSha256": "c4e70036c792ce221aba712664b2d71777d3ca39353ab764acfc9d33cd7c200e",
+      "fixedHighlightRemovalReview": "docs/audits/changes/tabbar-fixed-highlight-removal-changes.json",
+      "beforeHighlightRestoreSha256": "6810715d8ee721ba2987bc71eca6eede5cbd5fd93b769cd36087d4d9885db5d7",
+      "highlightRestoreReview": "docs/audits/changes/tabbar-highlight-restore-original-changes.json",
+      "beforeHighlightRangeRestoreSha256": "2aed7ddbf9ef0545d32da7a3400c032125f2deb528704289ef19543508d9d317",
+      "highlightRangeRestoreReview": "docs/audits/changes/tabbar-highlight-restore-range-changes.json"
+    },
+    {
+      "path": "android/melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/player/MeloXIOSNowPlayingSharedHost.kt",
+      "baselineSha256": "2f34f8ba05d2b0cbfadabf94a2410e4d36195b0784bd4b0562176b896fbd7f33",
+      "beforeThisChange": "2f34f8ba05d2b0cbfadabf94a2410e4d36195b0784bd4b0562176b896fbd7f33",
+      "beforePlayerUpdateSha256": "9cb1de0b2654c8c5bd20d1ebc30c40a7296dc7de4c838240ff4835bba8724fc5",
+      "mergedSha256": "ade4bfc4943a1ca02d5e71869fc641620384145c2aea12e4d418cc28142bec2c",
+      "playerUpdateReview": "Animate artwork when the selected media ID changes in expanded Now Playing. Use the current control height for artwork placement.",
+      "reason": "Merge MeloX and common navigation into one renderer; selectable presets default to MeloX, independent 26/27 highlight"
+    },
+    {
+      "path": "android/melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/glass/MeloXGlassSafety.kt",
+      "baselineSha256": "1f66168115018a60602416b8382ed0e59e12e44f963722887620eb562ec8f933",
+      "beforeThisChange": "1f66168115018a60602416b8382ed0e59e12e44f963722887620eb562ec8f933",
+      "mergedSha256": "b626e5b0723da441f1b732efc41dce6def402c0740f8fda81641559e258e6f69",
+      "reason": "Deep cleanup: shared button math, shared damped motion and press highlight, unreachable pre-33 branches and unused sample functions removed",
+      "notes": "docs/audits/changes/deep-cleanup-changes.json",
+      "beforeDeepCleanupSha256": "85d9698ab1b79af121512439d25d69c9949a9ee53d144fba5808406ebd063137"
+    },
+    {
+      "path": "android/melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/GlassNavigationStyle.kt",
+      "baselineSha256": "84f47f5bc466e74fa1c492794d754f7cab3fb456345d0ec0c195bd38638ae0cb",
+      "beforeLibraryApiSha256": "84f47f5bc466e74fa1c492794d754f7cab3fb456345d0ec0c195bd38638ae0cb",
+      "mergedSha256": "da46b058a17f53dd692ccb0d4a65c5b6fa7b9c5bb7de12cb6213d5072f16ffc2",
+      "reason": "Component library 2.0: canonical API, no compatibility aliases, one tab bar renderer, audited obsolete-code removal",
+      "notes": "docs/audits/changes/component-library-changes.json",
+      "fusionCaptureReview": "docs/audits/changes/tabbar-fusion-capture-continuity.json",
+      "captureOnlyScopeReview": "docs/audits/changes/tabbar-capture-only-scope.json"
+    },
+    {
+      "path": "android/melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/MeloXTabBar.kt",
+      "baselineSha256": "55b79b05f6e0cdb2dd92e47cd2c4f78e30a1f9c82ac38cc34aed96c6943a4468",
+      "beforeLibraryApiSha256": "55b79b05f6e0cdb2dd92e47cd2c4f78e30a1f9c82ac38cc34aed96c6943a4468",
+      "mergedSha256": "f8c92bd71aef4c8e3474d9ef130f8b4f9feb07ad5769e65f0f28cf479975bf68",
+      "reason": "Use analytic capsule geometry for standalone 27 button highlights, including inverse motion transforms; share the 27 tab bar overlay with its mini-player while retaining 26 defaults",
+      "notes": "docs/audits/changes/button-rim-player-tint-changes.json",
+      "beforeDockButtonColorSha256": "dc01e462b432526962bc43e9d5dd42485539d424e229dc06c58bd7c7218e70b2",
+      "beforeButtonRimPlayerTintSha256": "16b9f7477fa43925fd760faac24cc66c904191d94478e023a6730c03e6852d7f",
+      "latestReview": "Forward limitButtonDrag and optional fusionOverlay to MeloXBottomChrome."
+    },
+    {
+      "path": "android/melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/player/MeloXPlayerScaffold.kt",
+      "baselineSha256": "2c8545cf2723026c968a5780664f7b346596e0f81ca849705a26e6a4e0691dd6",
+      "beforeLibraryApiSha256": "2c8545cf2723026c968a5780664f7b346596e0f81ca849705a26e6a4e0691dd6",
+      "beforePlayerUpdateSha256": "0c1664e28f4ec09e9156c023305c20ca7e48e16fa29a51f0399f2e3e80b5ff99",
+      "mergedSha256": "1c0ddf0c96d94961f58899090525d240afd28f5b3b3b265ea6a667171df13c84",
+      "playerUpdateReview": "Expose the volume slider preference while preserving the original default-visible overload.",
+      "reason": "Component library 2.0: canonical API, no compatibility aliases, one tab bar renderer, audited obsolete-code removal",
+      "notes": "docs/audits/changes/component-library-changes.json"
+    },
+    {
+      "path": "android/melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/player/MeloXArtworkSceneParts.kt",
+      "baselineSha256": "f1a44565a10482c6b4ebcb9bb4744037f3d89c15b927c4080a509c6a75644535",
+      "mergedSha256": "b22b7bf1640331500fa1eeee56bd99e7aded35ef2502b08280a1c8f95616cba0",
+      "reason": "Use the actual visible controls height when positioning the track information and cover."
+    },
+    {
+      "path": "android/melox-tabbar/build.gradle.kts",
+      "baselineSha256": "6a667440063ec076a755740f379dbd797b0032b8692f0b66de07b48f32cac3e8",
+      "beforeLibraryApiSha256": "6a667440063ec076a755740f379dbd797b0032b8692f0b66de07b48f32cac3e8",
+      "mergedSha256": "1baff72eb4bac7e8a19a4a0043a13da2a2c4283c35739585ec040193e5215c3a",
+      "reason": "Component library 2.0: canonical API, no compatibility aliases, one tab bar renderer, audited obsolete-code removal",
+      "notes": "docs/audits/changes/component-library-changes.json"
+    },
+    {
+      "path": "android/melox-tabbar/src/main/kotlin/dev/liquidglass/GlassTabBarStyle.kt",
+      "baselineSha256": null,
+      "beforeLibraryApiSha256": null,
+      "mergedSha256": "0b578dab6ad373ec86244b626631e3c85b5cc31cb6819536e20d6cef3ee155e9",
+      "reason": "Component library 2.0: canonical API, no compatibility aliases, one tab bar renderer, audited obsolete-code removal",
+      "notes": "docs/audits/changes/component-library-changes.json"
+    },
+    {
+      "path": "android/melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/glass/publicdemo/PublicDampedDragAnimation.kt",
+      "baselineSha256": "3654aef83fd157ca144c864ecf8676f786c3dffba4c09877d58bece7e59ef0ab",
+      "mergedSha256": "a7aa193f28e0c33b9b157b396fec34e687cee7f51111413c4e10315e79c9cb49",
+      "reason": "Deep cleanup: shared button math, shared damped motion and press highlight, unreachable pre-33 branches and unused sample functions removed",
+      "notes": "docs/audits/changes/deep-cleanup-changes.json",
+      "beforeDeepCleanupSha256": "3654aef83fd157ca144c864ecf8676f786c3dffba4c09877d58bece7e59ef0ab"
+    },
+    {
+      "path": "android/melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/glass/publicdemo/PublicInteractiveHighlight.kt",
+      "baselineSha256": "1fbcdefe8a8fda76f98a0728431beba0557599664b9fb9739e23ca1f3818fe7d",
+      "mergedSha256": null,
+      "reason": "Deep cleanup: shared button math, shared damped motion and press highlight, unreachable pre-33 branches and unused sample functions removed",
+      "notes": "docs/audits/changes/deep-cleanup-changes.json",
+      "beforeDeepCleanupSha256": "1fbcdefe8a8fda76f98a0728431beba0557599664b9fb9739e23ca1f3818fe7d",
+      "removed": true
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-06",
+  "authorization": "User: highlight on the outer bar; no highlight inside the selection pill while it is not being dragged",
+  "reason": "Keep the existing outer Track highlight; enable hidden capture Track lighting only while the existing press/drag progress exceeds 0.001, so the resting inner pill samples no rim. No geometry or motion changes.",
+  "notes": "docs/tabbar-track-rim-capture.md",
+  "files": [
+    {
+      "path": "melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/glass/MeloXBackdropComponents.kt",
+      "baselineSha256": "bfc846dd6ba0f5162dc613e1092e7526b6513fd92f06da720f8c3775c91be7a6",
+      "mergedSha256": "1c7327329179b26f53329f36ec8c9f78d7bf33c5e58cc483985b712d3e981d2a"
+    },
+    {
+      "path": "liquidglass-ios27/src/test/java/dev/liquidglass/Ios27DockBodyTest.kt",
+      "baselineSha256": "349bd6092539ccabe08a99b101e82e1f3a2371d779094420d7bc1f30ce432711",
+      "mergedSha256": "e0abbe0487576e9432df83cafc99cf7350bebfc7950344dcd03686c406de0957"
+    }
+  ],
+  "validation": "Passed :sample:assembleDebug and :liquidglass-ios27:compileDebugUnitTestKotlin (BUILD SUCCESSFUL). Tests, Lint, verification scripts and device interactions not run. ADB has no connected device; not installed; visual acceptance pending.",
+  "revertedFiles": [
+    "melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/MeloXBottomChrome.kt",
+    "liquidglass-ios27/src/main/java/dev/liquidglass/DockHighlight.kt"
+  ]
+}
