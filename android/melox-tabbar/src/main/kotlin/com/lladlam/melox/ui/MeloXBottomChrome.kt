@@ -23,6 +23,8 @@ import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.inset
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.input.pointer.PointerId
+import androidx.compose.ui.input.pointer.changedToDownIgnoreConsumed
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.platform.LocalDensity
@@ -506,44 +508,40 @@ internal fun MeloXBottomChrome(
                     )
                     .pointerInput(dockMotion, dockExpanded, frostedGlass, tabCount) {
                         if (!dockExpanded || frostedGlass) return@pointerInput
-                        awaitEachGesture {
-                            val down = awaitFirstDown(requireUnconsumed = false)
-                            if (down.isConsumed) return@awaitEachGesture
-                            val startPos = tabBarPositionAt(
-                                localX = down.position.x,
-                                navWidthPx = currentNavWidthPx.toFloat(),
-                                edgePaddingPx = currentEdgePaddingPx,
-                                tabWidthPx = currentTabWidthPx,
-                                count = tabCount,
-                                isRtl = currentIsRtl,
-                            )
-                            dockMotion.press(
-                                localX = down.position.x,
-                                position = startPos,
-                                hasSelection = currentSelectedTab != AppTab.Search,
-                            )
-                            val tracker = VelocityTracker()
-                            tracker.addPosition(down.uptimeMillis, down.position)
-                            var finished = false
+                        awaitPointerEventScope {
+                            var activeId: PointerId? = null
+                            var tracker = VelocityTracker()
                             try {
                                 while (true) {
                                     val event = awaitPointerEvent()
-                                    if (event.changes.any { it.id != down.id && it.pressed }) {
-                                        dockMotion.release(
-                                            commit = false,
-                                            velocityX = 0f,
+                                    val newDown = event.changes.lastOrNull { change ->
+                                        change.changedToDownIgnoreConsumed() && !change.isConsumed
+                                    }
+                                    if (newDown != null) {
+                                        activeId = newDown.id
+                                        tracker = VelocityTracker().apply {
+                                            addPosition(newDown.uptimeMillis, newDown.position)
+                                        }
+                                        val startPos = tabBarPositionAt(
+                                            localX = newDown.position.x,
+                                            navWidthPx = currentNavWidthPx.toFloat(),
+                                            edgePaddingPx = currentEdgePaddingPx,
                                             tabWidthPx = currentTabWidthPx,
+                                            count = tabCount,
                                             isRtl = currentIsRtl,
-                                            actionTabs = currentActionTabs,
-                                            tabs = currentPrimaryTabs.map { it.first },
-                                            selectedIndex = currentSelectedIndex,
+                                        )
+                                        dockMotion.press(
+                                            localX = newDown.position.x,
+                                            position = startPos,
                                             hasSelection = currentSelectedTab != AppTab.Search,
                                         )
-                                        finished = true
-                                        break
+                                        continue
                                     }
-                                    val pointer = event.changes.firstOrNull { it.id == down.id }
+
+                                    val currentId = activeId ?: continue
+                                    val pointer = event.changes.firstOrNull { it.id == currentId }
                                     if (pointer == null || !pointer.pressed) {
+                                        activeId = null
                                         val velocityX = runCatching { tracker.calculateVelocity().x }
                                             .getOrDefault(0f)
                                             .finiteOrZero()
@@ -558,7 +556,6 @@ internal fun MeloXBottomChrome(
                                             selectedIndex = currentSelectedIndex,
                                             hasSelection = currentSelectedTab != AppTab.Search,
                                         )
-                                        finished = true
                                         if (result.flingChanged) {
                                             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                         }
@@ -570,8 +567,9 @@ internal fun MeloXBottomChrome(
                                                 currentOnSelect(currentSelectedTab)
                                             }
                                         }
-                                        break
+                                        continue
                                     }
+
                                     tracker.addPosition(pointer.uptimeMillis, pointer.position)
                                     val movePos = tabBarPositionAt(
                                         localX = pointer.position.x,
@@ -598,7 +596,7 @@ internal fun MeloXBottomChrome(
                                     }
                                 }
                             } finally {
-                                if (!finished && dockMotion.pressedIndex != null) {
+                                if (activeId != null && dockMotion.pressedIndex != null) {
                                     dockMotion.cancel(currentSelectedIndex.coerceAtLeast(0))
                                 }
                             }
@@ -1428,6 +1426,8 @@ internal class TabBarDockMotion(initialIndex: Int, val count: Int) {
     var dragging: Boolean = false
         private set
     private var selected = initialIndex.coerceIn(0, (count - 1).coerceAtLeast(0))
+    private var pendingCommit: Int? = null
+    private val supersededCommits = mutableSetOf<Int>()
     private var pressX = 0f
     private var dropping = false
 
@@ -1447,6 +1447,21 @@ internal class TabBarDockMotion(initialIndex: Int, val count: Int) {
 
     fun select(index: Int, bouncy: Boolean = false) {
         val clamped = index.coerceIn(0, (count - 1).coerceAtLeast(0))
+        if (pendingCommit == clamped) {
+            pendingCommit = null
+            supersededCommits.clear()
+            selected = clamped
+            if (bouncy && pressedIndex == null) {
+                lens.springTo(clamped.toFloat(), bouncyReturnSpec)
+                velocity.springTo(0f, velocitySpec)
+            }
+            return
+        }
+        if (supersededCommits.remove(clamped)) {
+            return
+        }
+        pendingCommit = null
+        supersededCommits.clear()
         if (selected == clamped && !bouncy) return
         selected = clamped
         if (pressedIndex == null) {
@@ -1527,16 +1542,23 @@ internal class TabBarDockMotion(initialIndex: Int, val count: Int) {
         dragging = false
         dropping = true
         val isAction = tabs.getOrNull(flingTarget) in actionTabs
-        val safeSelected = selectedIndex.coerceIn(0, (count - 1).coerceAtLeast(0))
+        val safeSelected = (pendingCommit ?: selectedIndex).coerceIn(0, (count - 1).coerceAtLeast(0))
         val restIndex = if (commit && !isAction) flingTarget else safeSelected
+        if (commit && !isAction) {
+            val previous = pendingCommit
+            if (previous != null && previous != restIndex) {
+                supersededCommits.add(previous)
+            }
+            pendingCommit = restIndex
+            supersededCommits.remove(restIndex)
+        }
         lens.springTo(restIndex.toFloat(), travelSpec)
         velocity.springTo(0f, velocitySpec)
         stretch.springTo(0f, pressSpec)
         swell.springTo(0f, pressSpec)
         dropLift()
-        val shouldCommit = commit && (isAction || flingTarget != selectedIndex || !hasSelection)
         return TabBarReleaseResult(
-            commitIndex = if (shouldCommit) flingTarget else null,
+            commitIndex = if (commit) flingTarget else null,
             flingChanged = flingChanged,
         )
     }
@@ -1546,7 +1568,7 @@ internal class TabBarDockMotion(initialIndex: Int, val count: Int) {
         pressedIndex = null
         dragging = false
         dropping = true
-        val safeSelected = selectedIndex.coerceIn(0, (count - 1).coerceAtLeast(0))
+        val safeSelected = (pendingCommit ?: selectedIndex).coerceIn(0, (count - 1).coerceAtLeast(0))
         lens.springTo(safeSelected.toFloat(), travelSpec)
         velocity.springTo(0f, velocitySpec)
         stretch.springTo(0f, pressSpec)

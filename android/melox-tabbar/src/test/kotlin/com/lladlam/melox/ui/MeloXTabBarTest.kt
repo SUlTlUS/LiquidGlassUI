@@ -162,7 +162,7 @@ class MeloXTabBarTest {
             selectedIndex = 0,
             hasSelection = true,
         )
-        assertNull(quickTap.commitIndex)
+        assertEquals(0, quickTap.commitIndex)
         assertEquals(0f, motion.lift.target, 1e-5f)
         assertEquals(1f, motion.scaleX.target, 1e-5f)
         assertEquals(1f, motion.scaleY.target, 1e-5f)
@@ -208,6 +208,35 @@ class MeloXTabBarTest {
         assertEquals(0f, motion.velocity.value, 1e-2f)
         assertEquals(2f, motion.lens.value, 1e-2f)
         assertEquals(0f, motion.stretch.value, 1e-2f)
+    }
+
+    @Test fun rapidTabSwitchesInterruptAndLandOnLastClickedTab() {
+        val tabs = listOf(AppTab.Home, AppTab.Explore, AppTab.Library, AppTab.Settings)
+        val motion = TabBarDockMotion(initialIndex = 0, count = tabs.size)
+
+        // Rapid 0 -> 1 -> 0 before Compose recomposes selectedIndex (still 0): last tap (0) must still commit.
+        motion.press(localX = 110f, position = 1f, hasSelection = true)
+        val first = motion.release(true, 0f, 75f, false, emptySet(), tabs, selectedIndex = 0)
+        assertEquals(1, first.commitIndex)
+
+        motion.press(localX = 35f, position = 0f, hasSelection = true)
+        val backToZero = motion.release(true, 0f, 75f, false, emptySet(), tabs, selectedIndex = 0)
+        assertEquals(0, backToZero.commitIndex)
+        // Stale LaunchedEffect from first tap (1) must not yank lens back to 1.
+        motion.select(1)
+        assertEquals(0f, motion.lens.target, 1e-5f)
+        motion.select(0)
+        assertEquals(0f, motion.lens.target, 1e-5f)
+
+        // Rapid 0 -> 1 -> 3 (including overlapping press handoff): last tap (3) wins.
+        motion.press(localX = 110f, position = 1f, hasSelection = true)
+        motion.advance(1f / 60f)
+        motion.press(localX = 260f, position = 3f, hasSelection = true)
+        val last = motion.release(true, 0f, 75f, false, emptySet(), tabs, selectedIndex = 0)
+        assertEquals(3, last.commitIndex)
+        assertEquals(3f, motion.lens.target, 1e-5f)
+        repeat(60) { motion.advance(1f / 60f) }
+        assertEquals(3f, motion.lens.value, 1e-2f)
     }
 
     @Test fun searchMotionRespectsLimitDragAndReleasesImmediately() {
