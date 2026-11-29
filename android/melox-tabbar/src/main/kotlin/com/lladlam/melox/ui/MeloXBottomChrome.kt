@@ -430,39 +430,42 @@ internal fun MeloXBottomChrome(
                 )
             }
 
+            val navOffsetXPx = with(density) { navOffsetX.toPx() }
+            val horizontalMarginPx = with(density) { horizontalMargin.toPx() }
+            val navRestHalfW = measuredNavWidthPx.coerceAtLeast(1) / 2f
+            val navRestHalfH = navHeightPx / 2f
+            val navRestCenterX = if (isRtl) chromeMaxWidthPx - navOffsetXPx - navRestHalfW else navOffsetXPx + navRestHalfW
+            val navRestCenterY = chromeHeightPx - navRestHalfH
+            val navPill = TabBarFusionPill(
+                centerX = navRestCenterX + navTransform.translationX,
+                centerY = navRestCenterY,
+                halfWidth = navRestHalfW * navTransform.scaleX,
+                halfHeight = navRestHalfH * navTransform.scaleY,
+                lift = navLift.coerceIn(0f, 1f),
+                restHalfWidth = navRestHalfW,
+                restHalfHeight = navRestHalfH,
+            )
+
+            val searchRestHalf = searchSizePx / 2f
+            val searchRestCenterX = if (isRtl) horizontalMarginPx + searchRestHalf else chromeMaxWidthPx - horizontalMarginPx - searchRestHalf
+            val searchRestCenterY = chromeHeightPx - searchRestHalf
+            val searchPill = TabBarFusionPill(
+                centerX = searchRestCenterX + searchTotalTx,
+                centerY = searchRestCenterY + searchTotalTy,
+                halfWidth = searchRestHalf * searchTotalScaleX,
+                halfHeight = searchRestHalf * searchTotalScaleY,
+                lift = searchLift.coerceIn(0f, 1f),
+                restHalfWidth = searchRestHalf,
+                restHalfHeight = searchRestHalf,
+            )
+
+            val blendDp = tabBarFusionBlendDp(navPill.lift, searchPill.lift)
+            val blurDp = if (LocalNavigationPreset.current == GlassTabBarPreset.Standard) 8.dp else 2.dp
+            val darkThemeNow = isMeloXDarkTheme()
+            val canFuse = fusionOverlay != null && !frostedGlass && showSearch && searchPresence > 0.5f && meloXGlassAvailable()
+
             // ── Layer C: Shared Goo Fusion Bridge (behind foreground icons & droplet) ──
-            if (fusionOverlay != null && !frostedGlass && showSearch && searchPresence > 0.5f && meloXGlassAvailable()) {
-                val navOffsetXPx = with(density) { navOffsetX.toPx() }
-                val horizontalMarginPx = with(density) { horizontalMargin.toPx() }
-                val navRestHalfW = measuredNavWidthPx.coerceAtLeast(1) / 2f
-                val navRestHalfH = navHeightPx / 2f
-                val navRestCenterX = if (isRtl) chromeMaxWidthPx - navOffsetXPx - navRestHalfW else navOffsetXPx + navRestHalfW
-                val navRestCenterY = chromeHeightPx - navRestHalfH
-                val navPill = TabBarFusionPill(
-                    centerX = navRestCenterX + navTransform.translationX,
-                    centerY = navRestCenterY,
-                    halfWidth = navRestHalfW * navTransform.scaleX,
-                    halfHeight = navRestHalfH * navTransform.scaleY,
-                    lift = navLift.coerceIn(0f, 1f),
-                    restHalfWidth = navRestHalfW,
-                    restHalfHeight = navRestHalfH,
-                )
-
-                val searchRestHalf = searchSizePx / 2f
-                val searchRestCenterX = if (isRtl) horizontalMarginPx + searchRestHalf else chromeMaxWidthPx - horizontalMarginPx - searchRestHalf
-                val searchRestCenterY = chromeHeightPx - searchRestHalf
-                val searchPill = TabBarFusionPill(
-                    centerX = searchRestCenterX + searchTotalTx,
-                    centerY = searchRestCenterY + searchTotalTy,
-                    halfWidth = searchRestHalf * searchTotalScaleX,
-                    halfHeight = searchRestHalf * searchTotalScaleY,
-                    lift = searchLift.coerceIn(0f, 1f),
-                    restHalfWidth = searchRestHalf,
-                    restHalfHeight = searchRestHalf,
-                )
-
-                val blendDp = tabBarFusionBlendDp(navPill.lift, searchPill.lift)
-                val blurDp = if (LocalNavigationPreset.current == GlassTabBarPreset.Standard) 8.dp else 2.dp
+            if (canFuse) {
                 Box(Modifier.matchParentSize()) {
                     fusionOverlay(
                         navPill,
@@ -470,13 +473,24 @@ internal fun MeloXBottomChrome(
                         blendDp,
                         navigationSurface,
                         blurDp,
-                        isMeloXDarkTheme(),
+                        darkThemeNow,
                         tone,
                     )
                 }
             }
 
-            // ── Layer D: Navigation Capsule Foreground, Capture & Droplet ──
+            val tabsBackdrop = rememberLayerBackdrop()
+            val lensLift = safeProgress(dockMotion.lift.value)
+            val tabScale: () -> Float = { lerp(1f, 1.2f, lensLift) }
+            val accentColor = LocalNavigationAccent.current ?: MeloXSystemColors.Red
+            val indicatorAlpha by animateFloatAsState(
+                targetValue = if (dockExpanded && (selectedTab != AppTab.Search || lensLift > 0.001f)) 1f else 0f,
+                animationSpec = spring(stiffness = 180f, dampingRatio = 0.7f),
+                label = "melox-indicator-alpha",
+            )
+            val showIndicator = indicatorAlpha > 0.001f && !frostedGlass
+
+            // ── Layer D: Navigation Capsule Foreground & Whole-Bar Drag Input ──
             Box(
                 modifier = Modifier
                     .align(Alignment.BottomStart)
@@ -597,11 +611,6 @@ internal fun MeloXBottomChrome(
                     },
                 contentAlignment = Alignment.CenterStart,
             ) {
-                val tabsBackdrop = rememberLayerBackdrop()
-                val lensLift = safeProgress(dockMotion.lift.value)
-                val tabScale: () -> Float = { lerp(1f, 1.2f, lensLift) }
-                val accentColor = LocalNavigationAccent.current ?: MeloXSystemColors.Red
-
                 // ══ Layer 1：可见面板内容（随收缩进度淡出，不含面板材质）════════════
                 Row(
                     modifier = Modifier
@@ -662,86 +671,15 @@ internal fun MeloXBottomChrome(
                         )
                     }
                 }
-
-                val indicatorAlpha by animateFloatAsState(
-                    targetValue = if (dockExpanded && (selectedTab != AppTab.Search || lensLift > 0.001f)) 1f else 0f,
-                    animationSpec = spring(stiffness = 180f, dampingRatio = 0.7f),
-                    label = "melox-indicator-alpha",
-                )
-                val showIndicator = indicatorAlpha > 0.001f && !frostedGlass
-                // Record the highlighted labels only while the droplet samples them.
-                if (showIndicator) CompositionLocalProvider(LocalGlassTabScale provides tabScale) {
-                    Row(
-                        modifier = Modifier
-                            .clearAndSetSemantics { }
-                            .alpha(0f)
-                            .layerBackdrop(tabsBackdrop)
-                            .meloXLiquidCaptureLayer(
-                                shape = navShape,
-                                surfaceColor = navigationSurface,
-                                pressProgress = lensLift,
-                            )
-                            .meloXPanelDecoration(navShape, panelDecoration, navHeight)
-                            .then(if (LocalNavigationLight.current == null) dockHighlight.modifier else Modifier)
-                            .height(dropletHeight)
-                            .fillMaxWidth()
-                            .padding(horizontal = edgePadding),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        primaryTabs.forEach { (tab, glyph) ->
-                            RootTabButton(
-                                tab = tab,
-                                title = tab.titleFor(),
-                                glyph = glyph,
-                                selected = false,
-                                labelAlpha = labelAlpha,
-                                interactive = false,
-                                colorFilterTint = accentColor,
-                                onClick = {},
-                            )
-                        }
-                    }
-                }
-
-                // ══ Layer 3：水珠指示器（Flutter _lensRect 抬升 + 速度果冻形变）════════
-                if (showIndicator) {
-                    Box(
-                        modifier = Modifier
-                            .graphicsLayer {
-                                val visualPos = if (isRtl) (tabCount - 1) - dockMotion.lens.value else dockMotion.lens.value
-                                translationX = edgePaddingPx +
-                                    (visualPos + 0.5f) * tabWidthPx -
-                                    size.width / 2f
-                                alpha = indicatorAlpha
-                            }
-                            .padding(horizontal = edgePadding)
-                            .meloXLiquidTabSelection(
-                                shape = navShape,
-                                selected = true,
-                                tint = selectionTint,
-                                panelBackdrop = tabsBackdrop,
-                                pressProgress = lensLift,
-                                layerBlock = {
-                                    val (sx, sy) = tabBarLensScale(
-                                        baseWidthPx = size.width,
-                                        baseHeightPx = size.height,
-                                        lift = safeProgress(dockMotion.lift.value),
-                                        jelly = dockMotion.jelly.value,
-                                        density = density.density,
-                                    )
-                                    scaleX = sx
-                                    scaleY = sy
-                                },
-                            )
-                            .height(dropletHeight)
-                            .width(dropletWidth),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                    }
-                }
             }
 
             // ── Layer E: Search Button Foreground & Elastic Press/Drag ──
+            val searchIconSize = lerpDp(28.dp, 27.dp, bounceFrac)
+            val searchIconColor = if (selectedTab == AppTab.Search) {
+                LocalNavigationAccent.current ?: MeloXSystemColors.Red
+            } else {
+                MaterialTheme.colorScheme.onSurface
+            }
             if (showSearch) {
                 val searchContentDescription = AppTab.Search.titleFor()
                 val searchInteractive = searchEnabled && layout.showSearchButton && searchPresence > 0.5f
@@ -817,14 +755,206 @@ internal fun MeloXBottomChrome(
                 ) {
                     RootGlyphIcon(
                         glyph = RootGlyph.Search,
-                        modifier = Modifier.size(lerpDp(28.dp, 27.dp, bounceFrac)),
-                        color = if (selectedTab == AppTab.Search) {
-                            LocalNavigationAccent.current ?: MeloXSystemColors.Red
-                        } else {
-                            MaterialTheme.colorScheme.onSurface
-                        },
+                        modifier = Modifier.size(searchIconSize),
+                        color = searchIconColor,
                         selected = selectedTab == AppTab.Search,
                     )
+                }
+            }
+
+            // ── Layer 2: Full-Row Invisible Capture Sibling (Nav + Search + Fusion) ──
+            // Recorded into `tabsBackdrop` as a pure sibling so the upper droplet
+            // (Layer 3) can refract the adjacent search button and goo fusion neck
+            // without any backdrop recursion.
+            if (showIndicator) {
+                val captureAdjacent = lensLift > 0.001f && showSearch && searchPresence > 0.01f
+                val dropletHalfHPx = with(density) { dropletHeight.toPx().coerceAtLeast(1f) } / 2f
+                val captureNavPill = navPill.copy(
+                    halfHeight = dropletHalfHPx * navTransform.scaleY,
+                    restHalfHeight = dropletHalfHPx,
+                )
+                Box(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .clearAndSetSemantics { }
+                        .alpha(0f)
+                        .layerBackdrop(tabsBackdrop),
+                ) {
+                    // 2a. Nav capture glass surface
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.BottomStart)
+                            .offset(x = navOffsetX, y = 0.dp)
+                            .width(navWidth)
+                            .height(navHeight)
+                            .graphicsLayer {
+                                scaleX = navTransform.scaleX
+                                scaleY = navTransform.scaleY
+                                translationX = navTransform.translationX
+                            },
+                        contentAlignment = Alignment.CenterStart,
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .meloXLiquidCaptureLayer(
+                                    shape = navShape,
+                                    surfaceColor = navigationSurface,
+                                    pressProgress = lensLift,
+                                )
+                                .meloXPanelDecoration(navShape, panelDecoration, navHeight)
+                                .then(if (LocalNavigationLight.current == null) dockHighlight.modifier else Modifier)
+                                .height(dropletHeight)
+                                .fillMaxWidth(),
+                        )
+                    }
+
+                    // 2b. Adjacent search button capture glass (only while lifted)
+                    if (captureAdjacent) {
+                        Box(
+                            modifier = Modifier
+                                .align(Alignment.BottomEnd)
+                                .offset(x = -horizontalMargin, y = 0.dp)
+                                .size(searchSize)
+                                .graphicsLayer {
+                                    alpha = searchPresence
+                                    scaleX = searchTotalScaleX
+                                    scaleY = searchTotalScaleY
+                                    translationX = searchTotalTx
+                                    translationY = searchTotalTy
+                                }
+                                .meloXLiquidCaptureLayer(
+                                    shape = navShape,
+                                    surfaceColor = navigationSurface,
+                                    pressProgress = 1f,
+                                ),
+                        )
+                    }
+
+                    // 2c. Goo fusion bridge capture (drawn above 2a/2b so feather melts facing rims)
+                    if (captureAdjacent && canFuse) {
+                        Box(Modifier.matchParentSize()) {
+                            fusionOverlay(
+                                captureNavPill,
+                                searchPill,
+                                blendDp,
+                                navigationSurface,
+                                blurDp,
+                                darkThemeNow,
+                                tone,
+                            )
+                        }
+                    }
+
+                    // 2d. Nav accent-tinted icons above the fused glass surface
+                    CompositionLocalProvider(LocalGlassTabScale provides tabScale) {
+                        Box(
+                            modifier = Modifier
+                                .align(Alignment.BottomStart)
+                                .offset(x = navOffsetX, y = 0.dp)
+                                .width(navWidth)
+                                .height(navHeight)
+                                .graphicsLayer {
+                                    scaleX = navTransform.scaleX
+                                    scaleY = navTransform.scaleY
+                                    translationX = navTransform.translationX
+                                },
+                            contentAlignment = Alignment.CenterStart,
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .height(dropletHeight)
+                                    .fillMaxWidth()
+                                    .padding(horizontal = edgePadding),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                primaryTabs.forEach { (tab, glyph) ->
+                                    RootTabButton(
+                                        tab = tab,
+                                        title = tab.titleFor(),
+                                        glyph = glyph,
+                                        selected = false,
+                                        labelAlpha = labelAlpha,
+                                        interactive = false,
+                                        colorFilterTint = accentColor,
+                                        onClick = {},
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    // 2e. Search button icon above the fused glass surface
+                    if (captureAdjacent) {
+                        Box(
+                            modifier = Modifier
+                                .align(Alignment.BottomEnd)
+                                .offset(x = -horizontalMargin, y = 0.dp)
+                                .size(searchSize)
+                                .graphicsLayer {
+                                    alpha = searchPresence
+                                    scaleX = searchTotalScaleX
+                                    scaleY = searchTotalScaleY
+                                    translationX = searchTotalTx
+                                    translationY = searchTotalTy
+                                },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            RootGlyphIcon(
+                                glyph = RootGlyph.Search,
+                                modifier = Modifier.size(searchIconSize),
+                                color = searchIconColor,
+                                selected = selectedTab == AppTab.Search,
+                            )
+                        }
+                    }
+                }
+            }
+
+            // ── Layer 3: Upper Droplet Lens (sibling above Layer E & Layer 2) ──
+            if (showIndicator) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.BottomStart)
+                        .offset(x = navOffsetX, y = -(navHeight - dropletHeight) / 2)
+                        .graphicsLayer {
+                            translationX = tabBarDropletTranslationX(
+                                lensPos = dockMotion.lens.value,
+                                tabCount = tabCount,
+                                isRtl = isRtl,
+                                edgePaddingPx = edgePaddingPx,
+                                tabWidthPx = tabWidthPx,
+                                navRestHalfW = navRestHalfW,
+                                navRestCenterX = navRestCenterX,
+                                navOffsetXPx = navOffsetXPx,
+                                chromeMaxWidthPx = chromeMaxWidthPx.toFloat(),
+                                dropletBoxWidthPx = size.width,
+                                navScaleX = navTransform.scaleX,
+                                navTranslationX = navTransform.translationX,
+                            )
+                            alpha = indicatorAlpha
+                        }
+                        .meloXLiquidTabSelection(
+                            shape = navShape,
+                            selected = true,
+                            tint = selectionTint,
+                            panelBackdrop = tabsBackdrop,
+                            pressProgress = lensLift,
+                            layerBlock = {
+                                val (sx, sy) = tabBarLensScale(
+                                    baseWidthPx = size.width,
+                                    baseHeightPx = size.height,
+                                    lift = safeProgress(dockMotion.lift.value),
+                                    jelly = dockMotion.jelly.value,
+                                    density = density.density,
+                                )
+                                scaleX = sx * navTransform.scaleX
+                                scaleY = sy * navTransform.scaleY
+                            },
+                        )
+                        .height(dropletHeight)
+                        .width(dropletWidth),
+                    contentAlignment = Alignment.Center,
+                ) {
                 }
             }
         }
@@ -1096,6 +1226,28 @@ internal fun tabBarPositionAt(
         raw > lastIndex -> lastIndex + tabBarRubberBand(raw - lastIndex, 0.35f)
         else -> raw
     }
+}
+
+internal fun tabBarDropletTranslationX(
+    lensPos: Float,
+    tabCount: Int,
+    isRtl: Boolean,
+    edgePaddingPx: Float,
+    tabWidthPx: Float,
+    navRestHalfW: Float,
+    navRestCenterX: Float,
+    navOffsetXPx: Float,
+    chromeMaxWidthPx: Float,
+    dropletBoxWidthPx: Float,
+    navScaleX: Float,
+    navTranslationX: Float,
+): Float {
+    val visualPos = if (isRtl) (tabCount - 1) - lensPos else lensPos
+    val localCenterX = edgePaddingPx + (visualPos + 0.5f) * tabWidthPx
+    val targetCenterX = navRestCenterX + (localCenterX - navRestHalfW) * navScaleX + navTranslationX
+    val restBoxLeftX = if (isRtl) chromeMaxWidthPx - navOffsetXPx - dropletBoxWidthPx else navOffsetXPx
+    val restBoxCenterX = restBoxLeftX + dropletBoxWidthPx / 2f
+    return (targetCenterX - restBoxCenterX).finiteOrZero()
 }
 
 internal fun tabBarFlingIndex(

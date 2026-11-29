@@ -54,6 +54,50 @@ class MeloXTabBarTest {
         assertEquals(0f, tabBarPositionAt(navWidth - (pad + tabW * 0.5f), navWidth, pad, tabW, 4, isRtl = true), 1e-4f)
     }
 
+    @Test fun dropletTranslationXAlignsWithScaledNavInLtrAndRtl() {
+        val navW = 280f
+        val pad = 10f
+        val tabW = 65f
+        val dropletW = 76f
+        val navOffsetX = 12f
+        val chromeW = 360f
+        val navHalfW = navW / 2f
+
+        // LTR rest on tab 3: center = navOffsetX + pad + 3.5 * tabW = 249.5
+        val ltrRestTx = tabBarDropletTranslationX(
+            lensPos = 3f, tabCount = 4, isRtl = false,
+            edgePaddingPx = pad, tabWidthPx = tabW,
+            navRestHalfW = navHalfW, navRestCenterX = navOffsetX + navHalfW,
+            navOffsetXPx = navOffsetX, chromeMaxWidthPx = chromeW,
+            dropletBoxWidthPx = dropletW, navScaleX = 1f, navTranslationX = 0f,
+        )
+        val ltrRestCenter = navOffsetX + dropletW / 2f + ltrRestTx
+        assertEquals(navOffsetX + pad + 3.5f * tabW, ltrRestCenter, 1e-4f)
+
+        // LTR scaled + translated + overdragged past tab 3
+        val ltrScaledTx = tabBarDropletTranslationX(
+            lensPos = 3.25f, tabCount = 4, isRtl = false,
+            edgePaddingPx = pad, tabWidthPx = tabW,
+            navRestHalfW = navHalfW, navRestCenterX = navOffsetX + navHalfW,
+            navOffsetXPx = navOffsetX, chromeMaxWidthPx = chromeW,
+            dropletBoxWidthPx = dropletW, navScaleX = 1.04f, navTranslationX = 8f,
+        )
+        val expectedLtrScaledCenter = (navOffsetX + navHalfW) + (pad + 3.75f * tabW - navHalfW) * 1.04f + 8f
+        assertEquals(expectedLtrScaledCenter, navOffsetX + dropletW / 2f + ltrScaledTx, 1e-4f)
+
+        // RTL rest on tab 0 (physical right): restBoxLeft = chromeW - navOffsetX - dropletW
+        val rtlNavCenter = chromeW - navOffsetX - navHalfW
+        val rtlTx = tabBarDropletTranslationX(
+            lensPos = 0f, tabCount = 4, isRtl = true,
+            edgePaddingPx = pad, tabWidthPx = tabW,
+            navRestHalfW = navHalfW, navRestCenterX = rtlNavCenter,
+            navOffsetXPx = navOffsetX, chromeMaxWidthPx = chromeW,
+            dropletBoxWidthPx = dropletW, navScaleX = 1f, navTranslationX = 0f,
+        )
+        val rtlBoxCenter = (chromeW - navOffsetX - dropletW) + dropletW / 2f + rtlTx
+        assertEquals(chromeW - navOffsetX - pad - 0.5f * tabW, rtlBoxCenter, 1e-4f)
+    }
+
     @Test fun flingIndexClampsToSingleStepNeighborAndRespectsRtl() {
         assertEquals(2, tabBarFlingIndex(1.1f, pressed = 1, velocityPxPerSec = 1000f, tabWidthPx = 80f, count = 4, isRtl = false))
         assertEquals(2, tabBarFlingIndex(1.1f, pressed = 1, velocityPxPerSec = 5000f, tabWidthPx = 80f, count = 4, isRtl = false))
