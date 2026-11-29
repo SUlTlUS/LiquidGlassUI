@@ -95,28 +95,43 @@ class MeloXTabBarTest {
         assertEquals(12f, tabBarFusionBlendDp(0.5f, 0.25f), 1e-5f)
     }
 
-    @Test fun dockMotionHoldsLiftUntilThresholdThenDropsAndCommitsOnDrag() {
+    @Test fun dockMotionDropsPromptlyWithNativeSpringsAndCommitsOnDrag() {
         val tabs = listOf(AppTab.Home, AppTab.Explore, AppTab.Library, AppTab.Settings)
         val motion = TabBarDockMotion(initialIndex = 0, count = tabs.size)
         motion.press(localX = 40f, position = 0f, hasSelection = true)
         assertEquals(0, motion.pressedIndex)
 
-        // Below touch slop does not start dragging.
+        // Quick tap on the already-selected tab drops lift immediately on release without waiting for 0.975.
+        repeat(2) { motion.advance(1f / 60f) }
+        val quickTap = motion.release(
+            commit = true,
+            velocityX = 0f,
+            tabWidthPx = 75f,
+            isRtl = false,
+            actionTabs = emptySet(),
+            tabs = tabs,
+            selectedIndex = 0,
+            hasSelection = true,
+        )
+        assertNull(quickTap.commitIndex)
+        assertEquals(0f, motion.lift.target, 1e-5f)
+        repeat(30) { motion.advance(1f / 60f) }
+        assertEquals(0f, motion.lift.value, 1e-3f)
+
+        // Press and drag across tabs.
+        motion.press(localX = 40f, position = 0f, hasSelection = true)
         assertFalse(motion.drag(localX = 44f, position = 0.1f, navWidthPx = 320f, navHeightPx = 64f, touchSlopPx = 8f, density = 2f))
         assertFalse(motion.dragging)
 
-        // Crossing into tab 2 reports index crossing and drives stretch + lens follow.
         val crossed = motion.drag(localX = 360f, position = 2.1f, navWidthPx = 320f, navHeightPx = 64f, touchSlopPx = 8f, density = 2f)
         assertTrue(crossed)
         assertTrue(motion.dragging)
         assertEquals(2, motion.pressedIndex)
         assertTrue(motion.stretch.target > 0f)
 
-        // Advance a few frames so jelly reacts to lens velocity.
-        repeat(6) { motion.advance(1f / 60f) }
+        repeat(4) { motion.advance(1f / 60f) }
         assertTrue(abs(motion.jelly.value) > 0.001f)
 
-        // Release early before lift hits 0.975: lift must stay targeting 1f until ready, then drop to 0f.
         val release = motion.release(
             commit = true,
             velocityX = 0f,
@@ -130,15 +145,14 @@ class MeloXTabBarTest {
         assertEquals(2, release.commitIndex)
         assertFalse(release.flingChanged)
         assertNull(motion.pressedIndex)
-        assertEquals(1f, motion.lift.target, 1e-5f)
 
-        repeat(120) { motion.advance(1f / 60f) }
-        assertEquals(0f, motion.lift.value, 1e-2f)
+        repeat(60) { motion.advance(1f / 60f) }
+        assertEquals(0f, motion.lift.value, 1e-3f)
         assertEquals(2f, motion.lens.value, 1e-2f)
         assertEquals(0f, motion.stretch.value, 1e-2f)
     }
 
-    @Test fun searchMotionRespectsLimitDragAndSettlesAfterPeak() {
+    @Test fun searchMotionRespectsLimitDragAndReleasesImmediately() {
         val limited = TabBarSearchMotion()
         val unlimited = TabBarSearchMotion()
         limited.press()
@@ -147,10 +161,9 @@ class MeloXTabBarTest {
         unlimited.drag(Offset(-200f, 0f), widthPx = 120f, heightPx = 120f, density = 2f, limitDrag = false)
         assertTrue(abs(unlimited.pullX.target) > abs(limited.pullX.target))
 
-        // Early release holds lift target at 1f until lift crosses 0.975, then returns to 0f.
         limited.release()
-        assertEquals(1f, limited.lift.target, 1e-5f)
-        repeat(120) { limited.advance(1f / 60f) }
+        assertEquals(0f, limited.lift.target, 1e-5f)
+        repeat(60) { limited.advance(1f / 60f) }
         assertEquals(0f, limited.lift.value, 1e-2f)
         assertEquals(0f, limited.pullX.value, 1e-2f)
     }

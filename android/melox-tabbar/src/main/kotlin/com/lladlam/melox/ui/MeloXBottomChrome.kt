@@ -1180,12 +1180,6 @@ internal fun tabBarLensScale(
 internal fun tabBarFusionBlendDp(navLift: Float, searchLift: Float): Float =
     8f + 8f * maxOf(safeProgress(navLift), safeProgress(searchLift))
 
-private fun tabBarDurationSpring(durationMs: Int, bounce: Float = 0f): SpringSpec<Float> = spring(
-    stiffness = (4.0 * PI * PI / (durationMs / 1000.0).let { it * it }).toFloat(),
-    dampingRatio = (1f - bounce).coerceIn(0.05f, 1f),
-    visibilityThreshold = 0.001f,
-)
-
 internal class TabBarRetargetSpring(initial: Float = 0f, private val rest: Float = 0.001f) {
     var value by mutableFloatStateOf(initial)
         private set
@@ -1195,8 +1189,8 @@ internal class TabBarRetargetSpring(initial: Float = 0f, private val rest: Float
         private set
     var target by mutableFloatStateOf(initial)
         private set
-    private var stiffness = 311f
-    private var dampingRatio = 0.593f
+    private var stiffness = 1000f
+    private var dampingRatio = 1f
 
     val acceleration: Float
         get() = -stiffness * (value - target) - 2f * dampingRatio * sqrt(stiffness) * velocity
@@ -1214,7 +1208,8 @@ internal class TabBarRetargetSpring(initial: Float = 0f, private val rest: Float
         target = nextTarget
         stiffness = spec.stiffness
         dampingRatio = spec.dampingRatio
-        moving = abs(value - target) > rest || abs(velocity) > rest * sqrt(stiffness.coerceAtLeast(0.001f))
+        val velThreshold = rest * maxOf(sqrt(stiffness.coerceAtLeast(0.001f)), 62.5f)
+        moving = abs(value - target) > rest || abs(velocity) > velThreshold
         if (!moving) {
             value = target
             velocity = 0f
@@ -1262,7 +1257,8 @@ internal class TabBarRetargetSpring(initial: Float = 0f, private val rest: Float
         }
         value = (target.toDouble() + end).toFloat()
         velocity = endVelocity.toFloat()
-        if (abs(value - target) < rest && abs(velocity) < rest * omega.toFloat()) {
+        val velThreshold = rest * maxOf(omega.toFloat(), 62.5f)
+        if (abs(value - target) < rest && abs(velocity) < velThreshold) {
             value = target
             velocity = 0f
             moving = false
@@ -1287,13 +1283,14 @@ internal class TabBarDockMotion(initialIndex: Int, val count: Int) {
     private var pressX = 0f
     private var dropping = false
 
-    private val travelSpec = tabBarDurationSpring(400, 0.15f)
+    // Restore original Android native DampedDragState & InteractiveHighlight spring specs.
+    private val travelSpec = spring<Float>(dampingRatio = 1f, stiffness = 1000f, visibilityThreshold = 0.001f)
     private val bouncyReturnSpec = spring<Float>(dampingRatio = 0.6f, stiffness = 380f, visibilityThreshold = 0.001f)
-    private val liftSpec = tabBarDurationSpring(250, 0f)
-    private val followSpec = spring<Float>(dampingRatio = 0.9f, stiffness = 1024f, visibilityThreshold = 0.001f)
-    private val jellySpec = spring<Float>(dampingRatio = 0.4f, stiffness = 100f, visibilityThreshold = 0.003f)
-    private val pressSpec = spring<Float>(dampingRatio = 0.593f, stiffness = 311f, visibilityThreshold = 0.001f)
-    private val trackSpec = tabBarDurationSpring(120, 0f)
+    private val liftSpec = spring<Float>(dampingRatio = 1f, stiffness = 1000f, visibilityThreshold = 0.001f)
+    private val followSpec = spring<Float>(dampingRatio = 1f, stiffness = 1000f, visibilityThreshold = 0.001f)
+    private val jellySpec = spring<Float>(dampingRatio = 0.5f, stiffness = 300f, visibilityThreshold = 0.003f)
+    private val pressSpec = spring<Float>(dampingRatio = 0.5f, stiffness = 300f, visibilityThreshold = 0.001f)
+    private val trackSpec = spring<Float>(dampingRatio = 1f, stiffness = 1000f, visibilityThreshold = 0.001f)
 
     private fun indexAt(position: Float): Int =
         position.roundToInt().coerceIn(0, (count - 1).coerceAtLeast(0))
@@ -1390,9 +1387,8 @@ internal class TabBarDockMotion(initialIndex: Int, val count: Int) {
     }
 
     private fun dropLift() {
-        if (dropping && pressedIndex == null && lift.value >= 0.975f &&
-            abs(lens.target - lens.value) <= 0.04f
-        ) {
+        val threshold = (count - 1).coerceAtLeast(1) * 0.025f
+        if (dropping && pressedIndex == null && abs(lens.target - lens.value) <= threshold) {
             dropping = false
             lift.springTo(0f, liftSpec)
         }
@@ -1426,13 +1422,11 @@ internal class TabBarSearchMotion {
     val pullX = TabBarRetargetSpring()
     val pullY = TabBarRetargetSpring()
     private val channels = listOf(lift, pullX, pullY)
-    private var releasing = false
 
-    private val pressSpec = spring<Float>(dampingRatio = 0.593f, stiffness = 311f, visibilityThreshold = 0.001f)
-    private val trackSpec = tabBarDurationSpring(120, 0f)
+    private val pressSpec = spring<Float>(dampingRatio = 0.5f, stiffness = 300f, visibilityThreshold = 0.001f)
+    private val trackSpec = spring<Float>(dampingRatio = 1f, stiffness = 1000f, visibilityThreshold = 0.001f)
 
     fun press() {
-        releasing = false
         lift.springTo(1f, pressSpec)
     }
 
@@ -1444,22 +1438,13 @@ internal class TabBarSearchMotion {
     }
 
     fun release() {
+        lift.springTo(0f, pressSpec)
         pullX.springTo(0f, pressSpec)
         pullY.springTo(0f, pressSpec)
-        releasing = true
-        settle()
-    }
-
-    private fun settle() {
-        if (releasing && lift.value >= 0.975f) {
-            releasing = false
-            lift.springTo(0f, pressSpec)
-        }
     }
 
     fun advance(seconds: Float) {
         lift.advance(seconds)
-        settle()
         pullX.advance(seconds)
         pullY.advance(seconds)
     }
