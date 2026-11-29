@@ -1,6 +1,12 @@
 package com.lladlam.melox.ui
 
+import androidx.compose.ui.geometry.Offset
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.math.abs
 
 class MeloXTabBarTest {
     @Test fun indexedHostTabsKeepSeparateActionAndArbitrarySlotCount() {
@@ -26,4 +32,127 @@ class MeloXTabBarTest {
     fun searchIsNotAPrimaryTab() = validateMeloXTabs(listOf(AppTab.Home, AppTab.Search), AppTab.Home)
     @Test(expected = IllegalArgumentException::class)
     fun absentSelectionFails() = validateMeloXTabs(listOf(AppTab.Home), AppTab.Library)
+
+    @Test fun rubberBandIsAsymptoticAndSymmetric() {
+        assertEquals(0f, tabBarRubberBand(0f, 10f), 1e-5f)
+        val pos = tabBarRubberBand(1000f, 10f)
+        assertTrue(pos > 9f && pos < 10f)
+        assertEquals(-pos, tabBarRubberBand(-1000f, 10f), 1e-5f)
+        assertEquals(0f, tabBarRubberBand(Float.NaN, 10f), 1e-5f)
+    }
+
+    @Test fun positionAtMapsInteriorAndAsymptoticallyOverdragsEndsForLtrAndRtl() {
+        val navWidth = 320f
+        val pad = 10f
+        val tabW = 75f
+        assertEquals(0f, tabBarPositionAt(pad + tabW * 0.5f, navWidth, pad, tabW, 4, isRtl = false), 1e-4f)
+        assertEquals(3f, tabBarPositionAt(pad + tabW * 3.5f, navWidth, pad, tabW, 4, isRtl = false), 1e-4f)
+        val leftOver = tabBarPositionAt(-200f, navWidth, pad, tabW, 4, isRtl = false)
+        assertTrue(leftOver < 0f && leftOver > -0.35f)
+        val rightOver = tabBarPositionAt(navWidth + 200f, navWidth, pad, tabW, 4, isRtl = false)
+        assertTrue(rightOver > 3f && rightOver < 3.35f)
+        assertEquals(0f, tabBarPositionAt(navWidth - (pad + tabW * 0.5f), navWidth, pad, tabW, 4, isRtl = true), 1e-4f)
+    }
+
+    @Test fun flingIndexClampsToSingleStepNeighborAndRespectsRtl() {
+        assertEquals(2, tabBarFlingIndex(1.1f, pressed = 1, velocityPxPerSec = 1000f, tabWidthPx = 80f, count = 4, isRtl = false))
+        assertEquals(2, tabBarFlingIndex(1.1f, pressed = 1, velocityPxPerSec = 5000f, tabWidthPx = 80f, count = 4, isRtl = false))
+        assertEquals(0, tabBarFlingIndex(1.0f, pressed = 1, velocityPxPerSec = -1000f, tabWidthPx = 80f, count = 4, isRtl = false))
+        assertEquals(0, tabBarFlingIndex(1.0f, pressed = 1, velocityPxPerSec = 1000f, tabWidthPx = 80f, count = 4, isRtl = true))
+    }
+
+    @Test fun capsuleAndSearchTransformsMatchFlutterGrowthAndStretch() {
+        val density = 3f
+        val nav = tabBarCapsuleTransform(navWidthPx = 800f, navHeightPx = 180f, lift = 1f, pullPx = 20f, density = density)
+        val expectedSwell = 1f + 8f * density / 800f
+        assertEquals(expectedSwell, nav.scaleY, 1e-4f)
+        assertEquals(expectedSwell * (1f + 20f / 800f * 0.12f), nav.scaleX, 1e-4f)
+        assertEquals(20f, nav.translationX, 1e-4f)
+
+        val search = tabBarSearchTransform(searchSizePx = 180f, lift = 1f, pullX = -18f, pullY = 9f, density = density)
+        val expectedSearchSwell = 1f + minOf(0.25f, 16f * density / 180f)
+        assertEquals(expectedSearchSwell * (1f + 18f / 180f * 0.5f), search.scaleX, 1e-4f)
+        assertEquals(expectedSearchSwell * (1f + 9f / 180f * 0.5f), search.scaleY, 1e-4f)
+        assertEquals(-18f, search.translationX, 1e-4f)
+        assertEquals(9f, search.translationY, 1e-4f)
+    }
+
+    @Test fun lensScaleGrowsBy16dpAndAppliesJellyAspectDeformation() {
+        val density = 2f
+        val (restSx, restSy) = tabBarLensScale(100f, 50f, lift = 0f, jelly = 0f, density = density)
+        assertEquals(1f, restSx, 1e-5f)
+        assertEquals(1f, restSy, 1e-5f)
+
+        val (liftedSx, liftedSy) = tabBarLensScale(100f, 50f, lift = 1f, jelly = 0.1f, density = density)
+        assertEquals((100f + 32f) / 100f * 1.1f, liftedSx, 1e-4f)
+        assertEquals((50f + 32f) / 50f * (1f - 0.14f), liftedSy, 1e-4f)
+    }
+
+    @Test fun fusionBlendMatchesFlutterFormula() {
+        assertEquals(8f, tabBarFusionBlendDp(0f, 0f), 1e-5f)
+        assertEquals(16f, tabBarFusionBlendDp(1f, 0f), 1e-5f)
+        assertEquals(16f, tabBarFusionBlendDp(0.2f, 1f), 1e-5f)
+        assertEquals(12f, tabBarFusionBlendDp(0.5f, 0.25f), 1e-5f)
+    }
+
+    @Test fun dockMotionHoldsLiftUntilThresholdThenDropsAndCommitsOnDrag() {
+        val tabs = listOf(AppTab.Home, AppTab.Explore, AppTab.Library, AppTab.Settings)
+        val motion = TabBarDockMotion(initialIndex = 0, count = tabs.size)
+        motion.press(localX = 40f, position = 0f, hasSelection = true)
+        assertEquals(0, motion.pressedIndex)
+
+        // Below touch slop does not start dragging.
+        assertFalse(motion.drag(localX = 44f, position = 0.1f, navWidthPx = 320f, navHeightPx = 64f, touchSlopPx = 8f, density = 2f))
+        assertFalse(motion.dragging)
+
+        // Crossing into tab 2 reports index crossing and drives stretch + lens follow.
+        val crossed = motion.drag(localX = 360f, position = 2.1f, navWidthPx = 320f, navHeightPx = 64f, touchSlopPx = 8f, density = 2f)
+        assertTrue(crossed)
+        assertTrue(motion.dragging)
+        assertEquals(2, motion.pressedIndex)
+        assertTrue(motion.stretch.target > 0f)
+
+        // Advance a few frames so jelly reacts to lens velocity.
+        repeat(6) { motion.advance(1f / 60f) }
+        assertTrue(abs(motion.jelly.value) > 0.001f)
+
+        // Release early before lift hits 0.975: lift must stay targeting 1f until ready, then drop to 0f.
+        val release = motion.release(
+            commit = true,
+            velocityX = 0f,
+            tabWidthPx = 75f,
+            isRtl = false,
+            actionTabs = emptySet(),
+            tabs = tabs,
+            selectedIndex = 0,
+            hasSelection = true,
+        )
+        assertEquals(2, release.commitIndex)
+        assertFalse(release.flingChanged)
+        assertNull(motion.pressedIndex)
+        assertEquals(1f, motion.lift.target, 1e-5f)
+
+        repeat(120) { motion.advance(1f / 60f) }
+        assertEquals(0f, motion.lift.value, 1e-2f)
+        assertEquals(2f, motion.lens.value, 1e-2f)
+        assertEquals(0f, motion.stretch.value, 1e-2f)
+    }
+
+    @Test fun searchMotionRespectsLimitDragAndSettlesAfterPeak() {
+        val limited = TabBarSearchMotion()
+        val unlimited = TabBarSearchMotion()
+        limited.press()
+        unlimited.press()
+        limited.drag(Offset(-200f, 0f), widthPx = 120f, heightPx = 120f, density = 2f, limitDrag = true)
+        unlimited.drag(Offset(-200f, 0f), widthPx = 120f, heightPx = 120f, density = 2f, limitDrag = false)
+        assertTrue(abs(unlimited.pullX.target) > abs(limited.pullX.target))
+
+        // Early release holds lift target at 1f until lift crosses 0.975, then returns to 0f.
+        limited.release()
+        assertEquals(1f, limited.lift.target, 1e-5f)
+        repeat(120) { limited.advance(1f / 60f) }
+        assertEquals(0f, limited.lift.value, 1e-2f)
+        assertEquals(0f, limited.pullX.value, 1e-2f)
+    }
 }
+

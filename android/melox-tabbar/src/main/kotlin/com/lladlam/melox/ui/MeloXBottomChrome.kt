@@ -6,6 +6,8 @@ import androidx.annotation.StringRes
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -21,8 +23,11 @@ import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.inset
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.res.*
 import androidx.compose.ui.semantics.*
@@ -36,9 +41,9 @@ import com.kyant.shapes.Capsule
 import com.lladlam.melox.R
 import com.lladlam.melox.ui.animation.*
 import com.lladlam.melox.ui.glass.*
-import com.lladlam.melox.ui.glass.publicdemo.*
 import com.lladlam.melox.ui.settings.MeloXSettingsRuntime
-import kotlinx.coroutines.launch
+import com.lladlam.melox.ui.theme.isMeloXDarkTheme
+import kotlinx.coroutines.flow.first
 import kotlin.math.*
 
 data class AppTab(val name: String, @StringRes val titleRes: Int = 0) : java.io.Serializable {
@@ -264,12 +269,36 @@ internal fun MeloXBottomChrome(
             //   否则在 d 处于中间态时，容器色 / 指示器色会与别层的进度脱节。
             val tone = bottomBarTone()
             val frostedGlass = MeloXSettingsRuntime.frostedGlassEnabled
-            // BiliNext L131-133：containerColor = 0xFAFAFA/0x121212 @ 0.35
-            val containerColor = lerp(
-                Color(0xFFFAFAFA).copy(0.35f),
-                Color(0xFF121212).copy(0.35f),
-                tone,
-            )
+            val density = LocalDensity.current
+            val haptic = LocalHapticFeedback.current
+            val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+            val panelDecoration = LocalMeloXPanelDecoration.current
+            val fusionOverlay = LocalNavigationFusion.current
+            val limitButtonDrag = LocalNavigationLimitDrag.current
+            val currentActionTabs by rememberUpdatedState(LocalMeloXActionTabs.current)
+            val currentLimitDrag by rememberUpdatedState(limitButtonDrag)
+            val tabCount = primaryTabs.size.coerceAtLeast(1)
+
+            // BiliNext L152-156：tabWidth = (maxWidth − 20dp) / n（= 两侧 10dp padding）
+            val meloxParameters = LocalNavigationPreset.current == GlassTabBarPreset.MeloX
+            val edgePadding = if (meloxParameters) 10.dp else 4.dp
+            val edgePaddingPx = with(density) { edgePadding.toPx() }
+            // Match Modifier.width's pixel rounding and parent clamp without
+            // subcomposing the tab content on every animated width change.
+            val measuredNavWidthPx = with(density) { navWidth.roundToPx().coerceIn(0, chromeMaxWidthPx) }
+            val measuredNavWidth = with(density) { measuredNavWidthPx.toDp() }
+            val navHeightPx = with(density) { navHeight.toPx().coerceAtLeast(1f) }
+            val chromeHeightPx = with(density) { chromeHeight.toPx().coerceAtLeast(1f) }
+            val tabWidth = ((measuredNavWidth - edgePadding * 2) / tabCount).coerceAtLeast(1.dp)
+            val tabWidthPx = with(density) { tabWidth.toPx() }
+
+            // ★ 核心恒等式：水珠与 Layer 2 **等高**，两者都比 Layer 1 矮 8dp
+            val dropletHeight = (navHeight - 8.dp).coerceAtLeast(1.dp)
+            val capsuleEdgeInset = 4.dp
+            val dropletWidth = (if (meloxParameters) tabWidth * 1.15f + 2.dp else tabWidth)
+                .coerceAtMost(tabWidth + (edgePadding - capsuleEdgeInset) * 2f)
+                .coerceAtLeast(1.dp)
+
             // 指示器本体涂层（官方口径，黑白）
             val selectionTint = lerp(
                 Color.Black.copy(0.1f),
@@ -277,252 +306,331 @@ internal fun MeloXBottomChrome(
                 tone,
             )
 
+            val selectedIndex = primaryTabs.indexOfFirst { it.first == selectedTab }
+            val dockExpanded = progress < 0.56f
+            val currentProgress by rememberUpdatedState(progress)
+            val currentSelectedTab by rememberUpdatedState(selectedTab)
+            val currentPrimaryTabs by rememberUpdatedState(primaryTabs)
+            val currentTabWidthPx by rememberUpdatedState(tabWidthPx)
+            val currentEdgePaddingPx by rememberUpdatedState(edgePaddingPx)
+            val currentNavWidthPx by rememberUpdatedState(measuredNavWidthPx.coerceAtLeast(1))
+            val currentNavHeightPx by rememberUpdatedState(navHeightPx)
+            val currentOnSelect by rememberUpdatedState(onSelect)
+            val currentSelectedIndex by rememberUpdatedState(selectedIndex)
+            val currentIsRtl by rememberUpdatedState(isRtl)
+            val currentSearchEnabled by rememberUpdatedState(searchEnabled)
+            val currentShowSearchButton by rememberUpdatedState(layout.showSearchButton)
+            val currentSearchPresence by rememberUpdatedState(searchPresence)
+
+            // Flutter FloatingNavigationBar / GlassTabBar spring driver:
+            // continuous retargeting for lens follow, overdrag rubber-band,
+            // bar press swell/pull, velocity-driven jelly, and lift hold.
+            val dockMotion = remember(tabCount) {
+                TabBarDockMotion(selectedIndex.coerceAtLeast(0), tabCount)
+            }
+            LaunchedEffect(dockMotion) { dockMotion.run() }
+
+            val searchMotion = remember { TabBarSearchMotion() }
+            LaunchedEffect(searchMotion) { searchMotion.run() }
+
+            var prevSelectedTab by remember { mutableStateOf(selectedTab) }
+            LaunchedEffect(selectedIndex, dockExpanded, selectedTab) {
+                if (dockExpanded && selectedIndex >= 0) {
+                    dockMotion.select(
+                        index = selectedIndex,
+                        bouncy = prevSelectedTab == AppTab.Search && selectedTab != AppTab.Search,
+                    )
+                }
+                prevSelectedTab = selectedTab
+            }
+
+            val navLift = dockMotion.swell.value.coerceAtLeast(0f)
+            val navPullPx = dockMotion.stretch.value.finiteOrZero()
+            val navTransform = tabBarCapsuleTransform(
+                navWidthPx = measuredNavWidthPx.coerceAtLeast(1).toFloat(),
+                navHeightPx = navHeightPx,
+                lift = navLift,
+                pullPx = navPullPx,
+                density = density.density,
+            )
+
+            val searchSizePx = with(density) { searchSize.toPx().coerceAtLeast(1f) }
+            val searchLift = searchMotion.lift.value.coerceAtLeast(0f)
+            val searchTransform = tabBarSearchTransform(
+                searchSizePx = searchSizePx,
+                lift = searchLift,
+                pullX = searchMotion.pullX.value.finiteOrZero(),
+                pullY = searchMotion.pullY.value.finiteOrZero(),
+                density = density.density,
+            )
+            val searchRevealScale = 0.72f + 0.28f * searchPresence
+            val searchTotalScaleX = (searchRevealScale * searchTransform.scaleX).finiteOrZero()
+            val searchTotalScaleY = (searchRevealScale * searchTransform.scaleY).finiteOrZero()
+            val searchTotalTx = (with(density) { 20.dp.toPx() } * (1f - searchPresence) +
+                searchTransform.translationX).finiteOrZero()
+            val searchTotalTy = searchTransform.translationY.finiteOrZero()
+
+            val dockHighlight = remember(dockScope, dockMotion) {
+                InteractiveHighlight(
+                    animationScope = dockScope,
+                    cancelOnConsumed = false,
+                    position = { size, _ ->
+                        Offset(
+                            currentEdgePaddingPx + (dockMotion.lens.value + 0.5f) * currentTabWidthPx,
+                            size.height / 2f,
+                        )
+                    },
+                )
+            }
+
+            // ── Layer A: Navigation Capsule Glass Background ──
             Box(
                 modifier = Modifier
                     .align(Alignment.BottomStart)
                     .offset(x = navOffsetX, y = 0.dp)
                     .width(navWidth)
-                    .height(navHeight),
-                contentAlignment = Alignment.CenterStart,
-            ) {
-                val density = LocalDensity.current
-                val panelDecoration = LocalMeloXPanelDecoration.current
-                val currentActionTabs by rememberUpdatedState(LocalMeloXActionTabs.current)
-                val tabCount = primaryTabs.size.coerceAtLeast(1)
-
-                // BiliNext L152-156：tabWidth = (maxWidth − 20dp) / n（= 两侧 10dp padding）
-                val meloxParameters = LocalNavigationPreset.current == GlassTabBarPreset.MeloX
-                val edgePadding = if (meloxParameters) 10.dp else 4.dp
-                // Match Modifier.width's pixel rounding and parent clamp without
-                // subcomposing the tab content on every animated width change.
-                val measuredNavWidthPx = with(density) { navWidth.roundToPx().coerceIn(0, chromeMaxWidthPx) }
-                val measuredNavWidth = with(density) { measuredNavWidthPx.toDp() }
-                val tabWidth = ((measuredNavWidth - edgePadding * 2) / tabCount).coerceAtLeast(1.dp)
-                val tabWidthPx = with(density) { tabWidth.toPx() }
-
-                // ★ 核心恒等式：水珠与 Layer 2 **等高**，两者都比 Layer 1 矮 8dp
-                //   （BiliNext：L1=55dp / L2=DropletHeight=47dp / L3=47dp）
-                val dropletHeight = (navHeight - 8.dp).coerceAtLeast(1.dp)
-                // ⚠ `dropletWidth` 必须夹取，`dropletHeight` 同理（上面已夹）。
-                //   `navWidth` 是**不夹取的弹簧**（见 `lerpDpBouncy` 的注释），收缩/回弹过冲的
-                //   某一帧会跌破 `compactSize`(48dp)；而 `tabWidth = (navWidth − 20dp)/tabCount`
-                //   在 navWidth < 20dp 时变负 ⇒ `dropletWidth` 跟着变 0 / 负。
-                //   水珠是 `drawBackdrop` 节点，0 或负尺寸会让 `GraphicsLayer.record()` 拿到
-                //   空/非法尺寸并在 draw 阶段直接抛（不在任何 try/catch 内）。
-                //   360dp 宽 / 固定 4 tab 过冲后仍为正所以不触发；
-                //   **窄屏（320~340dp）、折叠屏外屏、开「显示大小」放大**的机型会。
-                //   夹到 1.dp 只在退化帧生效，正常区间数值完全不变。
-                // ★ 边缘 inset 约束：水珠左右必须离胶囊外缘 ≥ `capsuleEdgeInset`，
-                //   否则 2-tab 服务 / 横屏（tabWidth 变大）时 `tabWidth*1.15+2` 会超出胶囊。
-                //   几何（value=0 时 left = edgePadding + 0.5·tabWidth − width/2）：
-                //     left ≥ capsuleEdgeInset ⇒ width ≤ tabWidth + 2·(edgePadding − capsuleEdgeInset)
-                //   `coerceAtMost` 只在会溢出时收缩；正常 4-tab 竖屏不触发，观感零变化。
-                //   capsuleEdgeInset=4dp 与上下 inset（(navHeight−dropletHeight)/2=4dp）严格一致。
-                val capsuleEdgeInset = 4.dp
-                val dropletWidth = (if (meloxParameters) tabWidth * 1.15f + 2.dp else tabWidth)
-                    .coerceAtMost(tabWidth + (edgePadding - capsuleEdgeInset) * 2f)
-                    .coerceAtLeast(1.dp)
-
-                val selectedIndex = primaryTabs.indexOfFirst { it.first == selectedTab }
-                val dockExpanded = progress < 0.56f
-                val currentProgress by rememberUpdatedState(progress)
-                val currentSelectedTab by rememberUpdatedState(selectedTab)
-                val currentPrimaryTabs by rememberUpdatedState(primaryTabs)
-                val currentTabWidthPx by rememberUpdatedState(tabWidthPx)
-                val currentOnSelect by rememberUpdatedState(onSelect)
-                // ⚠ **必须走 rememberUpdatedState**（2026-09-25 修 bug）。
-                //   `dampedDock` 是 `remember(tabCount)` —— 只有 tab 数变化才会重建，
-                //   所以它内部所有 lambda 会在**首次组合**时把当时的局部值**捕获死**。
-                //   `selectedIndex` 若不是 State 包装，`onDragStopped` 里那句
-                //   `if (target != selectedIndex)` 就永远在跟「App 启动时的选中下标」比：
-                //   启动在首页(0) ⇒ 拖动指示器回首页时 `0 != 0` 为假 ⇒ **不触发切换**
-                //   （真机症状：「拖到首页 tab 没反应，只有点击才行」）。
-                val currentSelectedIndex by rememberUpdatedState(selectedIndex)
-                // onTap 里要把「水珠局部坐标」换算回 tab 下标，需要水珠宽度（见 onTap 注释）。
-                val currentDropletWidthPx by rememberUpdatedState(with(density) { dropletWidth.toPx() })
-
-                // BiliNext L158-166 面板 recoil：拖动时整条面板轻微反向偏移
-                val panelOffsetAnim = remember { Animatable(0f) }
-                val currentNavWidthPx by rememberUpdatedState(measuredNavWidthPx.coerceAtLeast(1))
-                val panelOffset by remember(density) {
-                    derivedStateOf {
-                        val fraction = (panelOffsetAnim.value / currentNavWidthPx)
-                            .coerceIn(-1f, 1f)
-                        val sign = if (fraction >= 0f) 1f else -1f
-                        with(density) {
-                            4.dp.toPx() * sign * EaseOut.transform(abs(fraction))
-                        }
+                    .height(navHeight)
+                    .graphicsLayer {
+                        scaleX = navTransform.scaleX
+                        scaleY = navTransform.scaleY
+                        translationX = navTransform.translationX
                     }
-                }
-
-                val dampedDock = remember(tabCount) {
-                    PublicDampedDragAnimation(
-                        animationScope = dockScope,
-                        initialValue = selectedIndex.coerceAtLeast(0).toFloat(),
-                        valueRange = 0f..(tabCount - 1).toFloat(),
-                        visibilityThreshold = 0.001f,
-                        initialScale = 1f,
-                        // BiliNext L185：pressedScale = 78/56
-                        pressedScale = 78f / 56f,
-                        onTap = { position ->
-                            // ⚠ position.x 是**水珠局部**坐标（手势挂在 L3 水珠 Box 上，
-                            //   宽仅 ~1.15 个 tab）。旧算法把它当面板坐标直接除 tabWidthPx
-                            //   ⇒ 恒落在 0/1 ⇒「点水珠盖着的 tab 必跳首页」。
-                            //   换算：水珠中心当前停在 value 格，落点 = value + 局部位移/tabWidth。
-                            val index = (value +
-                                (position.x - currentDropletWidthPx / 2f) /
-                                currentTabWidthPx.coerceAtLeast(1f))
-                                .roundToInt()
-                                .coerceIn(0, tabCount - 1)
-                            if (currentProgress < 0.56f) {
-                                currentOnSelect(currentPrimaryTabs[index].first)
-                            } else if (currentProgress >= 0.68f) {
-                                currentOnSelect(currentSelectedTab)
-                            }
-                        },
-                        onDragStopped = {
-                            val target = targetValue.roundToInt().coerceIn(0, tabCount - 1)
-                            val actionOnly = currentPrimaryTabs[target].first in currentActionTabs
-                            animateToValue(if (actionOnly) currentSelectedIndex.coerceAtLeast(0).toFloat() else target.toFloat())
-                            // ⚠ 用 `currentSelectedIndex`（rememberUpdatedState）而不是捕获死的
-                            //   `selectedIndex` —— 见上面 currentSelectedIndex 的长注释。
-                            if (actionOnly || target != currentSelectedIndex) {
-                                currentOnSelect(currentPrimaryTabs[target].first)
-                            }
-                            dockScope.launch {
-                                panelOffsetAnim.animateTo(
-                                    0f,
-                                    spring(dampingRatio = 1f, stiffness = 300f, visibilityThreshold = 0.5f),
-                                )
-                            }
-                        },
-                        onDrag = { _, dragAmount ->
-                            updateValue(
-                                (targetValue + dragAmount.x / currentTabWidthPx.coerceAtLeast(1f))
-                                    .coerceIn(0f, (tabCount - 1).toFloat()),
-                            )
-                            dockScope.launch {
-                                panelOffsetAnim.snapTo(panelOffsetAnim.value + dragAmount.x)
-                            }
-                        },
+                    .meloXLiquidBottomBar(
+                        shape = navShape,
+                        tint = bottomLiquidGlassTint(),
+                        surfaceColor = navigationSurface,
+                        pressProgress = 0f,
+                        panelDecoration = panelDecoration,
                     )
-                }
-                // 「呼出」判定：上一个选中是搜索 ⇒ 这次是从搜索返回，水珠要 Q 弹落格
-                // （animateToValueBouncy 带过冲）；普通 tab 切换 / 拖拽回位仍走临界阻尼。
-                var prevSelectedTab by remember { mutableStateOf(selectedTab) }
-                LaunchedEffect(selectedIndex, dockExpanded, selectedTab) {
-                    if (dockExpanded && selectedIndex >= 0) {
-                        if (prevSelectedTab == AppTab.Search && selectedTab != AppTab.Search) {
-                            dampedDock.animateToValueBouncy(selectedIndex.toFloat())
-                        } else {
-                            dampedDock.animateToValue(selectedIndex.toFloat())
-                        }
-                    }
-                    prevSelectedTab = selectedTab
-                }
-                val dockHighlight = remember(dockScope, dampedDock) {
-                    InteractiveHighlight(
-                        animationScope = dockScope,
-                        cancelOnConsumed = false,
-                        position = { size, _ ->
-                            // BiliNext：(value + 0.5) × tabWidthPx + panelOffset
-                            Offset(
-                                (dampedDock.value + 0.5f) * currentTabWidthPx + panelOffset,
-                                size.height / 2f,
-                            )
-                        },
-                    )
-                }
+                    .then(if (LocalNavigationLight.current == null) dockHighlight.modifier else Modifier),
+            )
 
-                val tabsBackdrop = rememberLayerBackdrop()
-                // BiliNext L245：L2 的 tab 缩放（按压时图标放大 1.2×，只作用于捕获层内容）
-                val tabScale: () -> Float = { lerp(1f, 1.2f, dampedDock.pressProgress) }
-                // BiliNext L130：`accentColor = if (isDarkTheme) TabAccentDark else TabAccentLight`。
-                // MeloX 保留自己的口径 —— 强调色 = 主题红（与选中 tab / 收缩态圆心标一致）。
-                val accentColor = LocalNavigationAccent.current ?: MeloXSystemColors.Red
-
-                // ══ Layer 1：可见面板（BiliNext 原样）════════════════════════════
-                // ⚠ **收缩态必须把 tab 行淡出**（2026-09-25 修 bug）：
-                //   `navWidth` 会从展开 272dp 弹簧到 `compactSize` 48dp，而本 Row 里是
-                //   `primaryTabs.forEach { RootTabButton(weight(1f)) }` —— 4 个 tab 在
-                //   48dp − 20dp(padding) = 28dp 里各分 7dp，24dp 图标互相重叠、挤出容器，
-                //   真机表现为**左侧一个糊成一团的畸形图标**（截图 tmp/mx_col2_bar.png）。
-                //   ⇒ 用既有的 `expandedLayerAlpha`（progress 0.43→0.72 之间淡出）把
-                //     **图标那层**隐去，收缩态改由下面的 compact 层渲染单个圆心标。
-                //   ⚠ 淡出必须只作用在**内容**上，不能连 `meloXLiquidBottomBar` 一起淡 ——
-                //     面板玻璃在收缩全程都得在（否则收缩中胶囊会闪一下消失）。
-                Row(
+            // ── Layer B: Search Button Glass Background ──
+            val showSearch = layout.showSearchButton || searchPresence > 0f
+            if (showSearch) {
+                Box(
                     modifier = Modifier
-                        .graphicsLayer { translationX = panelOffset }
+                        .align(Alignment.BottomEnd)
+                        .offset(x = -horizontalMargin, y = 0.dp)
+                        .size(searchSize)
+                        .graphicsLayer {
+                            alpha = searchPresence
+                            scaleX = searchTotalScaleX
+                            scaleY = searchTotalScaleY
+                            translationX = searchTotalTx
+                            translationY = searchTotalTy
+                        }
                         .meloXLiquidBottomBar(
                             shape = navShape,
                             tint = bottomLiquidGlassTint(),
                             surfaceColor = navigationSurface,
-                            // 官方 LiquidBottomTabs L174-179：面板随水珠按压整体膨胀
-                            // （scale = 1 + 16dp/width · p）。原先写死 0f ⇒ 长按完全没有反馈：
-                            // 指示器有高光、底栏却纹丝不动，读起来像「按压没生效」。
-                            pressProgress = dampedDock.pressProgress,
-                            panelDecoration = panelDecoration,
-                        )
-                        .then(if (LocalNavigationLight.current == null) dockHighlight.modifier else Modifier)
-                        .height(navHeight)
-                        .fillMaxWidth(),
+                            pressProgress = 0f,
+                            refractionHeight = lerpDp(10.dp, 8.dp, bounceFrac),
+                        ),
+                )
+            }
+
+            // ── Layer C: Shared Goo Fusion Bridge (behind foreground icons & droplet) ──
+            if (fusionOverlay != null && !frostedGlass && showSearch && searchPresence > 0.5f && meloXGlassAvailable()) {
+                val navOffsetXPx = with(density) { navOffsetX.toPx() }
+                val horizontalMarginPx = with(density) { horizontalMargin.toPx() }
+                val navRestHalfW = measuredNavWidthPx.coerceAtLeast(1) / 2f
+                val navRestHalfH = navHeightPx / 2f
+                val navRestCenterX = if (isRtl) chromeMaxWidthPx - navOffsetXPx - navRestHalfW else navOffsetXPx + navRestHalfW
+                val navRestCenterY = chromeHeightPx - navRestHalfH
+                val navPill = TabBarFusionPill(
+                    centerX = navRestCenterX + navTransform.translationX,
+                    centerY = navRestCenterY,
+                    halfWidth = navRestHalfW * navTransform.scaleX,
+                    halfHeight = navRestHalfH * navTransform.scaleY,
+                    lift = navLift.coerceIn(0f, 1f),
+                    restHalfWidth = navRestHalfW,
+                    restHalfHeight = navRestHalfH,
+                )
+
+                val searchRestHalf = searchSizePx / 2f
+                val searchRestCenterX = if (isRtl) horizontalMarginPx + searchRestHalf else chromeMaxWidthPx - horizontalMarginPx - searchRestHalf
+                val searchRestCenterY = chromeHeightPx - searchRestHalf
+                val searchPill = TabBarFusionPill(
+                    centerX = searchRestCenterX + searchTotalTx,
+                    centerY = searchRestCenterY + searchTotalTy,
+                    halfWidth = searchRestHalf * searchTotalScaleX,
+                    halfHeight = searchRestHalf * searchTotalScaleY,
+                    lift = searchLift.coerceIn(0f, 1f),
+                    restHalfWidth = searchRestHalf,
+                    restHalfHeight = searchRestHalf,
+                )
+
+                val blendDp = tabBarFusionBlendDp(navPill.lift, searchPill.lift)
+                val blurDp = if (LocalNavigationPreset.current == GlassTabBarPreset.Standard) 8.dp else 2.dp
+                Box(Modifier.matchParentSize()) {
+                    fusionOverlay(
+                        navPill,
+                        searchPill,
+                        blendDp,
+                        navigationSurface,
+                        blurDp,
+                        isMeloXDarkTheme(),
+                        tone,
+                    )
+                }
+            }
+
+            // ── Layer D: Navigation Capsule Foreground, Capture & Droplet ──
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .offset(x = navOffsetX, y = 0.dp)
+                    .width(navWidth)
+                    .height(navHeight)
+                    .then(
+                        if (LocalNavigationLight.current == null && !frostedGlass && dockExpanded) {
+                            dockHighlight.gestureModifier
+                        } else {
+                            Modifier
+                        },
+                    )
+                    .pointerInput(dockMotion, dockExpanded, frostedGlass, tabCount) {
+                        if (!dockExpanded || frostedGlass) return@pointerInput
+                        awaitEachGesture {
+                            val down = awaitFirstDown(requireUnconsumed = false)
+                            if (down.isConsumed) return@awaitEachGesture
+                            val startPos = tabBarPositionAt(
+                                localX = down.position.x,
+                                navWidthPx = currentNavWidthPx.toFloat(),
+                                edgePaddingPx = currentEdgePaddingPx,
+                                tabWidthPx = currentTabWidthPx,
+                                count = tabCount,
+                                isRtl = currentIsRtl,
+                            )
+                            dockMotion.press(
+                                localX = down.position.x,
+                                position = startPos,
+                                hasSelection = currentSelectedTab != AppTab.Search,
+                            )
+                            val tracker = VelocityTracker()
+                            tracker.addPosition(down.uptimeMillis, down.position)
+                            var finished = false
+                            try {
+                                while (true) {
+                                    val event = awaitPointerEvent()
+                                    if (event.changes.any { it.id != down.id && it.pressed }) {
+                                        dockMotion.release(
+                                            commit = false,
+                                            velocityX = 0f,
+                                            tabWidthPx = currentTabWidthPx,
+                                            isRtl = currentIsRtl,
+                                            actionTabs = currentActionTabs,
+                                            tabs = currentPrimaryTabs.map { it.first },
+                                            selectedIndex = currentSelectedIndex,
+                                            hasSelection = currentSelectedTab != AppTab.Search,
+                                        )
+                                        finished = true
+                                        break
+                                    }
+                                    val pointer = event.changes.firstOrNull { it.id == down.id }
+                                    if (pointer == null || !pointer.pressed) {
+                                        val velocityX = runCatching { tracker.calculateVelocity().x }
+                                            .getOrDefault(0f)
+                                            .finiteOrZero()
+                                        val commit = pointer != null && !pointer.isConsumed
+                                        val result = dockMotion.release(
+                                            commit = commit,
+                                            velocityX = velocityX,
+                                            tabWidthPx = currentTabWidthPx,
+                                            isRtl = currentIsRtl,
+                                            actionTabs = currentActionTabs,
+                                            tabs = currentPrimaryTabs.map { it.first },
+                                            selectedIndex = currentSelectedIndex,
+                                            hasSelection = currentSelectedTab != AppTab.Search,
+                                        )
+                                        finished = true
+                                        if (result.flingChanged) {
+                                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                        }
+                                        val commitIndex = result.commitIndex
+                                        if (commitIndex != null) {
+                                            if (currentProgress < 0.56f) {
+                                                currentOnSelect(currentPrimaryTabs[commitIndex].first)
+                                            } else if (currentProgress >= 0.68f) {
+                                                currentOnSelect(currentSelectedTab)
+                                            }
+                                        }
+                                        break
+                                    }
+                                    tracker.addPosition(pointer.uptimeMillis, pointer.position)
+                                    val movePos = tabBarPositionAt(
+                                        localX = pointer.position.x,
+                                        navWidthPx = currentNavWidthPx.toFloat(),
+                                        edgePaddingPx = currentEdgePaddingPx,
+                                        tabWidthPx = currentTabWidthPx,
+                                        count = tabCount,
+                                        isRtl = currentIsRtl,
+                                    )
+                                    val crossed = dockMotion.drag(
+                                        localX = pointer.position.x,
+                                        position = movePos,
+                                        navWidthPx = currentNavWidthPx.toFloat(),
+                                        navHeightPx = currentNavHeightPx,
+                                        touchSlopPx = viewConfiguration.touchSlop,
+                                        density = density.density,
+                                        limitDrag = currentLimitDrag,
+                                    )
+                                    if (crossed) {
+                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    }
+                                    if (dockMotion.dragging) {
+                                        pointer.consume()
+                                    }
+                                }
+                            } finally {
+                                if (!finished && dockMotion.pressedIndex != null) {
+                                    dockMotion.cancel(currentSelectedIndex.coerceAtLeast(0))
+                                }
+                            }
+                        }
+                    }
+                    .graphicsLayer {
+                        scaleX = navTransform.scaleX
+                        scaleY = navTransform.scaleY
+                        translationX = navTransform.translationX
+                    },
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                val tabsBackdrop = rememberLayerBackdrop()
+                val lensLift = safeProgress(dockMotion.lift.value)
+                val tabScale: () -> Float = { lerp(1f, 1.2f, lensLift) }
+                val accentColor = LocalNavigationAccent.current ?: MeloXSystemColors.Red
+
+                // ══ Layer 1：可见面板内容（随收缩进度淡出，不含面板材质）════════════
+                Row(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .graphicsLayer { alpha = expandedLayerAlpha }
+                        .padding(horizontal = edgePadding),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    // 内容层：随收缩进度淡出（不含面板材质）
-                    Row(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .graphicsLayer { alpha = expandedLayerAlpha }
-                            .padding(horizontal = edgePadding),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        primaryTabs.forEach { (tab, glyph) ->
-                            RootTabButton(
-                                tab = tab,
-                                title = tab.titleFor(),
-                                glyph = glyph,
-                                // BiliNext L364：可见面板的图标**永远用未激活色**，
-                                // 强调色只来自 L2 捕获层透出（`colorFilterTint = null` ⇒
-                                // 这里的 `selected` 已无着色作用，仅用于关掉点击后的 shape 语义）。
-                                selected = false,
-                                semanticSelected = tab == selectedTab,
-                                // ⚠ **毛玻璃模式的红色唯一来源**：毛玻璃下 L3 水珠整段不挂
-                                //   （见下面 `if (indicatorAlpha > 0.001f && !frostedGlass)`），
-                                //   L2 那张「全染强调色」的捕获层也就无从被采样 ⇒ 强调色彻底失去出口，
-                                //   选中 tab 会退化成和未选中完全一样。⇒ 让 L1 自己上色。
-                                //   与 `selected` 解耦的原因见 `RootTabButton` 的参数注释。
-                                selectedTint = frostedGlass && tab == selectedTab,
-                                labelAlpha = labelAlpha,
-                                interactive = dockExpanded,
-                                onClick = { onSelect(tab) },
-                            )
-                        }
+                    primaryTabs.forEach { (tab, glyph) ->
+                        RootTabButton(
+                            tab = tab,
+                            title = tab.titleFor(),
+                            glyph = glyph,
+                            selected = false,
+                            semanticSelected = tab == selectedTab,
+                            selectedTint = frostedGlass && tab == selectedTab,
+                            labelAlpha = labelAlpha,
+                            interactive = dockExpanded,
+                            pointerClickable = frostedGlass,
+                            onClick = { onSelect(tab) },
+                        )
                     }
                 }
 
-                // ══ 收缩态圆心标（MeloX 既有惯例，BiliNext 的「末位 tab 居中」等价物）════
-                //   收缩后胶囊只剩 48dp 宽，4 个 tab 放不下 ⇒ 只留**当前选中 tab**的图标，
-                //   居中、红色、25dp。`expandedLayerAlpha`/`compactLayerAlpha` 是一条交叉淡入
-                //   淡出（0.43~0.72 淡出旧层 / 0.52~0.82 淡入新层），中间有重叠区，避免闪空。
+                // ══ 收缩态圆心标 ════════════════════════════════════════════════
                 if (compactLayerAlpha > 0.001f) {
                     val compactTitle = selectedTab.titleFor()
-                    // ⚠ 收缩态「当前选中」图标：选中搜索时搜索键是独立的右侧按钮，
-                    //   左侧收缩胶囊没有搜索格可显示 ⇒ 默认回落首页房子图标（与下面
-                    //   「选搜索时左侧指示器消失」同一个语义：搜索不算左侧 nav 的一员）。
-                    //   选搜索时图标**不着红色** —— 红色是「左侧 nav 当前选中」的语义，
-                    //   回落的房子只是占位，用未激活色（与右侧搜索键未选中态同口径）。
                     val compactGlyph =
                         if (selectedTab == AppTab.Search) RootGlyph.Home else selectedTab.rootGlyph()
-                    // ⚠ 收缩态点击展开（2026-09-25 修 bug）：
-                    //   展开的手势只挂在 L3 水珠上（dampedDock.modifier @ L1404），而水珠在收缩态
-                    //   被定位到胶囊最左缘（(value+0.5)*tabWidth，tabWidth 仅 7dp），并不在用户看到的
-                    //   居中红图标下方；L2 捕获层又 alpha(0f) 铺满整条并 onClick={} 拦截 ⇒
-                    //   点中间的「左边按钮」命中不到展开手势，无法展开。
-                    //   ⇒ 让收缩态这块居中红图标本身可点：zIndex 抬到最上层（盖过 L2/L3），
-                    //      **仅在收缩态**（compactLayerAlpha>0.5f）挂 clickable 调 onSelect(selectedTab)
-                    //     （onSelect 在调用方会把 tabBarMinimized=false ⇒ 展开）。
-                    //   ⚠ 展开态不挂 clickable，否则会抢掉 L1 tab 的点击 / 水珠拖拽。
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
@@ -556,7 +664,7 @@ internal fun MeloXBottomChrome(
                 }
 
                 val indicatorAlpha by animateFloatAsState(
-                    targetValue = if (dockExpanded && selectedTab != AppTab.Search) 1f else 0f,
+                    targetValue = if (dockExpanded && (selectedTab != AppTab.Search || lensLift > 0.001f)) 1f else 0f,
                     animationSpec = spring(stiffness = 180f, dampingRatio = 0.7f),
                     label = "melox-indicator-alpha",
                 )
@@ -568,11 +676,10 @@ internal fun MeloXBottomChrome(
                             .clearAndSetSemantics { }
                             .alpha(0f)
                             .layerBackdrop(tabsBackdrop)
-                            .graphicsLayer { translationX = panelOffset }
                             .meloXLiquidCaptureLayer(
                                 shape = navShape,
                                 surfaceColor = navigationSurface,
-                                pressProgress = dampedDock.pressProgress,
+                                pressProgress = lensLift,
                             )
                             .meloXPanelDecoration(navShape, panelDecoration, navHeight)
                             .then(if (LocalNavigationLight.current == null) dockHighlight.modifier else Modifier)
@@ -586,15 +693,9 @@ internal fun MeloXBottomChrome(
                                 tab = tab,
                                 title = tab.titleFor(),
                                 glyph = glyph,
-                                // ⚠ 捕获层里 `selected` 必须传 false、改用 colorFilterTint ——
-                                //   见 RootTabButton 里 colorFilterTint 的长注释。
-                                //   传 true 会让「只有选中格有色」，水珠划过别的格就没有变色效果。
                                 selected = false,
                                 labelAlpha = labelAlpha,
                                 interactive = false,
-                                // kyant0 / BiliNext 的「划过才变色」核心：
-                                //   整层 tab 全染强调色（层 alpha=0 看不见），
-                                //   水珠一采样 ⇒ 只把它盖住那一格"照"出来。
                                 colorFilterTint = accentColor,
                                 onClick = {},
                             )
@@ -602,46 +703,34 @@ internal fun MeloXBottomChrome(
                     }
                 }
 
-                // ══ Layer 3：水珠指示器（BiliNext 原样，**缩放真的生效**）════════
-                // BiliNext L444-448：alpha 走弹簧（不是二值开关），退出搜索时同步淡出
-                // ⚠ 选中搜索键时左侧指示器消失：搜索不在 primaryTabs 里、没有对应水珠格，
-                //   仍挂着会停在上一格导致「选中态错位」。所以选搜索时 target 直接归 0。
+                // ══ Layer 3：水珠指示器（Flutter _lensRect 抬升 + 速度果冻形变）════════
                 if (showIndicator) {
-                    // ⚠ 原先这里建了一个 `rememberCombinedBackdrop(...)` 赋给 `indicatorBackdrop`
-                    //   但**从未被使用**（真正生效的是下面 `meloXLiquidTabSelection` 内部按
-                    //   `(LocalMeloXBackdrop, panelBackdrop = tabsBackdrop)` 自己建的那一枚）。
-                    //   它白白多占一整张 GPU 图层，且因为挂在这个条件分支里，水珠每次显隐都会
-                    //   重新分配/释放一次 —— 低端机上等于反复抖动一大块显存。
-                    //   已删除；组合关系由 `meloXLiquidTabSelection` 内部负责。
                     Box(
                         modifier = Modifier
                             .graphicsLayer {
-                                // BiliNext L489-494：
-                                //   tx = 10dp + (value + 0.5)·tabWidthPx − size.width/2 + panelOffset
-                                translationX = with(density) { edgePadding.toPx() } +
-                                    (dampedDock.value + 0.5f) * tabWidthPx -
-                                    size.width / 2f +
-                                    panelOffset
+                                val visualPos = if (isRtl) (tabCount - 1) - dockMotion.lens.value else dockMotion.lens.value
+                                translationX = edgePaddingPx +
+                                    (visualPos + 0.5f) * tabWidthPx -
+                                    size.width / 2f
                                 alpha = indicatorAlpha
                             }
                             .padding(horizontal = edgePadding)
-                            .then(dockHighlight.gestureModifier)
-                            .then(dampedDock.modifier)
                             .meloXLiquidTabSelection(
                                 shape = navShape,
                                 selected = true,
                                 tint = selectionTint,
                                 panelBackdrop = tabsBackdrop,
-                                pressProgress = dampedDock.pressProgress,
-                                // ★ BiliNext L534-541：缩放**照抄**，因为水珠挂了
-                                //   dampedDock.modifier ⇒ press() 对整个子树生效，
-                                //   scaleX/scaleY 会真的走到 pressedScale = 78/56。
+                                pressProgress = lensLift,
                                 layerBlock = {
-                                    scaleX = dampedDock.scaleX
-                                    scaleY = dampedDock.scaleY
-                                    val velocity = dampedDock.velocity / 10f
-                                    scaleX /= 1f - (velocity * 0.75f).coerceIn(-0.2f, 0.2f)
-                                    scaleY *= 1f - (velocity * 0.25f).coerceIn(-0.2f, 0.2f)
+                                    val (sx, sy) = tabBarLensScale(
+                                        baseWidthPx = size.width,
+                                        baseHeightPx = size.height,
+                                        lift = safeProgress(dockMotion.lift.value),
+                                        jelly = dockMotion.jelly.value,
+                                        density = density.density,
+                                    )
+                                    scaleX = sx
+                                    scaleY = sy
                                 },
                             )
                             .height(dropletHeight)
@@ -652,48 +741,91 @@ internal fun MeloXBottomChrome(
                 }
             }
 
-            if (layout.showSearchButton || searchPresence > 0f) {
-            val searchContentDescription = AppTab.Search.titleFor()
-            Box(
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .offset(x = -horizontalMargin, y = 0.dp)
-                    .size(searchSize)
-                    .graphicsLayer {
-                        alpha = searchPresence
-                        scaleX = 0.72f + 0.28f * searchPresence
-                        scaleY = scaleX
-                        translationX = 20.dp.toPx() * (1f - searchPresence)
-                    }
-                    // 搜索键材质与底栏 nav 胶囊完全同源：同样走
-                    // meloXLiquidBottomBar（vibrancy + blur + lens，且只叠
-                    // surfaceColor、不额外加 Screen 白纱与 Hue tint），
-                    // 避免观感与左侧底栏对不上。
-                    .meloXLiquidBottomBar(
-                        shape = navShape,
-                        tint = bottomLiquidGlassTint(),
-                        surfaceColor = navigationSurface,
-                        refractionHeight = lerpDp(10.dp, 8.dp, bounceFrac),
+            // ── Layer E: Search Button Foreground & Elastic Press/Drag ──
+            if (showSearch) {
+                val searchContentDescription = AppTab.Search.titleFor()
+                val searchInteractive = searchEnabled && layout.showSearchButton && searchPresence > 0.5f
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .offset(x = -horizontalMargin, y = 0.dp)
+                        .size(searchSize)
+                        .semantics {
+                            contentDescription = searchContentDescription
+                            role = Role.Button
+                            if (!searchInteractive) disabled()
+                            onClick {
+                                if (currentSearchEnabled && currentShowSearchButton && currentSearchPresence > 0.5f) {
+                                    currentOnSelect(AppTab.Search)
+                                    true
+                                } else false
+                            }
+                        }
+                        .pointerInput(searchMotion, searchInteractive) {
+                            if (!searchInteractive) return@pointerInput
+                            awaitEachGesture {
+                                val down = awaitFirstDown(requireUnconsumed = false)
+                                if (down.isConsumed) return@awaitEachGesture
+                                searchMotion.press()
+                                var wasCancelled = false
+                                try {
+                                    while (true) {
+                                        val event = awaitPointerEvent()
+                                        if (event.changes.any { it.id != down.id && it.pressed }) {
+                                            wasCancelled = true
+                                            break
+                                        }
+                                        val pointer = event.changes.firstOrNull { it.id == down.id }
+                                        if (pointer == null || !pointer.pressed) {
+                                            if (pointer == null || pointer.isConsumed ||
+                                                pointer.position.x !in 0f..size.width.toFloat() ||
+                                                pointer.position.y !in 0f..size.height.toFloat()
+                                            ) {
+                                                wasCancelled = true
+                                            }
+                                            break
+                                        }
+                                        val delta = pointer.position - down.position
+                                        searchMotion.drag(
+                                            delta = delta,
+                                            widthPx = size.width.toFloat().coerceAtLeast(1f),
+                                            heightPx = size.height.toFloat().coerceAtLeast(1f),
+                                            density = density.density,
+                                            limitDrag = currentLimitDrag,
+                                        )
+                                        if (delta.getDistance() > viewConfiguration.touchSlop) {
+                                            pointer.consume()
+                                        }
+                                    }
+                                } finally {
+                                    searchMotion.release()
+                                }
+                                if (!wasCancelled) {
+                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    currentOnSelect(AppTab.Search)
+                                }
+                            }
+                        }
+                        .graphicsLayer {
+                            alpha = searchPresence
+                            scaleX = searchTotalScaleX
+                            scaleY = searchTotalScaleY
+                            translationX = searchTotalTx
+                            translationY = searchTotalTy
+                        },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    RootGlyphIcon(
+                        glyph = RootGlyph.Search,
+                        modifier = Modifier.size(lerpDp(28.dp, 27.dp, bounceFrac)),
+                        color = if (selectedTab == AppTab.Search) {
+                            LocalNavigationAccent.current ?: MeloXSystemColors.Red
+                        } else {
+                            MaterialTheme.colorScheme.onSurface
+                        },
+                        selected = selectedTab == AppTab.Search,
                     )
-                    .clickable(enabled = searchEnabled && layout.showSearchButton && searchPresence > 0.5f,
-                        role = Role.Button) { onSelect(AppTab.Search) }
-                    .semantics {
-                        contentDescription = searchContentDescription
-                    },
-                contentAlignment = Alignment.Center,
-            ) {
-                RootGlyphIcon(
-                    glyph = RootGlyph.Search,
-                    modifier = Modifier.size(lerpDp(28.dp, 27.dp, bounceFrac)),
-                    // ⚠ 搜索键的字形同样不能写死 —— 它读的是同一个被插值的 scheme。
-                    color = if (selectedTab == AppTab.Search) {
-                        LocalNavigationAccent.current ?: MeloXSystemColors.Red
-                    } else {
-                        MaterialTheme.colorScheme.onSurface
-                    },
-                    selected = selectedTab == AppTab.Search,
-                )
-            }
+                }
             }
         }
     }
@@ -720,6 +852,7 @@ private fun RowScope.RootTabButton(
     // 原先这里有个 `dark: Boolean` 且完全没人用。改成「整棵子树插值配色」后，
     // 前景直接读 `colorScheme.onSurface` 就会跟着动 ⇒ 该参数连调用点一并删掉。
     interactive: Boolean = true,
+    pointerClickable: Boolean = true,
     // ⚠ **「指示器划过才变色」的全部机关就在这一个参数**（BiliNext `GlassTabItem.colorFilterTint`）：
     //   非 null ⇒ 该 tab 无条件用这个颜色（`selected` 被无视），用于 **L2 隐形捕获层**，
     //   把整层 tab 都染成强调色；层本身 `alpha(0f)` 看不见，**只有水珠采样到的那一格会被"照"出来**
@@ -755,19 +888,29 @@ private fun RowScope.RootTabButton(
             }
             .padding(horizontal = 4.dp, vertical = 4.dp)
             .then(
-                if (interactive) Modifier
-                    .clickable(
-                        interactionSource = null,
-                        indication = null,
-                        role = Role.Tab,
-                        onClick = onClick,
-                    )
-                    .semantics {
+                if (interactive) {
+                    val clickableModifier = if (pointerClickable) {
+                        Modifier.clickable(
+                            interactionSource = null,
+                            indication = null,
+                            role = Role.Tab,
+                            onClick = onClick,
+                        )
+                    } else {
+                        Modifier
+                    }
+                    clickableModifier.semantics {
                         contentDescription = title
                         role = Role.Tab
                         this.selected = semanticSelected
+                        if (!pointerClickable) {
+                            onClick {
+                                onClick()
+                                true
+                            }
+                        }
                     }
-                else Modifier.clearAndSetSemantics { },
+                } else Modifier.clearAndSetSemantics { },
             ),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
@@ -914,3 +1057,422 @@ private fun lerpDpBouncy(start: Dp, end: Dp, fraction: Float): Dp =
  */
 private val LocalGlassTabScale: ProvidableCompositionLocal<() -> Float> =
     staticCompositionLocalOf { { 1f } }
+
+// ════════════════════════════════════════════════════════════════════════════
+//  Flutter GlassTabBar / FloatingNavigationBar / ElasticPress Motion Parity
+// ════════════════════════════════════════════════════════════════════════════
+
+internal data class TabBarTransform(
+    val scaleX: Float = 1f,
+    val scaleY: Float = 1f,
+    val translationX: Float = 0f,
+    val translationY: Float = 0f,
+)
+
+internal data class TabBarReleaseResult(
+    val commitIndex: Int?,
+    val flingChanged: Boolean,
+)
+
+internal fun tabBarRubberBand(overshoot: Float, limit: Float): Float {
+    if (!overshoot.isFinite() || !limit.isFinite() || limit <= 0f) return 0f
+    val growth = abs(overshoot) * 0.55f / limit
+    return limit * (1f - 1f / (growth + 1f)) * sign(overshoot)
+}
+
+internal fun tabBarPositionAt(
+    localX: Float,
+    navWidthPx: Float,
+    edgePaddingPx: Float,
+    tabWidthPx: Float,
+    count: Int,
+    isRtl: Boolean = false,
+): Float {
+    val lastIndex = (count - 1).coerceAtLeast(0).toFloat()
+    val dx = if (isRtl) navWidthPx - localX else localX
+    val raw = (dx - edgePaddingPx) / tabWidthPx.coerceAtLeast(1f) - 0.5f
+    return when {
+        raw < 0f -> tabBarRubberBand(raw, 0.35f)
+        raw > lastIndex -> lastIndex + tabBarRubberBand(raw - lastIndex, 0.35f)
+        else -> raw
+    }
+}
+
+internal fun tabBarFlingIndex(
+    target: Float,
+    pressed: Int,
+    velocityPxPerSec: Float,
+    tabWidthPx: Float,
+    count: Int,
+    isRtl: Boolean = false,
+): Int {
+    val lastIndex = (count - 1).coerceAtLeast(0)
+    val dir = if (isRtl) -1f else 1f
+    val lead = velocityPxPerSec * dir / tabWidthPx.coerceAtLeast(1f) * 0.1f
+    return (target + lead).roundToInt()
+        .coerceIn(pressed - 1, pressed + 1)
+        .coerceIn(0, lastIndex)
+}
+
+internal fun tabBarCapsuleTransform(
+    navWidthPx: Float,
+    navHeightPx: Float,
+    lift: Float,
+    pullPx: Float,
+    density: Float,
+): TabBarTransform {
+    val clampedLift = lift.coerceAtLeast(0f).finiteOrZero()
+    val safePull = pullPx.finiteOrZero()
+    if (clampedLift == 0f && safePull == 0f) return TabBarTransform()
+    val w = navWidthPx.coerceAtLeast(1f)
+    val h = navHeightPx.coerceAtLeast(1f)
+    val longest = maxOf(w, h)
+    val swell = 1f + clampedLift * minOf(0.25f, 8f * density / longest)
+    val sx = (swell * (1f + abs(safePull) / w * 0.12f)).finiteOrZero()
+    return TabBarTransform(
+        scaleX = if (sx > 0f) sx else 1f,
+        scaleY = if (swell > 0f) swell else 1f,
+        translationX = safePull,
+        translationY = 0f,
+    )
+}
+
+internal fun tabBarSearchTransform(
+    searchSizePx: Float,
+    lift: Float,
+    pullX: Float,
+    pullY: Float,
+    density: Float,
+): TabBarTransform {
+    val clampedLift = lift.coerceAtLeast(0f).finiteOrZero()
+    val safeX = pullX.finiteOrZero()
+    val safeY = pullY.finiteOrZero()
+    if (clampedLift == 0f && safeX == 0f && safeY == 0f) return TabBarTransform()
+    val side = searchSizePx.coerceAtLeast(1f)
+    val swell = 1f + clampedLift * minOf(0.25f, 16f * density / side)
+    val sx = (swell * (1f + abs(safeX) / side * 0.5f)).finiteOrZero()
+    val sy = (swell * (1f + abs(safeY) / side * 0.5f)).finiteOrZero()
+    return TabBarTransform(
+        scaleX = if (sx > 0f) sx else 1f,
+        scaleY = if (sy > 0f) sy else 1f,
+        translationX = safeX,
+        translationY = safeY,
+    )
+}
+
+internal fun tabBarLensScale(
+    baseWidthPx: Float,
+    baseHeightPx: Float,
+    lift: Float,
+    jelly: Float,
+    density: Float,
+): Pair<Float, Float> {
+    val p = safeProgress(lift)
+    val growthPx = 16f * density * p
+    val w = baseWidthPx.coerceAtLeast(1f)
+    val h = baseHeightPx.coerceAtLeast(1f)
+    val j = jelly.finiteOrZero().coerceIn(-0.25f, 0.3f)
+    val sx = ((w + growthPx) / w * (1f + j)).coerceAtLeast(0.5f)
+    val sy = ((h + growthPx) / h * (1f - j * 1.4f)).coerceAtLeast(0.5f)
+    return sx to sy
+}
+
+internal fun tabBarFusionBlendDp(navLift: Float, searchLift: Float): Float =
+    8f + 8f * maxOf(safeProgress(navLift), safeProgress(searchLift))
+
+private fun tabBarDurationSpring(durationMs: Int, bounce: Float = 0f): SpringSpec<Float> = spring(
+    stiffness = (4.0 * PI * PI / (durationMs / 1000.0).let { it * it }).toFloat(),
+    dampingRatio = (1f - bounce).coerceIn(0.05f, 1f),
+    visibilityThreshold = 0.001f,
+)
+
+internal class TabBarRetargetSpring(initial: Float = 0f, private val rest: Float = 0.001f) {
+    var value by mutableFloatStateOf(initial)
+        private set
+    var velocity by mutableFloatStateOf(0f)
+        private set
+    var moving by mutableStateOf(false)
+        private set
+    var target by mutableFloatStateOf(initial)
+        private set
+    private var stiffness = 311f
+    private var dampingRatio = 0.593f
+
+    val acceleration: Float
+        get() = -stiffness * (value - target) - 2f * dampingRatio * sqrt(stiffness) * velocity
+
+    fun jumpTo(next: Float) {
+        if (!next.isFinite()) return
+        value = next
+        target = next
+        velocity = 0f
+        moving = false
+    }
+
+    fun springTo(nextTarget: Float, spec: SpringSpec<Float>) {
+        if (!nextTarget.isFinite()) return
+        target = nextTarget
+        stiffness = spec.stiffness
+        dampingRatio = spec.dampingRatio
+        moving = abs(value - target) > rest || abs(velocity) > rest * sqrt(stiffness.coerceAtLeast(0.001f))
+        if (!moving) {
+            value = target
+            velocity = 0f
+        }
+    }
+
+    fun advance(seconds: Float): Boolean {
+        if (!moving) return false
+        if (!seconds.isFinite() || seconds <= 0f) return moving
+        val dt = seconds.toDouble()
+        val omega = sqrt(stiffness.toDouble())
+        val z = dampingRatio.toDouble()
+        val start = (value - target).toDouble()
+        val v = velocity.toDouble()
+        val end: Double
+        val endVelocity: Double
+        when {
+            z < 1.0 - 1e-7 -> {
+                val wd = omega * sqrt(1.0 - z * z)
+                val a = start
+                val b = (v + z * omega * start) / wd
+                val e = exp(-z * omega * dt)
+                val c = cos(wd * dt)
+                val s = sin(wd * dt)
+                end = e * (a * c + b * s)
+                endVelocity = e * (-z * omega * (a * c + b * s) + wd * (-a * s + b * c))
+            }
+            z > 1.0 + 1e-7 -> {
+                val root = sqrt(z * z - 1.0)
+                val slow = -omega * (z - root)
+                val fast = -omega * (z + root)
+                val a = (v - fast * start) / (slow - fast)
+                val b = start - a
+                val slowVal = a * exp(slow * dt)
+                val fastVal = b * exp(fast * dt)
+                end = slowVal + fastVal
+                endVelocity = slow * slowVal + fast * fastVal
+            }
+            else -> {
+                val c = v + omega * start
+                val e = exp(-omega * dt)
+                end = e * (start + c * dt)
+                endVelocity = e * (v - omega * c * dt)
+            }
+        }
+        value = (target.toDouble() + end).toFloat()
+        velocity = endVelocity.toFloat()
+        if (abs(value - target) < rest && abs(velocity) < rest * omega.toFloat()) {
+            value = target
+            velocity = 0f
+            moving = false
+        }
+        return moving
+    }
+}
+
+internal class TabBarDockMotion(initialIndex: Int, val count: Int) {
+    val lens = TabBarRetargetSpring(initialIndex.coerceIn(0, (count - 1).coerceAtLeast(0)).toFloat())
+    val lift = TabBarRetargetSpring()
+    val swell = TabBarRetargetSpring()
+    val stretch = TabBarRetargetSpring()
+    val jelly = TabBarRetargetSpring(rest = 0.003f)
+
+    private val channels = listOf(lens, lift, swell, stretch, jelly)
+    var pressedIndex: Int? by mutableStateOf(null)
+        private set
+    var dragging: Boolean = false
+        private set
+    private var selected = initialIndex.coerceIn(0, (count - 1).coerceAtLeast(0))
+    private var pressX = 0f
+    private var dropping = false
+
+    private val travelSpec = tabBarDurationSpring(400, 0.15f)
+    private val bouncyReturnSpec = spring<Float>(dampingRatio = 0.6f, stiffness = 380f, visibilityThreshold = 0.001f)
+    private val liftSpec = tabBarDurationSpring(250, 0f)
+    private val followSpec = spring<Float>(dampingRatio = 0.9f, stiffness = 1024f, visibilityThreshold = 0.001f)
+    private val jellySpec = spring<Float>(dampingRatio = 0.4f, stiffness = 100f, visibilityThreshold = 0.003f)
+    private val pressSpec = spring<Float>(dampingRatio = 0.593f, stiffness = 311f, visibilityThreshold = 0.001f)
+    private val trackSpec = tabBarDurationSpring(120, 0f)
+
+    private fun indexAt(position: Float): Int =
+        position.roundToInt().coerceIn(0, (count - 1).coerceAtLeast(0))
+
+    fun select(index: Int, bouncy: Boolean = false) {
+        val clamped = index.coerceIn(0, (count - 1).coerceAtLeast(0))
+        if (selected == clamped && !bouncy) return
+        selected = clamped
+        if (pressedIndex == null) {
+            lens.springTo(clamped.toFloat(), if (bouncy) bouncyReturnSpec else travelSpec)
+        }
+    }
+
+    fun press(localX: Float, position: Float, hasSelection: Boolean = true) {
+        pressX = localX
+        dragging = false
+        dropping = false
+        val index = indexAt(position)
+        pressedIndex = index
+        if (!hasSelection && lift.value <= 0.001f) {
+            lens.jumpTo(index.toFloat())
+        }
+        swell.springTo(1f, pressSpec)
+        lift.springTo(1f, liftSpec)
+        lens.springTo(index.toFloat(), travelSpec)
+    }
+
+    fun drag(
+        localX: Float,
+        position: Float,
+        navWidthPx: Float,
+        navHeightPx: Float,
+        touchSlopPx: Float,
+        density: Float,
+        limitDrag: Boolean = true,
+    ): Boolean {
+        val old = pressedIndex ?: return false
+        if (!dragging && abs(localX - pressX) < touchSlopPx) return false
+        dragging = true
+        val overshoot = localX - localX.coerceIn(0f, navWidthPx)
+        val baseLimit = minOf(navWidthPx, navHeightPx) * (7f / 32f)
+        val pullLimit = if (limitDrag) baseLimit else maxOf(baseLimit, 64f * density)
+        stretch.springTo(tabBarRubberBand(overshoot, pullLimit), trackSpec)
+        lens.springTo(position, followSpec)
+        val next = indexAt(position)
+        pressedIndex = next
+        return next != old
+    }
+
+    fun release(
+        commit: Boolean,
+        velocityX: Float,
+        tabWidthPx: Float,
+        isRtl: Boolean,
+        actionTabs: Set<AppTab>,
+        tabs: List<AppTab>,
+        selectedIndex: Int,
+        hasSelection: Boolean = true,
+    ): TabBarReleaseResult {
+        val pressed = pressedIndex ?: return TabBarReleaseResult(null, false)
+        val flingTarget = if (commit && dragging) {
+            tabBarFlingIndex(lens.target, pressed, velocityX, tabWidthPx, count, isRtl)
+        } else {
+            pressed
+        }
+        val flingChanged = commit && dragging && flingTarget != pressed
+        pressedIndex = null
+        dragging = false
+        dropping = true
+        val isAction = tabs.getOrNull(flingTarget) in actionTabs
+        val safeSelected = selectedIndex.coerceIn(0, (count - 1).coerceAtLeast(0))
+        val restIndex = if (commit && !isAction) flingTarget else safeSelected
+        lens.springTo(restIndex.toFloat(), travelSpec)
+        stretch.springTo(0f, pressSpec)
+        swell.springTo(0f, pressSpec)
+        dropLift()
+        val shouldCommit = commit && (isAction || flingTarget != selectedIndex || !hasSelection)
+        return TabBarReleaseResult(
+            commitIndex = if (shouldCommit) flingTarget else null,
+            flingChanged = flingChanged,
+        )
+    }
+
+    fun cancel(selectedIndex: Int) {
+        if (pressedIndex == null) return
+        pressedIndex = null
+        dragging = false
+        dropping = true
+        val safeSelected = selectedIndex.coerceIn(0, (count - 1).coerceAtLeast(0))
+        lens.springTo(safeSelected.toFloat(), travelSpec)
+        stretch.springTo(0f, pressSpec)
+        swell.springTo(0f, pressSpec)
+        dropLift()
+    }
+
+    private fun dropLift() {
+        if (dropping && pressedIndex == null && lift.value >= 0.975f &&
+            abs(lens.target - lens.value) <= 0.04f
+        ) {
+            dropping = false
+            lift.springTo(0f, liftSpec)
+        }
+    }
+
+    fun advance(seconds: Float) {
+        lens.advance(seconds)
+        fun saturate(v: Float): Float = (1.0 - 2.0 / (exp(2.0 * v) + 1.0)).toFloat()
+        val braking = maxOf(0f, -lens.acceleration * sign(lens.velocity))
+        val jellyTarget = 0.2f * saturate(abs(lens.velocity) / 3f) - 0.15f * saturate(braking / 25f)
+        if (jellyTarget != jelly.target) jelly.springTo(jellyTarget, jellySpec)
+        for (channel in channels) if (channel !== lens) channel.advance(seconds)
+        dropLift()
+    }
+
+    suspend fun run() {
+        while (true) {
+            snapshotFlow { channels.any { it.moving } }.first { it }
+            var last = withFrameNanos { it }
+            while (channels.any { it.moving }) {
+                val now = withFrameNanos { it }
+                advance(((now - last) / 1_000_000_000.0).coerceAtLeast(0.0).toFloat())
+                last = now
+            }
+        }
+    }
+}
+
+internal class TabBarSearchMotion {
+    val lift = TabBarRetargetSpring()
+    val pullX = TabBarRetargetSpring()
+    val pullY = TabBarRetargetSpring()
+    private val channels = listOf(lift, pullX, pullY)
+    private var releasing = false
+
+    private val pressSpec = spring<Float>(dampingRatio = 0.593f, stiffness = 311f, visibilityThreshold = 0.001f)
+    private val trackSpec = tabBarDurationSpring(120, 0f)
+
+    fun press() {
+        releasing = false
+        lift.springTo(1f, pressSpec)
+    }
+
+    fun drag(delta: Offset, widthPx: Float, heightPx: Float, density: Float, limitDrag: Boolean = true) {
+        val baseLimit = maxOf(1f, minOf(widthPx, heightPx) * (7f / 32f))
+        val limit = if (limitDrag) baseLimit else maxOf(baseLimit, 64f * density)
+        pullX.springTo(tabBarRubberBand(delta.x, limit), trackSpec)
+        pullY.springTo(tabBarRubberBand(delta.y, limit), trackSpec)
+    }
+
+    fun release() {
+        pullX.springTo(0f, pressSpec)
+        pullY.springTo(0f, pressSpec)
+        releasing = true
+        settle()
+    }
+
+    private fun settle() {
+        if (releasing && lift.value >= 0.975f) {
+            releasing = false
+            lift.springTo(0f, pressSpec)
+        }
+    }
+
+    fun advance(seconds: Float) {
+        lift.advance(seconds)
+        settle()
+        pullX.advance(seconds)
+        pullY.advance(seconds)
+    }
+
+    suspend fun run() {
+        while (true) {
+            snapshotFlow { channels.any { it.moving } }.first { it }
+            var last = withFrameNanos { it }
+            while (channels.any { it.moving }) {
+                val now = withFrameNanos { it }
+                advance(((now - last) / 1_000_000_000.0).coerceAtLeast(0.0).toFloat())
+                last = now
+            }
+        }
+    }
+}

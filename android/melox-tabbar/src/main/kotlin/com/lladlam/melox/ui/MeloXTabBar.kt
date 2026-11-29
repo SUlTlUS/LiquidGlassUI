@@ -72,6 +72,8 @@ fun MeloXTabBar(
     panelDecoration: MeloXPanelDecoration? = null,
     actionTabs: Set<AppTab> = emptySet(),
     animateSearchVisibility: Boolean = false,
+    limitButtonDrag: Boolean = true,
+    fusionOverlay: TabBarFusionOverlay? = null,
     miniPlayer: @Composable (compactProgress: Float) -> Unit = {},
 ) {
     validateMeloXTabs(tabs, selectedTab)
@@ -99,6 +101,8 @@ fun MeloXTabBar(
         LocalNavigationShape provides surfaceShape,
         LocalNavigationLight provides surfaceLayer,
         LocalNavigationAccent provides accentColor,
+        LocalNavigationFusion provides fusionOverlay,
+        LocalNavigationLimitDrag provides limitButtonDrag,
         LocalMeloXTabContents provides tabContents,
         LocalMeloXPanelDecoration provides panelDecoration,
         LocalMeloXActionTabs provides actionTabs,

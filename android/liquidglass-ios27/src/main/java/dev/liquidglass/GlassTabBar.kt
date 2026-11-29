@@ -68,6 +68,23 @@ fun GlassTabBar(
     val material27 = effects.materialFor(standard) == GlassStandard.Ios27
     val highlight27 = effects.highlightFor(standard) == GlassStandard.Ios27
     val appearance = if (material27 || highlight27) rememberDockAppearance(darkTheme, toneProvider) else null
+    val fusionOverlay: TabBarFusionOverlay? = remember(backdrop, highlight27) {
+        backdrop?.let { source ->
+            { navPill, searchPill, blendDp, overlaySurfaceColor, blurDp, dark, overlayTone ->
+                TabBarFusionNeckOverlay(
+                    backdrop = source,
+                    highlight27 = highlight27,
+                    navPill = navPill,
+                    searchPill = searchPill,
+                    blendDp = blendDp,
+                    surfaceColor = overlaySurfaceColor,
+                    blurDp = blurDp,
+                    dark = dark,
+                    tone = overlayTone,
+                )
+            }
+        }
+    }
     MaterialTheme(colorScheme = if (darkTheme) darkColorScheme() else lightColorScheme()) {
         MeloXTabBar(
             selectedTab = if (layout.showSearchButton && searchSelected) AppTab.Search else tabs[selectedIndex.coerceIn(tabs.indices)],
@@ -87,6 +104,8 @@ fun GlassTabBar(
             showLabels = showLabels, panelDecoration = panelDecoration,
             actionTabs = actionTabs,
             animateSearchVisibility = animateSearchVisibility,
+            limitButtonDrag = effects.limitButtonDrag,
+            fusionOverlay = fusionOverlay,
         )
     }
 }
