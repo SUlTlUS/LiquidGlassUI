@@ -96,8 +96,8 @@
 
 ### 1. 构建环境与版本单一来源
 
-- **Android 原生**（`android/` 下 4 个 Gradle 模块：`:liquidglass`、`:melox-tabbar`、`:liquidglass-ios27`、`:sample`）：JDK 21、Gradle Wrapper `9.7.1`、AGP `9.3.1`、Kotlin Compose `2.4.10`、`compileSdk = 37`、`minSdk = 33`。组件库版本号唯一定义在根目录 `build.gradle.kts`（当前 `2.1.4`，覆盖上文历史记录中的旧版本号）。
-- **Flutter 端**（`flutter/liquidglass_ui/`，纯 iOS 27）：Dart SDK `>=3.10.0 <4.0.0`、Flutter `>=3.29.0`；示例工程 Android `minSdk = 24`、JDK 17、Gradle Wrapper `9.7.1`。版本号定义在 `flutter/liquidglass_ui/pubspec.yaml`（当前 `2.1.4`，发布时与 Android 端保持一致）。
+- **Android 原生**（`android/` 下 4 个 Gradle 模块：`:liquidglass`、`:melox-tabbar`、`:liquidglass-ios27`、`:sample`）：JDK 21、Gradle Wrapper `9.7.1`、AGP `9.3.1`、Kotlin Compose `2.4.10`、`compileSdk = 37`、`minSdk = 33`。组件库版本号唯一定义在根目录 `build.gradle.kts`（当前 `2.1.6`，覆盖上文历史记录中的旧版本号）。
+- **Flutter 端**（`flutter/liquidglass_ui/`，纯 iOS 27）：Dart SDK `>=3.10.0 <4.0.0`、Flutter `>=3.29.0`；示例工程 Android `minSdk = 24`、JDK 17、Gradle Wrapper `9.7.1`。版本号定义在 `flutter/liquidglass_ui/pubspec.yaml`（当前 `2.1.6`，发布时与 Android 端保持一致）。
 
 ### 2. Android 原生构建命令
 

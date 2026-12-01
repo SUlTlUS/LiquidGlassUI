@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.6
+
+- Synchronize package and example version declarations with Android 2.1.6.
+- Version metadata only; Flutter rendering and interaction code is unchanged.
+
 ## 2.1.4
 
 ### 着色器与光学渲染

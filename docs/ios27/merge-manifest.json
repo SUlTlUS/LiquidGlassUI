@@ -1389,8 +1389,8 @@
     {
       "path": "build.gradle.kts",
       "baselineSha256": "97c3be6a703e0cff68170ea73e010eec24d4ec0cb41660d6753243461b396dce",
-      "mergedSha256": "3366a38d01e84442dfee146b61138c07fa4ff1f3f11470561f5db9a83e34a849",
-      "latestReview": "Publish Flutter-aligned tab bar overdrag/stretch, search button elastic drag, goo fusion, droplet search sampling and concurrent release spring-back as local Maven version 2.1.4.",
+      "mergedSha256": "70291f72d8fe78d1ad51e941dc78e9514cf32d286ea640b69e0ad68756b9edf4",
+      "latestReview": "Publish upstream 6c55a0a as 2.1.6; see docs/audits/changes/release-2.1.6.json.",
       "beforeLibraryApiSha256": "783fa80e457dc58c6207148028b97295a884517e3023838b3357991fba8ca3e6",
       "libraryApiReview": "docs/component-library-changes.json"
     },
@@ -1429,7 +1429,7 @@
     {
       "path": "AGENTS.md",
       "baselineSha256": "763d2e0e71785304988a67de3adf039d52a8b85998aa3e8a09ca1f21acaad1a2",
-      "mergedSha256": "a53375ea4ae9db4cf168448eef143ce38ee937f1e1c3003bd1df9fd2e8d47a40",
+      "mergedSha256": "7c6a384e0e332fa69b0691bd6709cb8e6441742e1994715d25156e1815f37b27",
       "beforeLibraryApiSha256": "8830b1b28216623ff87dee1387f4ac31edb14bdb365394bc727a93ae54bd84e7",
       "libraryApiReview": "docs/component-library-changes.json",
       "deepCleanupReview": "docs/deep-cleanup-changes.json",
@@ -1960,6 +1960,12 @@
   "demoFiles": [],
   "addedFiles": [
     {
+      "path": "docs/audits/changes/release-2.1.6.json",
+      "baselineSha256": null,
+      "mergedSha256": "875471d9a61f142920854550c2e3885b6e1c754fe8469a7a81448c120a71404c",
+      "reason": "Record authorized upstream sync and 2.1.6 version promotion with validation."
+    },
+    {
       "path": "android/melox-tabbar/src/main/res/font/mi_lan_pro.xml",
       "baselineSha256": "a8bc086bb6c455c9c0b5f4d5b473e1408b7d8de2b2a982e74bf4e0340c5fc67c",
       "mergedSha256": null,
@@ -2400,7 +2406,7 @@
       "path": "docs/audits/melox-tabbar-merged-files.json",
       "baselineSha256": null,
       "beforePlayerUpdateSha256": "6de6be1c31c960561abe8afe3b0b1a1fdb49cb150f90aa2cbe38be6dc9e513b9",
-      "mergedSha256": "fe88abb42af9ded85dc1e9b41f1a72e8e3f932d837079fa53d4a10d566171c92",
+      "mergedSha256": "4e79fd6c798a1f13ac0cd257483f898f6993b1396dc82a8cc145f82c974f2244",
       "playerUpdateReview": "docs/melox-tabbar-merged-files.json",
       "reason": "Merge MeloX and common navigation into one renderer; selectable presets default to MeloX, independent 26/27 highlight",
       "deepCleanupReview": "docs/deep-cleanup-changes.json",
@@ -2442,12 +2448,12 @@
     {
       "path": "android/melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/MeloXBottomChrome.kt",
       "baselineSha256": "4ac7388d686e35be565ce5451f0f455b9456aa5b4062d6e889c7de281c00ae90",
-      "mergedSha256": "9823587dac177f4075d0ea35e41c4e338c6b0c16acf8099b24d2ae601678b836",
+      "mergedSha256": "ddcab1ac8c23047d1c69ba69ca6b0eb5d5988ea0691b39542363c5d0b465cf61",
       "reason": "Merge MeloX and common navigation into one renderer; selectable presets default to MeloX, independent 26/27 highlight",
       "beforeLibraryApiSha256": "fddde75016230c3e13fa0a4664e830180e7dda9ed192b38d72b603b878775b8a",
       "libraryApiReview": "docs/component-library-changes.json",
       "deepCleanupReview": "docs/deep-cleanup-changes.json",
-      "latestReview": "Revert only L2 capture height/bounds alignment: restore dropletHeight and navWidth recording bounds; retain the fusion cutout in capture-local coordinates and existing drag behavior.",
+      "latestReview": "Publish upstream 6c55a0a as 2.1.6; see docs/audits/changes/release-2.1.6.json.",
       "fusionCaptureReview": "docs/audits/changes/tabbar-fusion-capture-continuity.json",
       "captureOnlyScopeReview": "docs/audits/changes/tabbar-capture-only-scope.json"
     },

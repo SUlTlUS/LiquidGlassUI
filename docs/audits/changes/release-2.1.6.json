@@ -1,0 +1,93 @@
+{
+  "date": "2026-11-30",
+  "authorization": "User requested latest remote update, native Release APK and component library 2.1.6",
+  "sourceCommit": "6c55a0a28a692cb6c0379da1f0eefa3d7e7b6a0f",
+  "runtimeContentMatchesUpstream": true,
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "baselineGitBlobSha256": "a53375ea4ae9db4cf168448eef143ce38ee937f1e1c3003bd1df9fd2e8d47a40",
+      "beforeThisChangeSha256": "dd4be901e246a738b4127aea3ec54210f3ae18f40f4f0d44f77546a48f76f203",
+      "mergedSha256": "7c6a384e0e332fa69b0691bd6709cb8e6441742e1994715d25156e1815f37b27"
+    },
+    {
+      "path": "build.gradle.kts",
+      "baselineGitBlobSha256": "3366a38d01e84442dfee146b61138c07fa4ff1f3f11470561f5db9a83e34a849",
+      "beforeThisChangeSha256": "75129d60c733f094f3af4da2af7cafa91a43d4cb1f4f1deadc04148567fd41d4",
+      "mergedSha256": "70291f72d8fe78d1ad51e941dc78e9514cf32d286ea640b69e0ad68756b9edf4"
+    },
+    {
+      "path": "docs/audits/melox-tabbar-merged-files.json",
+      "baselineGitBlobSha256": "df42036916f01cf921b9c7ac924f0e63673c8b74faf32ade8a9d62410014147b",
+      "beforeThisChangeSha256": "fe88abb42af9ded85dc1e9b41f1a72e8e3f932d837079fa53d4a10d566171c92",
+      "mergedSha256": "4e79fd6c798a1f13ac0cd257483f898f6993b1396dc82a8cc145f82c974f2244"
+    },
+    {
+      "path": "flutter/liquidglass_ui/CHANGELOG.md",
+      "baselineGitBlobSha256": "4bda4f4915f81bd4dd6577989f4268793efc7977f95db1a8f18df596400e6d3a",
+      "beforeThisChangeSha256": "b150a97c462567bd81e5b8865bab0d6af82384d79f1cef7dae74b73a244af312",
+      "mergedSha256": "fdc9a75937148f93aeb6f9de3d4e72530622d2c9d8597702a8fbb10980029fa4"
+    },
+    {
+      "path": "flutter/liquidglass_ui/example/pubspec.lock",
+      "baselineGitBlobSha256": "ec4a7107e67b3a19fa3cd471b755d97c7ed5720c36ff6288aebdc99c7d87321c",
+      "beforeThisChangeSha256": "22cd555f75d5b88bb030ed8041a18c882fffd90c2860b8bbb7d6cfeca5348d70",
+      "mergedSha256": "5f6be83b64533ceaf8c17bad78ce2da993bd705bcc785cd5c07428c38213919f"
+    },
+    {
+      "path": "flutter/liquidglass_ui/example/pubspec.yaml",
+      "baselineGitBlobSha256": "ee9030db8c17bc812f1a25376546876577ba9c9a0b38d28051990c8f42847287",
+      "beforeThisChangeSha256": "3360f7f7a2a478daeaea6ff2921f03a7dc5b9ea15a74aa20ac5430916e011e5a",
+      "mergedSha256": "41735b9259069560241d440df24de1b32533c936bde04beaebbcb5ae8fb21b1d"
+    },
+    {
+      "path": "flutter/liquidglass_ui/pubspec.yaml",
+      "baselineGitBlobSha256": "fad4b0f6b94bdf077886478ad18e368c93825a41d9742ece2f477245e475896f",
+      "beforeThisChangeSha256": "5937485277555af2e8e3e1599f9c45a3d9480acda06bff46ac237cc69f2f4f39",
+      "mergedSha256": "138482551d40ec67a76e4c646c97d6504e51e18d57de451a1ea5a1a905f1778d"
+    }
+  ],
+  "upstreamChanges": [
+    {
+      "path": "android/melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/MeloXBottomChrome.kt",
+      "previousCommit": "4c922c9",
+      "previousGitSha256": "402f48744e6eedfe39ae04a116891851e679b3758b8e177f3c3467d8b0b22aa3",
+      "currentGitSha256": "c420b395f0b10fb5a0614bd6b3362436e2bed2204a1cf26b609c7e58d377ea41"
+    },
+    {
+      "path": "android/melox-tabbar/src/test/kotlin/com/lladlam/melox/ui/MeloXTabBarTest.kt",
+      "previousCommit": "4c922c9",
+      "previousGitSha256": "bb00af20ccac844e4c700cab2c79116616605763a5a7ed6e6c43c27a00406608",
+      "currentGitSha256": "89c52b6a4354e98e2d9bf07b757e28958db16a842bb1943c7eab85fc1d9b1a77"
+    }
+  ],
+  "validation": {
+    "android": [
+      {
+        "module": "liquidglass",
+        "tests": 67,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "module": "melox-tabbar",
+        "tests": 21,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "module": "liquidglass-ios27",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "build": "Release APK, Debug APK, packageLibrary, project spec and Release vital lint passed",
+    "flutter": "analyze passed; 26 tests passed",
+    "device": "Not installed or device-tested",
+    "existingLimitations": "Extraction/merge hash and generated-token checks still fail on upstream checkout; unrelated hashes preserved"
+  }
+}

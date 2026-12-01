@@ -10,7 +10,7 @@ subprojects {
     if (name in setOf("liquidglass", "melox-tabbar", "liquidglass-ios27")) {
         val libraryProject = this
         group = "dev.liquidglass"
-        version = "2.1.4"
+        version = "2.1.6"
         plugins.withId("maven-publish") {
             gradle.projectsEvaluated {
                 libraryProject.extensions.configure<PublishingExtension> {
