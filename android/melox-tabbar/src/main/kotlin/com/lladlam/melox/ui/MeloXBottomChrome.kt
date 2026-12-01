@@ -335,15 +335,32 @@ internal fun MeloXBottomChrome(
             val searchMotion = remember { TabBarSearchMotion() }
             LaunchedEffect(searchMotion) { searchMotion.run() }
 
-            var prevSelectedTab by remember { mutableStateOf(selectedTab) }
-            LaunchedEffect(selectedIndex, dockExpanded, selectedTab) {
+            var lastSyncedSelectedTab by remember { mutableStateOf(selectedTab) }
+            var lastSyncedSelectedIndex by remember { mutableIntStateOf(selectedIndex) }
+            var lastSyncedExpanded by remember { mutableStateOf(dockExpanded) }
+            SideEffect {
                 if (dockExpanded && selectedIndex >= 0) {
-                    dockMotion.select(
-                        index = selectedIndex,
-                        bouncy = prevSelectedTab == AppTab.Search && selectedTab != AppTab.Search,
-                    )
+                    if (selectedIndex != lastSyncedSelectedIndex ||
+                        selectedTab != lastSyncedSelectedTab ||
+                        !lastSyncedExpanded
+                    ) {
+                        dockMotion.select(
+                            index = selectedIndex,
+                            bouncy = lastSyncedSelectedTab == AppTab.Search && selectedTab != AppTab.Search,
+                        )
+                    }
                 }
-                prevSelectedTab = selectedTab
+                lastSyncedSelectedTab = selectedTab
+                lastSyncedSelectedIndex = selectedIndex
+                lastSyncedExpanded = dockExpanded
+            }
+            LaunchedEffect(dockMotion, dockMotion.pendingCommitVersion) {
+                if (dockMotion.hasPendingCommits) {
+                    kotlinx.coroutines.delay(TAB_BAR_PENDING_COMMIT_TIMEOUT_MS)
+                    if (dockExpanded && currentSelectedIndex >= 0) {
+                        dockMotion.reconcileWithHost(currentSelectedIndex)
+                    }
+                }
             }
 
             val navLift = dockMotion.swell.value.coerceAtLeast(0f)
@@ -1309,6 +1326,7 @@ internal fun tabBarSearchTransform(
 }
 
 internal const val TAB_BAR_DROPLET_PRESSED_SCALE = 78f / 56f
+internal const val TAB_BAR_PENDING_COMMIT_TIMEOUT_MS = 250L
 
 internal fun tabBarDropletScale(
     baseScaleX: Float,
@@ -1426,8 +1444,11 @@ internal class TabBarDockMotion(initialIndex: Int, val count: Int) {
     var dragging: Boolean = false
         private set
     private var selected = initialIndex.coerceIn(0, (count - 1).coerceAtLeast(0))
-    private var pendingCommit: Int? = null
-    private val supersededCommits = mutableSetOf<Int>()
+    private val pendingCommits = ArrayDeque<Int>()
+    var pendingCommitVersion by mutableIntStateOf(0)
+        private set
+    val hasPendingCommits: Boolean
+        get() = pendingCommits.isNotEmpty()
     private var pressX = 0f
     private var dropping = false
 
@@ -1447,21 +1468,17 @@ internal class TabBarDockMotion(initialIndex: Int, val count: Int) {
 
     fun select(index: Int, bouncy: Boolean = false) {
         val clamped = index.coerceIn(0, (count - 1).coerceAtLeast(0))
-        if (pendingCommit == clamped) {
-            pendingCommit = null
-            supersededCommits.clear()
+        val matchPos = pendingCommits.indexOfFirst { it == clamped }
+        if (matchPos >= 0) {
+            repeat(matchPos + 1) { pendingCommits.removeFirst() }
             selected = clamped
-            if (bouncy && pressedIndex == null) {
+            if (pendingCommits.isEmpty() && bouncy && pressedIndex == null) {
                 lens.springTo(clamped.toFloat(), bouncyReturnSpec)
                 velocity.springTo(0f, velocitySpec)
             }
             return
         }
-        if (supersededCommits.remove(clamped)) {
-            return
-        }
-        pendingCommit = null
-        supersededCommits.clear()
+        pendingCommits.clear()
         if (selected == clamped && !bouncy) return
         selected = clamped
         if (pressedIndex == null) {
@@ -1483,6 +1500,19 @@ internal class TabBarDockMotion(initialIndex: Int, val count: Int) {
         }
     }
 
+    fun reconcileWithHost(hostIndex: Int) {
+        if (pressedIndex != null || pendingCommits.isEmpty()) return
+        val clamped = hostIndex.coerceIn(0, (count - 1).coerceAtLeast(0))
+        pendingCommits.clear()
+        selected = clamped
+        if (abs(lens.target - clamped.toFloat()) > 0.001f || abs(lens.value - clamped.toFloat()) > 0.001f) {
+            dropping = true
+            lens.springTo(clamped.toFloat(), travelSpec)
+            velocity.springTo(0f, velocitySpec)
+            dropLift()
+        }
+    }
+
     fun press(localX: Float, position: Float, hasSelection: Boolean = true) {
         pressX = localX
         dragging = false
@@ -1492,6 +1522,7 @@ internal class TabBarDockMotion(initialIndex: Int, val count: Int) {
         if (!hasSelection && lift.value <= 0.001f) {
             lens.jumpTo(index.toFloat())
         }
+        stretch.springTo(0f, pressSpec)
         swell.springTo(1f, pressSpec)
         lift.springTo(1f, liftSpec)
         scaleX.springTo(TAB_BAR_DROPLET_PRESSED_SCALE, scaleXSpec)
@@ -1542,15 +1573,17 @@ internal class TabBarDockMotion(initialIndex: Int, val count: Int) {
         dragging = false
         dropping = true
         val isAction = tabs.getOrNull(flingTarget) in actionTabs
-        val safeSelected = (pendingCommit ?: selectedIndex).coerceIn(0, (count - 1).coerceAtLeast(0))
+        val safeSelected = (pendingCommits.lastOrNull() ?: selectedIndex)
+            .coerceIn(0, (count - 1).coerceAtLeast(0))
         val restIndex = if (commit && !isAction) flingTarget else safeSelected
         if (commit && !isAction) {
-            val previous = pendingCommit
-            if (previous != null && previous != restIndex) {
-                supersededCommits.add(previous)
+            val hostIndex = selectedIndex.coerceIn(0, (count - 1).coerceAtLeast(0))
+            if (restIndex == hostIndex && pendingCommits.isEmpty()) {
+                selected = restIndex
+            } else {
+                pendingCommits.addLast(restIndex)
+                pendingCommitVersion++
             }
-            pendingCommit = restIndex
-            supersededCommits.remove(restIndex)
         }
         lens.springTo(restIndex.toFloat(), travelSpec)
         velocity.springTo(0f, velocitySpec)
@@ -1568,7 +1601,8 @@ internal class TabBarDockMotion(initialIndex: Int, val count: Int) {
         pressedIndex = null
         dragging = false
         dropping = true
-        val safeSelected = (pendingCommit ?: selectedIndex).coerceIn(0, (count - 1).coerceAtLeast(0))
+        val safeSelected = (pendingCommits.lastOrNull() ?: selectedIndex)
+            .coerceIn(0, (count - 1).coerceAtLeast(0))
         lens.springTo(safeSelected.toFloat(), travelSpec)
         velocity.springTo(0f, velocitySpec)
         stretch.springTo(0f, pressSpec)

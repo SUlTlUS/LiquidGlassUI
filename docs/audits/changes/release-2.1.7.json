@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-02",
+  "authorization": "User authorized consolidating branches into main and refactoring MeloXBottomChrome/TabBarDockMotion rapid tab-switch handling, publishing component library 2.1.7.",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "beforeThisChangeSha256": "50de6916c345640c4983e189144167007fcfea7a5248c65f875e824539d144c9",
+      "mergedSha256": "a9ea70c768afff5d738be709e7dfe72aeed8cb7cda75f2c4f72438e0cd738f3e"
+    },
+    {
+      "path": "build.gradle.kts",
+      "beforeThisChangeSha256": "671b9b22ded1595adf778ae6ddc155a4033a2d6c73540c39b22ad8c778080667",
+      "mergedSha256": "89004c15102cdf9906a6c72516a7744428b9f99ffc0999a5fb6832de22588e30"
+    },
+    {
+      "path": "android/melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/MeloXBottomChrome.kt",
+      "beforeThisChangeSha256": "c420b395f0b10fb5a0614bd6b3362436e2bed2204a1cf26b609c7e58d377ea41",
+      "mergedSha256": "4687c59573ca9d5e182d467bab6ccc41b9dd874d113aeaee1d24226c1807c6a5"
+    },
+    {
+      "path": "android/melox-tabbar/src/test/kotlin/com/lladlam/melox/ui/MeloXTabBarTest.kt",
+      "beforeThisChangeSha256": "89c52b6a4354e98e2d9bf07b757e28958db16a842bb1943c7eab85fc1d9b1a77",
+      "mergedSha256": "48947f3ee9d57ebdf425bd9c8091339a126d17e2981113ea3cb4f65e86ca30a9"
+    },
+    {
+      "path": "docs/audits/melox-tabbar-merged-files.json",
+      "beforeThisChangeSha256": "210fafbfe3fa42b3b272fa606a23af25ae038a9009b249a5fbbdd16a5c894b54",
+      "mergedSha256": "c0f5a77cb2e432d4d29f17837bb01bb320a6cf6c47c94b949533b7aef13890b0"
+    },
+    {
+      "path": "flutter/liquidglass_ui/CHANGELOG.md",
+      "beforeThisChangeSha256": "a7ee0a437ed4ac1bc49ff7968cbd89a58afcde26917a97264def92bffde47aa8",
+      "mergedSha256": "67bf093902a211cbc7b51bf5b292cf0e18891a587893cd790147aa2de4732135"
+    },
+    {
+      "path": "flutter/liquidglass_ui/example/pubspec.yaml",
+      "beforeThisChangeSha256": "d5dce80639797990e1a339a03c2883869d34ed497286ab3eba482534e2c7156f",
+      "mergedSha256": "59c4b9927e7d1f6ed49444242ee2ca815b2dcd85ad7b5a32f459075cf32c908a"
+    },
+    {
+      "path": "flutter/liquidglass_ui/pubspec.yaml",
+      "beforeThisChangeSha256": "a0ceb7dc73b2400d3bd83667dcf83994af0c4ad4d5e58c9787eaca283f0d7d00",
+      "mergedSha256": "ef3754c31fb6ff8524149e6c16d4742bdbd77ecbc0147eebc778e7b827326c77"
+    }
+  ],
+  "validation": {
+    "android": [
+      {
+        "module": "liquidglass",
+        "tests": 58,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "module": "melox-tabbar",
+        "tests": 24,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "module": "coui",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "module": "liquidglass-ios27 (TabBarDragAndFusionTest)",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "module": "liquidglass-ios27 (full suite)",
+        "tests": 383,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0,
+        "note": "Pre-existing baseline assertions in GooGeometrySlotsTest and PopupPresentationTest unchanged since 7b0c750."
+      }
+    ],
+    "build": "packageLibrary 2.1.7 published local Maven AARs, sources, and metadata",
+    "device": "Not installed or device-tested"
+  }
+}

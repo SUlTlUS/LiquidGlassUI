@@ -1,7 +1,7 @@
 name: liquidglass_ui_example
 description: "iOS 27 LiquidGlass UI Flutter demo app (Android < 13 & cross-platform)."
 publish_to: 'none'
-version: 2.1.6+1
+version: 2.1.7+1
 
 environment:
   sdk: '>=3.10.0 <4.0.0'

@@ -239,6 +239,66 @@ class MeloXTabBarTest {
         assertEquals(3f, motion.lens.value, 1e-2f)
     }
 
+    @Test fun pingPongRapidTapsPreserveOrderedCommitQueue() {
+        val tabs = listOf(AppTab.Home, AppTab.Explore, AppTab.Library, AppTab.Settings)
+        val motion = TabBarDockMotion(initialIndex = 0, count = tabs.size)
+
+        // Rapid 0 -> 1 -> 2 -> 1 before host updates (selectedIndex = 0).
+        motion.press(localX = 110f, position = 1f, hasSelection = true)
+        assertEquals(1, motion.release(true, 0f, 75f, false, emptySet(), tabs, selectedIndex = 0).commitIndex)
+
+        motion.press(localX = 185f, position = 2f, hasSelection = true)
+        assertEquals(2, motion.release(true, 0f, 75f, false, emptySet(), tabs, selectedIndex = 0).commitIndex)
+
+        motion.press(localX = 110f, position = 1f, hasSelection = true)
+        assertEquals(1, motion.release(true, 0f, 75f, false, emptySet(), tabs, selectedIndex = 0).commitIndex)
+        assertEquals(1f, motion.lens.target, 1e-5f)
+        assertTrue(motion.hasPendingCommits)
+
+        // Uncoalesced host updates arrive in order: 1, then superseded 2, then final 1.
+        motion.select(1)
+        assertEquals(1f, motion.lens.target, 1e-5f)
+        motion.select(2)
+        assertEquals(1f, motion.lens.target, 1e-5f)
+        motion.select(1)
+        assertEquals(1f, motion.lens.target, 1e-5f)
+        assertFalse(motion.hasPendingCommits)
+    }
+
+    @Test fun rejectedCommitReconcilesBackToHostSelection() {
+        val tabs = listOf(AppTab.Home, AppTab.Explore, AppTab.Library, AppTab.Settings)
+        val motion = TabBarDockMotion(initialIndex = 0, count = tabs.size)
+
+        motion.press(localX = 185f, position = 2f, hasSelection = true)
+        assertEquals(2, motion.release(true, 0f, 75f, false, emptySet(), tabs, selectedIndex = 0).commitIndex)
+        assertTrue(motion.hasPendingCommits)
+        repeat(4) { motion.advance(1f / 60f) }
+        assertEquals(2f, motion.lens.target, 1e-5f)
+
+        motion.reconcileWithHost(0)
+        assertFalse(motion.hasPendingCommits)
+        assertEquals(0f, motion.lens.target, 1e-5f)
+        repeat(60) { motion.advance(1f / 60f) }
+        assertEquals(0f, motion.lens.value, 1e-2f)
+    }
+
+    @Test fun overlappingPressDuringOverdragResetsStretch() {
+        val motion = TabBarDockMotion(initialIndex = 0, count = 4)
+        motion.press(localX = 40f, position = 0f, hasSelection = true)
+        motion.drag(
+            localX = 420f,
+            position = 3.2f,
+            navWidthPx = 300f,
+            navHeightPx = 64f,
+            touchSlopPx = 8f,
+            density = 2f,
+        )
+        assertTrue(motion.stretch.target > 0f)
+
+        motion.press(localX = 185f, position = 2f, hasSelection = true)
+        assertEquals(0f, motion.stretch.target, 1e-5f)
+    }
+
     @Test fun searchMotionRespectsLimitDragAndReleasesImmediately() {
         val limited = TabBarSearchMotion()
         val unlimited = TabBarSearchMotion()

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.7
+
+- Synchronize package and example version declarations with Android 2.1.7 (FIFO commit queue, `SideEffect` sync, host-rejection reconciliation, and press stretch reset in `MeloXBottomChrome`).
+
 ## 2.1.6
 
 - Synchronize package and example version declarations with Android 2.1.6.

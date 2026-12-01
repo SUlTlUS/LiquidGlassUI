@@ -1964,6 +1964,12 @@
   "demoFiles": [],
   "addedFiles": [
     {
+      "path": "docs/audits/changes/release-2.1.7.json",
+      "baselineSha256": null,
+      "mergedSha256": "fd5cbc5570249e516f1e62b2ece437aed9c8e735b723c5766e0b604d71d725a2",
+      "reason": "Record authorized 2.1.7 MeloXBottomChrome refactor and validation."
+    },
+    {
       "path": "docs/audits/changes/release-2.1.6.json",
       "baselineSha256": null,
       "mergedSha256": "875471d9a61f142920854550c2e3885b6e1c754fe8469a7a81448c120a71404c",
@@ -2410,11 +2416,11 @@
       "path": "docs/audits/melox-tabbar-merged-files.json",
       "baselineSha256": null,
       "beforePlayerUpdateSha256": "6de6be1c31c960561abe8afe3b0b1a1fdb49cb150f90aa2cbe38be6dc9e513b9",
-      "mergedSha256": "4e79fd6c798a1f13ac0cd257483f898f6993b1396dc82a8cc145f82c974f2244",
+      "mergedSha256": "c0f5a77cb2e432d4d29f17837bb01bb320a6cf6c47c94b949533b7aef13890b0",
       "playerUpdateReview": "docs/melox-tabbar-merged-files.json",
       "reason": "Merge MeloX and common navigation into one renderer; selectable presets default to MeloX, independent 26/27 highlight",
       "deepCleanupReview": "docs/deep-cleanup-changes.json",
-      "latestReview": "Record the tab bar font and rendering reviews and the earlier highlight changes from 45f7904.",
+      "latestReview": "Record 2.1.7 MeloXBottomChrome refactor.",
       "fusionCaptureReview": "docs/audits/changes/tabbar-fusion-capture-continuity.json"
     },
     {
@@ -2452,12 +2458,12 @@
     {
       "path": "android/melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/MeloXBottomChrome.kt",
       "baselineSha256": "4ac7388d686e35be565ce5451f0f455b9456aa5b4062d6e889c7de281c00ae90",
-      "mergedSha256": "ddcab1ac8c23047d1c69ba69ca6b0eb5d5988ea0691b39542363c5d0b465cf61",
+      "mergedSha256": "4687c59573ca9d5e182d467bab6ccc41b9dd874d113aeaee1d24226c1807c6a5",
       "reason": "Merge MeloX and common navigation into one renderer; selectable presets default to MeloX, independent 26/27 highlight",
       "beforeLibraryApiSha256": "fddde75016230c3e13fa0a4664e830180e7dda9ed192b38d72b603b878775b8a",
       "libraryApiReview": "docs/component-library-changes.json",
       "deepCleanupReview": "docs/deep-cleanup-changes.json",
-      "latestReview": "Publish upstream 6c55a0a as 2.1.6; see docs/audits/changes/release-2.1.6.json.",
+      "latestReview": "Replace 2.1.6 Set<Int> patch with FIFO pendingCommits queue, SideEffect sync, 250ms host-rejection reconciliation, and press stretch reset; see docs/audits/changes/release-2.1.7.json.",
       "fusionCaptureReview": "docs/audits/changes/tabbar-fusion-capture-continuity.json",
       "captureOnlyScopeReview": "docs/audits/changes/tabbar-capture-only-scope.json"
     },

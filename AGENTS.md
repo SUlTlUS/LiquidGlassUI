@@ -4,6 +4,8 @@
 
 ## 修改边界
 
+- 2026-12-02 按用户明确授权重构 `MeloXBottomChrome` / `TabBarDockMotion`（将 2.1.6 的 `pendingCommit`/`supersededCommits: Set` 替换为有序 FIFO `pendingCommits` 队列、`SideEffect` 同步 `selectedIndex`、250ms 宿主拒绝切页超时回正 `reconcileWithHost`，并在双指接管 `press()` 时复位残留 `stretch`），新增单测，发布 `2.1.7`（见 `docs/audits/changes/release-2.1.7.json`）。
+
 - 2026-12-02 按用户明确授权将安卓原生中调用 ColorOS/COUI 系统组件的代码（`ColorOs17SettingsComponents`、`ColorOs17ComponentCatalog`、`ColorOs17MaterialOwners`、`ColorOs17SliderBinding`、对应单测、`com.android.settings` 的 `<queries>` 声明及 `ColorOs17ExamplePage`）移入仓库根目录独立模块 `COUI/`（Gradle 模块 `:coui`，新增 `ColorOs17RomPolicy` 替代对 `:liquidglass` 的内部依赖），并从 `android/sample/` 移除 `ColorOS 17` 入口，使 `android/` 下模块与 `COUI/` 完全解耦；Oplus 顶部渐进模糊（`ColorOs17ProgressiveBlur.kt`、`ColorOs17BlurPolicy.kt`、`ColorOs17BlurPolicyTest.kt`、`ProgressiveBlurContent.kt`）仍保留在 `:liquidglass` 中。
 
 - 2026-11-26 按用户明确授权优化项目目录结构：4 个 Android Gradle 模块移入 `android/`（与 `flutter/` 形成双端对称布局）；`docs/` 分类整理为 `guides/`、`notes/`（含原根目录 `handoff.md`）、`audits/`（含 `changes/`）、`baselines/`（含冻结提取基线与 Figma 原稿）、`ios27/`、`validation/`；`tools/` 分类整理为 `verify/`、`generate/`、`device/`、`tests/`、`figma-reader/`、`ios27/`、`vendor/`；删除已废弃的 `melox-tabbar-demo/` 残留产物、一次性 `*-real-40085*` / `scan` 调试目录、散落日志截图以及旧 QQ/剪贴板 `.ps1` 脚本（同步移除 `android/sample/build.gradle.kts` 中的 QQ 发送任务），并更新所有校验脚本与清单路径。模块内部 `.kt` 目录与源码内容保持不变。
@@ -98,8 +100,8 @@
 
 ### 1. 构建环境与版本单一来源
 
-- **Android 原生**（`android/` 下 4 个 Gradle 模块：`:liquidglass`、`:melox-tabbar`、`:liquidglass-ios27`、`:sample`）：JDK 21、Gradle Wrapper `9.7.1`、AGP `9.3.1`、Kotlin Compose `2.4.10`、`compileSdk = 37`、`minSdk = 33`。组件库版本号唯一定义在根目录 `build.gradle.kts`（当前 `2.1.6`，覆盖上文历史记录中的旧版本号）。
-- **Flutter 端**（`flutter/liquidglass_ui/`，纯 iOS 27）：Dart SDK `>=3.10.0 <4.0.0`、Flutter `>=3.29.0`；示例工程 Android `minSdk = 24`、JDK 17、Gradle Wrapper `9.7.1`。版本号定义在 `flutter/liquidglass_ui/pubspec.yaml`（当前 `2.1.6`，发布时与 Android 端保持一致）。
+- **Android 原生**（`android/` 下 4 个 Gradle 模块：`:liquidglass`、`:melox-tabbar`、`:liquidglass-ios27`、`:sample`）：JDK 21、Gradle Wrapper `9.7.1`、AGP `9.3.1`、Kotlin Compose `2.4.10`、`compileSdk = 37`、`minSdk = 33`。组件库版本号唯一定义在根目录 `build.gradle.kts`（当前 `2.1.7`，覆盖上文历史记录中的旧版本号）。
+- **Flutter 端**（`flutter/liquidglass_ui/`，纯 iOS 27）：Dart SDK `>=3.10.0 <4.0.0`、Flutter `>=3.29.0`；示例工程 Android `minSdk = 24`、JDK 17、Gradle Wrapper `9.7.1`。版本号定义在 `flutter/liquidglass_ui/pubspec.yaml`（当前 `2.1.7`，发布时与 Android 端保持一致）。
 
 ### 2. Android 原生构建命令
 
