@@ -4,6 +4,8 @@
 
 ## 修改边界
 
+- 2026-12-02 按用户明确授权将安卓原生中调用 ColorOS/COUI 系统组件的代码（`ColorOs17SettingsComponents`、`ColorOs17ComponentCatalog`、`ColorOs17MaterialOwners`、`ColorOs17SliderBinding`、对应单测、`com.android.settings` 的 `<queries>` 声明及 `ColorOs17ExamplePage`）移入仓库根目录独立模块 `COUI/`（Gradle 模块 `:coui`，新增 `ColorOs17RomPolicy` 替代对 `:liquidglass` 的内部依赖），并从 `android/sample/` 移除 `ColorOS 17` 入口，使 `android/` 下模块与 `COUI/` 完全解耦；Oplus 顶部渐进模糊（`ColorOs17ProgressiveBlur.kt`、`ColorOs17BlurPolicy.kt`、`ColorOs17BlurPolicyTest.kt`、`ProgressiveBlurContent.kt`）仍保留在 `:liquidglass` 中。
+
 - 2026-11-26 按用户明确授权优化项目目录结构：4 个 Android Gradle 模块移入 `android/`（与 `flutter/` 形成双端对称布局）；`docs/` 分类整理为 `guides/`、`notes/`（含原根目录 `handoff.md`）、`audits/`（含 `changes/`）、`baselines/`（含冻结提取基线与 Figma 原稿）、`ios27/`、`validation/`；`tools/` 分类整理为 `verify/`、`generate/`、`device/`、`tests/`、`figma-reader/`、`ios27/`、`vendor/`；删除已废弃的 `melox-tabbar-demo/` 残留产物、一次性 `*-real-40085*` / `scan` 调试目录、散落日志截图以及旧 QQ/剪贴板 `.ps1` 脚本（同步移除 `android/sample/build.gradle.kts` 中的 QQ 发送任务），并更新所有校验脚本与清单路径。模块内部 `.kt` 目录与源码内容保持不变。
 
 - 2026-11-24 按用户明确授权新增独立 Flutter Package：`flutter/liquidglass_ui/`（纯 iOS 27，直接基于 `C:\IDE\Android\liquidglass27\FlClash` 的 Dart + `shaders/liquid_glass.frag` 剥离业务依赖并封装成与 `dev.liquidglass` 一一对应的组件，附 `example/` 演示应用，`minSdk = 24` 供 Android < 13 及跨平台 Flutter 使用）。此独立目录不改变既有三个 Android 原生 Gradle 模块（`:liquidglass`、`:melox-tabbar`、`:liquidglass-ios27`）的 `minSdk = 33`、无 Flutter 引擎依赖及冻结基线约束；底层沿用 FlClash GPL-3.0 许可。
@@ -118,6 +120,9 @@
 
 # 单元测试与产物校验
 .\gradlew.bat :liquidglass:testDebugUnitTest :melox-tabbar:testDebugUnitTest :liquidglass-ios27:testDebugUnitTest :verifyDebugArtifacts --no-daemon --console=plain
+
+# 独立 COUI 系统组件模块单测与 Debug AAR 构建
+.\gradlew.bat :coui:testDebugUnitTest :coui:assembleDebug --no-daemon --console=plain
 ```
 
 ### 3. Flutter 端构建命令

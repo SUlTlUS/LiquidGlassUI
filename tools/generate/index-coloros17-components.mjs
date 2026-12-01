@@ -13,7 +13,7 @@ function walk(directory) {
     }).sort();
 }
 const catalogText = fs.readFileSync(path.join(root,
-    'android/liquidglass/src/main/java/dev/liquidglass/coloros17/ColorOs17ComponentCatalog.kt'), 'utf8');
+    'COUI/src/main/java/dev/liquidglass/coloros17/ColorOs17ComponentCatalog.kt'), 'utf8');
 const catalog = [...catalogText.matchAll(/item\("([^"]+)", "([^"]+)", "([^"]+)", "([^"]+)"(?:, ColorOs17ComponentKind\.(\w+))?\)/g)]
     .map(([, key, category, title, type, kind]) => ({ key: `coloros17-${key}`,
         category: `ColorOS 17 / ${category}`, title, className: `com.coui.appcompat.${type}`, kind: kind ?? 'View',

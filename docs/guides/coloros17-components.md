@@ -4,7 +4,7 @@
 
 ## 入口与分类
 
-应用“组件”页的手机示例列表最后新增一组 `ColorOS 17 / …` 分类。沿用现有“分类 → 变体 → 示例”导航；二级页仍隐藏底栏，返回按钮复用框架入口，不改变已有示例路由。
+原组件调用层及演示宿主已独立拆分为仓库根目录 `COUI/`（Gradle 模块 `:coui`，完全独立于 `android/` 下的 `:liquidglass` 与 `:sample`），不再注册到 `android/sample` 示例页。目录按以下 `ColorOS 17 / …` 分类组织：
 
 | 分类 | 本轮调用入口 |
 | --- | --- |
@@ -43,9 +43,10 @@
 
 ## 其他应用的调用方式
 
-依赖本项目 `liquidglass` 库，入口：
+依赖独立的 `COUI/`（`:coui`）库模块，入口位于 `COUI/src/main/java/dev/liquidglass/coloros17/`：
 
 - `dev.liquidglass.coloros17.ColorOs17ComponentCatalog`：分类与原类白名单。
+- `dev.liquidglass.coloros17.ColorOs17RomPolicy`：ColorOS 17 ROM 版本门槛判断。
 - `ColorOs17SettingsComponents.open(activity, dark)`：异步检测和创建资源/代码上下文。
 - `session.createView(spec, onValue)`：主线程构造原 View 或原 Preference 并绑定原布局。
 - `session.showPopup(spec, attachedAnchor, onValue)`：主线程调用原 Dialog、Sheet 或 PopupMenu。
@@ -69,7 +70,7 @@ result.onSuccess { session ->
 }
 ```
 
-`thisActivity`、`parent`、`showUnavailable` 是调用方提供的宿主和错误提示，不是库内符号。Compose 的完整宿主例子见 `sample/src/main/java/dev/liquidglass/sample/ColorOs17ExamplePage.kt`；不要照搬离页后仍持有 Activity 的全局单例。
+`thisActivity`、`parent`、`showUnavailable` 是调用方提供的宿主和错误提示，不是库内符号。Compose 的独立宿主例子见 `COUI/src/main/java/dev/liquidglass/coloros17/ColorOs17ExamplePage.kt`；不要照搬离页后仍持有 Activity 的全局单例。
 
 弹窗调用：
 
@@ -105,7 +106,7 @@ Soundbar 的“设置 → 界面 → 液态玻璃”默认开启。关闭时开�
 
 ## 运行限制与安全门槛
 
-1. Android API 33+；实际读到的 ROM 属性必须为 ColorOS 17。沿用已有 `ColorOs17BlurPolicy.isColorOs17`，不能拿 Oplus SDK 或 Android API 数字替代营销版本。属性读取失败按不可用处理。
+1. Android API 33+；实际读到的 ROM 属性必须为 ColorOS 17。使用 `ColorOs17RomPolicy.isColorOs17`（位于 `COUI/`），不能拿 Oplus SDK 或 Android API 数字替代营销版本。属性读取失败按不可用处理。
 2. 只加载固定包名 `com.android.settings`；要求包带系统/更新系统标记、与 `android` 平台签名匹配、Settings 版本以 `17.` 开头。拒绝调用方任意传入 APK 路径或类名。平台签名检查是信任边界，不代表与这份参考 APK 完全同版。
 3. 使用 Android 文档中的 `createPackageContext(CONTEXT_INCLUDE_CODE | CONTEXT_IGNORE_SECURITY)`。此标志允许跨包代码进入**本应用进程**，不授予 Settings UID、签名权限或 hidden API 豁免。Android 官方明确警告跨包加载应谨慎使用，因此固定系统包和平台签名检查必须保留。[Android Context API](https://developer.android.com/reference/android/content/Context#createPackageContext(java.lang.String,%20int))
 4. 保留外包 ClassLoader 身份，使用它自己的 COUI 主题、资源和 PreferenceViewHolder；不能把外包 AndroidX 对象强转成本项目同名 AndroidX 类。跨加载器共享的边界仅使用 Android 框架 View、Dialog、Menu、Context 等类型。
@@ -114,7 +115,7 @@ Soundbar 的“设置 → 界面 → 液态玻璃”默认开启。关闭时开�
 7. Preference 演示明确 `setPersistent(false)`，不启动设置 Activity，不运行设置业务 Controller，不修改蓝牙、亮度、时间或其他系统配置。
 8. 构造、配置、弹窗反射失败或 LinkageError 返回错误，页面显示原因；非 ColorOS 17 也显示不可用。没有 Material/iOS/LiquidGlass 伪装回退。原库可能在 attach/draw/异步回调中依赖内部固件或权限；同步 Result 不能保证捕获这些阶段的错误，所以须逐项真机验证后再投入产品。
 
-库 Manifest 已提供固定包查询声明；其他应用独立复制桥接代码时也需要：
+库 Manifest（`COUI/src/main/AndroidManifest.xml`）已提供固定包查询声明；其他应用独立复制桥接代码时也需要：
 
 ```xml
 <queries>
@@ -151,14 +152,13 @@ COUI 原生材质使用它自己的窗口背景效果；禁止给原 View 外套
 原源码分两次用现有 `tools/ExtractApkBlur.java` 按 COUI 包名导出到新目录；该工具拒绝覆盖已有源码。资源提取命令：
 
 ```powershell
-& 'C:/Program Files/Android/Android Studio/jbr/bin/java.exe' tools/ExtractColorOs17Resources.java 'D:/下载/设置_17.0.0.apk' docs/coloros17-extracted/settings-17.0.0/resources/raw
-node tools/index-coloros17-components.mjs 'D:/下载/设置_17.0.0.apk' C:/Users/29373/AppData/Local/Android/Sdk/build-tools/37.0.0/aapt2.exe
-node tools/index-coloros17-components.mjs --check
-node --test tools/coloros17-components.test.mjs tools/coloros17-progressive-blur.test.mjs
-node tools/verify-extraction.mjs
-node tools/generate-ios27-tokens.mjs --check
-$env:QQ_APK_AUTO_SEND='0'
-.\gradlew.bat :verifyLiquidGlassSpec :liquidglass:testDebugUnitTest :sample:assembleDebug --no-daemon --console=plain
+& 'C:/Program Files/Android/Android Studio/jbr/bin/java.exe' tools/generate/ExtractColorOs17Resources.java 'D:/下载/设置_17.0.0.apk' docs/baselines/coloros17-extracted/settings-17.0.0/resources/raw
+node tools/generate/index-coloros17-components.mjs 'D:/下载/设置_17.0.0.apk' C:/Users/29373/AppData/Local/Android/Sdk/build-tools/37.0.0/aapt2.exe
+node tools/generate/index-coloros17-components.mjs --check
+node --test tools/tests/coloros17-components.test.mjs tools/tests/coloros17-progressive-blur.test.mjs
+node tools/verify/verify-extraction.mjs
+node tools/generate/generate-ios27-tokens.mjs --check
+.\gradlew.bat :verifyLiquidGlassSpec :coui:testDebugUnitTest :coui:assembleDebug :liquidglass:testDebugUnitTest :sample:assembleDebug --no-daemon --console=plain
 ```
 
 日志：`adb logcat -d -s ColorOs17Components ColorOs17TopBlur`。`created=` / `invoked=` 仅代表对应原接口返回成功；不是视觉/交互全部通过。不同 ROM 即便版本都为 17，私有 API、布局、主题和 Settings 版本也可能不同。不要把此调用能力称为 ColorOS 公共稳定 SDK。

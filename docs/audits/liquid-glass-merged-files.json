@@ -4,6 +4,95 @@
   "mergedCommit": "7c37be469afe478071f5107b8613158ca3b8b43d",
   "frameworkChanges": [
     {
+      "kind": "coui-module-extraction",
+      "date": "2026-12-02",
+      "authorization": "User requested moving Android native ColorOS/COUI system component invocation code into standalone COUI/ directory, decoupled from android/ while retaining Oplus progressive blur in :liquidglass.",
+      "reason": "Extract COUI system component bridge, catalog, owners, slider binding, example page, tests, and settings <queries> into standalone root COUI/ (:coui) module with zero dependency on android/.",
+      "notes": "docs/guides/coloros17-components.md",
+      "files": [
+        {
+          "path": "COUI/build.gradle.kts",
+          "mergedSha256": "9be3a0117ed5f25cfd889bba7ee22abd23022c387fdb737278dc98a7faab6160"
+        },
+        {
+          "path": "COUI/src/main/AndroidManifest.xml",
+          "mergedSha256": "8b1e50a6c52d49c5ee16d36324356729e73b15b5bbc5507b26442e9705cfcebb"
+        },
+        {
+          "path": "COUI/src/main/java/dev/liquidglass/coloros17/ColorOs17RomPolicy.kt",
+          "mergedSha256": "74d013384d7535867925855a176fc7b4894437147456f79fcdd9cd1795048460"
+        },
+        {
+          "path": "COUI/src/main/java/dev/liquidglass/coloros17/ColorOs17ComponentCatalog.kt",
+          "mergedSha256": "fd6b33da70d469efb773c1fa8d75fb2932fd419c27c7bd84a4bbb60741c6cc4c"
+        },
+        {
+          "path": "COUI/src/main/java/dev/liquidglass/coloros17/ColorOs17MaterialOwners.kt",
+          "mergedSha256": "5e1f80ea001b7e181359d9d9f212563646bc9c64c381ab8fc574c2087d3a832e"
+        },
+        {
+          "path": "COUI/src/main/java/dev/liquidglass/coloros17/ColorOs17SettingsComponents.kt",
+          "mergedSha256": "ef015166e6e214b656fb1b925cab31f4ede097bad9f7a9662813ee4ea6c93298"
+        },
+        {
+          "path": "COUI/src/main/java/dev/liquidglass/coloros17/ColorOs17SliderBinding.kt",
+          "mergedSha256": "175d58232d9520608941d2bce452de790143189e50f8c2218e92b31223a1e1d0"
+        },
+        {
+          "path": "COUI/src/main/java/dev/liquidglass/coloros17/ColorOs17ExamplePage.kt",
+          "mergedSha256": "5d4835e7e47d32eb0b5f68623678fa02477ebd501cbe121bc32318cd44417fc6"
+        },
+        {
+          "path": "COUI/src/test/java/dev/liquidglass/coloros17/ColorOs17ComponentCatalogTest.kt",
+          "mergedSha256": "ba4716e853c49ecc6fad7d9c2c04b1aa353d1226d9d2b3a94c0abd47b1214c79"
+        },
+        {
+          "path": "COUI/src/test/java/dev/liquidglass/coloros17/ColorOs17MaterialOwnersTest.kt",
+          "mergedSha256": "b82a7f45f8fb16f12446f3754552aff24a96689c36c5ce7a51e6a2521c6d0ce9"
+        },
+        {
+          "path": "COUI/src/test/java/dev/liquidglass/coloros17/ColorOs17SliderBindingTest.kt",
+          "mergedSha256": "498c1406315835c34962b6feb29901471fa303679b2afd5f14deb72d0af072ad"
+        },
+        {
+          "path": "COUI/src/test/java/dev/liquidglass/coloros17/ColorOs17RomPolicyTest.kt",
+          "mergedSha256": "0cc755265abcc07d191e191d128900dea9fb1753bd7adf2d887b1ca918f2e146"
+        },
+        {
+          "path": "android/liquidglass/src/main/AndroidManifest.xml",
+          "baselineSha256": "3e2191f10c0b8d6b9ecb0f908f0ed25ed6e7017db14f60b8e8850080ee4f6055",
+          "mergedSha256": "571f2735faf5e857752ee057ac8ef63425576a721616c60b86ee5d4c0a2d682f"
+        },
+        {
+          "path": "android/sample/src/main/java/dev/liquidglass/sample/IphoneExamples.kt",
+          "baselineSha256": "802a287e0f1abfb782a3b7a45dd5ac25b00470e0069619651a603c510a265422",
+          "mergedSha256": "6b723ac0be648f27213881c38d14cc666bedbb072c02f3b5798fbc049d0c6ebb"
+        },
+        {
+          "path": "settings.gradle.kts",
+          "baselineSha256": "2c5ac90e9b19fe0e80b4960666f876e6758a2278e452eff96291a411c1a7e1bf",
+          "mergedSha256": "d655b93048d0c719f66da04821fd0307869e2b3d8d2fec2a32d51d3e4ff4fe01"
+        },
+        {
+          "path": "AGENTS.md",
+          "baselineSha256": "a53375ea4ae9db4cf168448eef143ce38ee937f1e1c3003bd1df9fd2e8d47a40",
+          "mergedSha256": "0a5e7bb5e213db0be3e4eb24ad4e40783e392ad415963ff35410d8253d0a9bfc"
+        },
+        {
+          "path": "tools/generate/index-coloros17-components.mjs",
+          "mergedSha256": "90ef1e33465751deb36f05cad53061e19237dfa66d539fba2aa342089707bb1f"
+        },
+        {
+          "path": "tools/tests/coloros17-components.test.mjs",
+          "mergedSha256": "caf72eff098874de250c8cdef737a129523764562bddb722201193a063fd92d2"
+        },
+        {
+          "path": "docs/guides/coloros17-components.md",
+          "mergedSha256": "5110a74f8e73310573c321866e2f33c8fe63a68a965143bde1c4e479db94f660"
+        }
+      ]
+    },
+    {
       "kind": "mini-player-rendering",
       "date": "2026-11-20",
       "authorization": "User reported dropped frames with the shared mini-player in the sample app.",

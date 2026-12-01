@@ -23,7 +23,6 @@ import android.widget.CompoundButton
 import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.TextView
-import dev.liquidglass.components.ColorOs17BlurPolicy
 import java.lang.reflect.InvocationTargetException
 import java.lang.reflect.Proxy
 import java.util.concurrent.TimeUnit
@@ -413,7 +412,7 @@ class ColorOs17SettingsComponents private constructor(
                     check(Build.VERSION.SDK_INT >= 33) { "Settings APK requires Android API 33+" }
                     val rom = readProperty("ro.build.version.oplusrom")
                     val oldRom = if (rom.isBlank()) readProperty("ro.build.version.opporom") else ""
-                    check(ColorOs17BlurPolicy.isColorOs17(rom, oldRom)) { "Only ColorOS 17: $rom $oldRom" }
+                    check(ColorOs17RomPolicy.isColorOs17(rom, oldRom)) { "Only ColorOS 17: $rom $oldRom" }
                     val activity = findActivity(host) ?: error("An Activity context is required")
                     val pm = host.packageManager
                     @Suppress("DEPRECATION")

@@ -1,36 +1,52 @@
-package dev.liquidglass.sample
+package dev.liquidglass.coloros17
 
-import android.view.View
 import android.widget.FrameLayout
 import android.widget.TextView
-import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
-import androidx.compose.runtime.*
+import androidx.compose.material.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
-import dev.liquidglass.coloros17.*
-import dev.liquidglass.ios27.LocalIos27PageColors
-import com.zeaze.tianyinwallpaper.backdrop.backdrops.layerBackdrop
 
 /** This page hosts the original Settings objects. It does not emulate COUI in Compose. */
 @Composable
-internal fun ColorOs17ExamplePage(spec: ColorOs17ComponentSpec, onBack: () -> Unit) {
+fun ColorOs17ExamplePage(spec: ColorOs17ComponentSpec, onBack: () -> Unit) {
     val host = LocalContext.current
     val configuration = LocalConfiguration.current
     val dark = !MaterialTheme.colors.isLight
-    val colors = LocalIos27PageColors.current
+    val pageBackground = if (dark) Color.Black else Color(0xFFF2F2F7)
+    val labelColor = if (dark) Color.White else Color.Black
+    val secondaryLabelColor = if (dark) Color(0x99EBEBF5) else Color(0x993C3C43)
     var state by remember(host, spec.key, dark, configuration) {
         mutableStateOf<Result<ColorOs17SettingsComponents>?>(null)
     }
@@ -42,23 +58,24 @@ internal fun ColorOs17ExamplePage(spec: ColorOs17ComponentSpec, onBack: () -> Un
     }
     val session = state?.getOrNull()
     DisposableEffect(session) { onDispose { session?.close() } }
-    ExampleDesignPage(background = colors.page) { topInset ->
-        val backdrop = rememberExamplePageBackdrop(colors.page)
-        // Only record the plain background; COUI may perform its own window background blur.
-        Box(Modifier.fillMaxSize().layerBackdrop(backdrop).background(colors.page))
+    Box(Modifier.fillMaxSize().background(pageBackground)) {
         val systemDensity = Density(host.resources.displayMetrics.density, configuration.fontScale)
         CompositionLocalProvider(LocalDensity provides systemDensity) {
             val nativeTopInset = WindowInsets.safeDrawing.asPaddingValues().calculateTopPadding()
-            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())
-                .padding(top = nativeTopInset + 72.dp, bottom = 32.dp)
-                .padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                Text(spec.category, color = colors.secondaryLabel)
-                Text(spec.title, color = colors.label)
-                Text(spec.className, color = colors.secondaryLabel)
+            Column(
+                Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+                    .padding(top = nativeTopInset + 16.dp, bottom = 32.dp)
+                    .padding(horizontal = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                TextButton(onClick = onBack) { Text("返回", color = labelColor) }
+                Text(spec.category, color = secondaryLabelColor)
+                Text(spec.title, color = labelColor)
+                Text(spec.className, color = secondaryLabelColor)
                 when {
                     state == null -> CircularProgressIndicator()
                     session == null -> Text("无法调用原组件：\n" +
-                        ColorOs17SettingsComponents.failure(state!!.exceptionOrNull()!!), color = colors.label)
+                        ColorOs17SettingsComponents.failure(state!!.exceptionOrNull()!!), color = labelColor)
                     else -> key(session, spec.key) {
                         AndroidView(
                             modifier = Modifier.fillMaxWidth().wrapContentHeight(),
@@ -91,16 +108,13 @@ internal fun ColorOs17ExamplePage(spec: ColorOs17ComponentSpec, onBack: () -> Un
                             },
                             onRelease = { it.removeAllViews() },
                         )
-                        Text("设置版本：${session.settingsVersion}", color = colors.secondaryLabel)
-                        Text(status, color = colors.label)
+                        Text("设置版本：${session.settingsVersion}", color = secondaryLabelColor)
+                        Text(status, color = labelColor)
                     }
                 }
                 Text("仅 ColorOS 17；直接使用已安装设置包的代码与资源。" +
-                    "不重画控件、不套液态玻璃材质、不改变系统设置。", color = colors.secondaryLabel)
+                    "不重画控件、不套液态玻璃材质、不改变系统设置。", color = secondaryLabelColor)
             }
         }
-        ExampleTopChrome(backdrop, isLightTheme = !dark, appBarHeight = topInset + 48.dp)
-        Ios27BackButton(onBack, backdrop,
-            Modifier.align(Alignment.TopStart).padding(start = 16.dp, top = topInset + 4.dp))
     }
 }

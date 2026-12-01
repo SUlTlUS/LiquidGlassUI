@@ -7,8 +7,8 @@ const root = path.resolve(import.meta.dirname, '../..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const base = 'docs/baselines/coloros17-extracted/settings-17.0.0/';
 const manifest = JSON.parse(read(base + 'component-index.json'));
-const bridge = read('android/liquidglass/src/main/java/dev/liquidglass/coloros17/ColorOs17SettingsComponents.kt');
-const page = read('android/sample/src/main/java/dev/liquidglass/sample/ColorOs17ExamplePage.kt');
+const bridge = read('COUI/src/main/java/dev/liquidglass/coloros17/ColorOs17SettingsComponents.kt');
+const page = read('COUI/src/main/java/dev/liquidglass/coloros17/ColorOs17ExamplePage.kt');
 
 test('original extraction hashes and every catalog source remain intact', () => {
     for (const file of manifest.files) {
@@ -20,7 +20,7 @@ test('original extraction hashes and every catalog source remain intact', () => 
 });
 
 test('native code source is ROM-gated, installed, system-marked and platform-signed', () => {
-    assert.match(bridge, /ColorOs17BlurPolicy\.isColorOs17/);
+    assert.match(bridge, /ColorOs17RomPolicy\.isColorOs17/);
     assert.match(bridge, /Build\.VERSION\.SDK_INT >= 33/);
     assert.match(bridge, /FLAG_SYSTEM or ApplicationInfo.FLAG_UPDATED_SYSTEM_APP/);
     assert.match(bridge, /checkSignatures\("android", SETTINGS_PACKAGE\)/);
@@ -39,19 +39,19 @@ test('foreign theme/resources and host Activity stay distinct', () => {
     assert.match(bridge, /catch \(error: LinkageError\)/);
 });
 
-test('examples are registered separately, use native View/popup calls and show failures', () => {
+test('COUI module and android/ modules are decoupled', () => {
     const routes = read('android/sample/src/main/java/dev/liquidglass/sample/IphoneExamples.kt');
-    assert.match(routes, /ColorOs17ComponentCatalog\.entries\.map/);
-    assert.match(routes, /ColorOs17ExamplePage\(ColorOs17ComponentCatalog\.find/);
+    assert.doesNotMatch(routes, /ColorOs17ComponentCatalog|ColorOs17ExamplePage/);
+    assert.doesNotMatch(read('COUI/build.gradle.kts'), /project\(":(liquidglass|melox-tabbar|liquidglass-ios27|sample)"\)/);
+    assert.match(read('COUI/src/main/AndroidManifest.xml'), /com\.android\.settings/);
+    assert.doesNotMatch(read('android/liquidglass/src/main/AndroidManifest.xml'), /com\.android\.settings/);
     assert.match(page, /session\.createView/);
     assert.match(page, /session\.showPopup/);
     assert.match(page, /无法调用原组件/);
     assert.match(page, /session\?\.close\(\)/);
-    assert.doesNotMatch(page, /ExampleRecordedDesignPage|FigmaSceneView|Slider\(|Switch\(|AlertDialog\(/);
+    assert.doesNotMatch(page, /\.layerBackdrop\(|drawBackdrop|ExampleRecordedDesignPage|FigmaSceneView|Slider\(|Switch\(|AlertDialog\(/);
 });
 
-test('COUI native material is outside the recorded source and keeps system density', () => {
-    assert.match(page, /Box\(Modifier\.fillMaxSize\(\)\.layerBackdrop\(backdrop\)\.background\(colors\.page\)\)/);
+test('COUI native example keeps system density', () => {
     assert.match(page, /Density\(host\.resources\.displayMetrics\.density, configuration\.fontScale\)/);
-    assert.equal((page.match(/\.layerBackdrop\(/g) ?? []).length, 1);
 });

@@ -38,7 +38,6 @@ import dev.liquidglass.GlassButton
 import com.zeaze.tianyinwallpaper.ui.commom.ProgressiveBlurContent
 import dev.liquidglass.ios27.*
 import dev.liquidglass.GlassStandard
-import dev.liquidglass.coloros17.ColorOs17ComponentCatalog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
@@ -299,8 +298,7 @@ private fun IphoneExamplesMiuix(
                     )
                 }
             }.filterNot { it.category in HiddenPhoneExampleCategories || it.category == "Tab Bar" } + MeloXTabBarExampleEntry + ListeningModeExampleEntry +
-                Ios27MechanismExamples +
-                ColorOs17ComponentCatalog.entries.map { IphoneExample(it.key, "ColorOS 17", "${it.category} · ${it.title}", "") }
+                Ios27MechanismExamples
         }
     }
 
@@ -402,10 +400,6 @@ private fun IphoneExamplesMiuix(
                 MeloXTabBarExamplePage(onBack = popBack)
             } else if (entry?.key == ListeningModeExampleKey) {
                 SampleGlassTheme(GlassStandard.Ios26) { ListeningModeExamplePage(onBack = popBack) }
-            } else if (entry != null && ColorOs17ComponentCatalog.find(entry.key) != null) {
-                SampleGlassTheme(GlassStandard.Ios26) {
-                    ColorOs17ExamplePage(ColorOs17ComponentCatalog.find(entry.key)!!, onBack = popBack)
-                }
             } else if (entry != null) {
                 Ios27ExampleContent(
                     spec = Ios27ExampleSpec(
@@ -639,7 +633,7 @@ private fun IphoneRootBackPreview(
             "Home Screen Widgets",
             "Home Screen",
         ),
-    ).plus(listOf(listOf("ColorOS 17"))).map { group ->
+    ).map { group ->
         group.mapNotNull { name -> categories[name]?.let { variants -> name to variants } }
     }.filter { it.isNotEmpty() }
 
