@@ -1,32 +1,65 @@
+# Gradle / Android / Kotlin / IDE
 .gradle/
 .kotlin/
 .idea/
 **/build/
-**/.dart_tool/
 local.properties
 *.iml
+*.hprof
+*.keystore
+*.jks
+captures/
+
+# Binary build artifacts (never commit loose packages outside build/dist)
+*.apk
+*.aab
+*.aar
+*.ap_
+
+# Flutter / Dart / Node tooling
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.pub-cache/
+**/.pub/
+**/coverage/
+**/app.*.symbols
+**/app.*.map.json
+node_modules/
+
+# Distribution & local tooling
+/dist/
+/.tools/
 vendor/MeloX-Android/
+
+# Temp / scratch outputs and loose logs
 /.tmp/
+/.tmp-*.log
+/build-*.log
+/build-*.png
+/*.log
+/*.zip
 /docs/tmp-*/
 /docs/tmp-*.png
 /docs/tmp-*.txt
-/NUL
 tools/**/tmp-*.mjs
-/dist/
-/build-library-api-*.log
-/build-effect-switch-*.log
-/build-animation-switch-*.log
-
-# Local tooling and scratch artifacts (published outputs stay in dist/).
-/.tools/
-/build-*.log
-/build-*.png
-/.tmp-*.log
 /androidx/
 /META-INF/
+/NUL
 
 # Large local-only baselines and validation outputs
 /docs/baselines/coloros17-extracted/
 /docs/baselines/figma-community-source/
 /docs/baselines/progressive-blur-extracted/
+/docs/coloros17-extracted/
+/docs/figma-community-source/
+/docs/progressive-blur-extracted/
 /docs/validation/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
