@@ -67,4 +67,26 @@ class GyroscopeHighlightMathTest {
         math.sample(1f, 0f)
         assertEquals(1f, math.gravityX, 0f)
     }
+
+    @Test fun angleDegreesPreservesBaseAngleWhenFlatOrUprightAndTracksTilt() {
+        val math = GyroscopeHighlightMath()
+        assertEquals(45f, math.angleDegrees(0, 45f), .002f)
+        assertEquals(0f, math.angleDegrees(0, 0f), .002f)
+        assertEquals(90f, math.angleDegrees(0, 90f), .002f)
+
+        math.sample(0f, -1f)
+        assertEquals(45f, math.angleDegrees(0, 45f), .002f)
+
+        math.reset()
+        math.sample(1f, 0f)
+        assertEquals(135f, math.angleDegrees(0, 45f), .002f)
+
+        math.reset()
+        math.sample(-0.5f, -0.8660254f)
+        assertEquals(15f, math.angleDegrees(0, 45f), .01f)
+
+        math.reset()
+        math.sample(-1f, 0f)
+        assertEquals(45f, math.angleDegrees(1, 45f), .002f)
+    }
 }

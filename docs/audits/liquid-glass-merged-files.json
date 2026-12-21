@@ -4,6 +4,140 @@
   "mergedCommit": "7c37be469afe478071f5107b8613158ca3b8b43d",
   "frameworkChanges": [
     {
+      "kind": "coui-sample-demo-app",
+      "date": "2026-12-03",
+      "authorization": "User requested building a COUI demo app.",
+      "reason": "Add standalone COUI/sample/ (:coui-sample) Compose demo app depending only on :coui, showcasing CouiCatalogGallery, single-item ColorOs17ExamplePage inspection, and CouiNativeComponentRegistry mapping.",
+      "notes": "COUI/README.md",
+      "files": [
+        {
+          "path": "COUI/sample/build.gradle.kts",
+          "mergedSha256": "7feeb1b8ce415a492d6ebdc239c423aef86becbdde7a1fcb4d1f4ab2f2ef25c3"
+        },
+        {
+          "path": "COUI/sample/src/main/AndroidManifest.xml",
+          "mergedSha256": "f98c0acfc71088c4a5c9ba77a585da9cd5cb46b17b38140de3784129b0b6bd36"
+        },
+        {
+          "path": "COUI/sample/src/main/java/dev/liquidglass/coui/sample/CouiSampleActivity.kt",
+          "mergedSha256": "02f704656e0965d45f5c7ab6950569c88fafa6d26f2ce493fc2a4ece216855ec"
+        },
+        {
+          "path": "settings.gradle.kts",
+          "mergedSha256": "53797dd02f665f4efb80a50b2e7a836fc8aca528bc706c5871d9adeaace8d827"
+        },
+        {
+          "path": "COUI/README.md",
+          "mergedSha256": "d0ed1a3ade67ce626002718e1fce29cf5c0e1abfb76c33ef487103cef7c1e02f"
+        },
+        {
+          "path": "AGENTS.md",
+          "mergedSha256": "5f8ca0135198b14f08054ff5ac9cd6e027eb93191061a749cc95f5cc469c151d"
+        },
+        {
+          "path": "tools/tests/coloros17-components.test.mjs",
+          "mergedSha256": "effb9145ba4e6ec4ee50454ded8e16f02f9a578d5cf3839b86c9b1a51c856c38"
+        }
+      ]
+    },
+    {
+      "kind": "coui-native-declarative-library",
+      "date": "2026-12-03",
+      "authorization": "User requested building a declarative native COUI Compose library in COUI/ aligned with suqi8/coui and local Settings 17.0.0 classes.",
+      "reason": "Add dev.liquidglass.coui declarative wrappers, CouiNativeTheme/CouiSessionState, CouiCatalogGallery, CouiClassAllowlist, unit/static tests, and independent packageCouiLibrary task while keeping android/ decoupled and preserving dev.liquidglass.coloros17 compatibility.",
+      "notes": "COUI/README.md",
+      "files": [
+        {
+          "path": "COUI/build.gradle.kts",
+          "mergedSha256": "05a71943fb1b16dec3f423c82aa1739a363782b19e39357b7b6774899fad794d"
+        },
+        {
+          "path": "COUI/README.md",
+          "mergedSha256": "46f0e6ade1729fd9460eab94265bc2bca45ec0882087c3727ff437dd89678a78"
+        },
+        {
+          "path": "COUI/src/main/java/dev/liquidglass/coloros17/CouiClassAllowlist.kt",
+          "mergedSha256": "37c4530d386c4a2f2ac5c2b394bf8716548f13145add6bdb46cfe95edc8ef4af"
+        },
+        {
+          "path": "COUI/src/main/java/dev/liquidglass/coloros17/ColorOs17SettingsComponents.kt",
+          "mergedSha256": "b7539976691bf5f172f9a88b6389f891aa5fb7ef0d4db18f9584ddb8382e26d3"
+        },
+        {
+          "path": "COUI/src/main/java/dev/liquidglass/coui/CouiNativeSession.kt",
+          "mergedSha256": "bc2f040c5781039fd2ea95f816703b93c51287abfa6127684ec1693c8a0f75e5"
+        },
+        {
+          "path": "COUI/src/main/java/dev/liquidglass/coui/CouiButtons.kt",
+          "mergedSha256": "728fc9724edd1d89995910a3140251a155088361a7d1c44fc205144c157f6a23"
+        },
+        {
+          "path": "COUI/src/main/java/dev/liquidglass/coui/CouiTogglesAndSelection.kt",
+          "mergedSha256": "6a7cceb7aa363d3bb1cb0aa32ce6f20c5e4bc5a245745d392eba3257398644f0"
+        },
+        {
+          "path": "COUI/src/main/java/dev/liquidglass/coui/CouiSlidersAndStepper.kt",
+          "mergedSha256": "59486412423569c09407be09212f15a953a3844b63bccbcebca015c6507345f8"
+        },
+        {
+          "path": "COUI/src/main/java/dev/liquidglass/coui/CouiInputsAndSearch.kt",
+          "mergedSha256": "f0a4f652692479269ef7ccb2e0bd4a732a412c8554a5209e62622292d7554ba0"
+        },
+        {
+          "path": "COUI/src/main/java/dev/liquidglass/coui/CouiNavigationAndBars.kt",
+          "mergedSha256": "2ee8e9efa882002d525314bdfdc3c51df85e5ef1c2daba41aabf812169985a6a"
+        },
+        {
+          "path": "COUI/src/main/java/dev/liquidglass/coui/CouiPickers.kt",
+          "mergedSha256": "64e0c85354b5c9cba5435a2757050a28843f1ac9a305d3802e82e9aa58428173"
+        },
+        {
+          "path": "COUI/src/main/java/dev/liquidglass/coui/CouiProgressAndFeedback.kt",
+          "mergedSha256": "01b7a7e82b734729d8b2a9532b364f849328ab5c9ffb77e2ed8b6851468eadef"
+        },
+        {
+          "path": "COUI/src/main/java/dev/liquidglass/coui/CouiDialogsSheetsAndMenus.kt",
+          "mergedSha256": "6958c961ad875dd4719246a177e45274287e9ad79292fc17d86ce59437938209"
+        },
+        {
+          "path": "COUI/src/main/java/dev/liquidglass/coui/CouiPreferences.kt",
+          "mergedSha256": "1ff2ed3cfa7329465dbb729db4ec5643dcdab5d95b962ac55d69d0b2084b2787"
+        },
+        {
+          "path": "COUI/src/main/java/dev/liquidglass/coui/CouiCatalog.kt",
+          "mergedSha256": "a504328d49cc5ed9f4406a6a8f765139b40b8c3d0e65ce878e77e5b660674c1d"
+        },
+        {
+          "path": "COUI/src/main/java/dev/liquidglass/coui/CouiCatalogGallery.kt",
+          "mergedSha256": "fb50a3ffb3eade3739d51733d3a5c46cde6f6dc8ae30e5e7454cf4cc5db8313b"
+        },
+        {
+          "path": "COUI/src/test/java/dev/liquidglass/coui/CouiNativeRegistryTest.kt",
+          "mergedSha256": "ab06147215335db1645ac0b45a189c1ac7e2b72001c3cf12843b0296885ced3d"
+        },
+        {
+          "path": "COUI/src/test/java/dev/liquidglass/coui/CouiNativeStateSyncTest.kt",
+          "mergedSha256": "83f0968ec088b8283d2f30f360789ea71692fde8ed9b52e76133a3c9b981d53f"
+        },
+        {
+          "path": "build.gradle.kts",
+          "mergedSha256": "342aa8d4dc747d15d63f035bb75da8a400c00f5327ee77c93aed65dca86e8288"
+        },
+        {
+          "path": "AGENTS.md",
+          "mergedSha256": "d4004e19302dde3eabc2540fa8372a046a90ff5818c85d95f56ef817978b9572"
+        },
+        {
+          "path": "docs/guides/coloros17-components.md",
+          "mergedSha256": "18590e6161bff0949f1ba843be5986f4bc51a396e384caa2ecd14403a7afc947"
+        },
+        {
+          "path": "tools/tests/coloros17-components.test.mjs",
+          "mergedSha256": "3435ff1d1dabbaaa06d3369a8778057081cf2b9b439024624182f5ea6be4d442"
+        }
+      ]
+    },
+    {
       "kind": "coui-module-extraction",
       "date": "2026-12-02",
       "authorization": "User requested moving Android native ColorOS/COUI system component invocation code into standalone COUI/ directory, decoupled from android/ while retaining Oplus progressive blur in :liquidglass.",
@@ -4589,10 +4723,10 @@
     {
       "path": "backdrop/highlight/HighlightModifier.kt",
       "kind": "user-authorized-local-change",
-      "reason": "Opt only the 26 outer tab bar highlight into analytic capsule normals; retain the radial-normal default for other controls, both light sources, sensor behavior, intensity, material, geometry and interaction.",
+      "reason": "Keep gyroscope tilt tracking for iOS 26 highlights, driving original Kyant0 DefaultHighlightShaderString angle instead of LiquidTab GyroscopeHighlightShader, preserving shapeProvider.innerShape.",
       "baseline": "e8d264cb67aed09de06161271be13cde550c0be9b4d829a86b8f98c33bcf6d2e",
-      "beforeThisChange": "65e6758ea46fd405eb196a5af2347a863dad51f988990ee6765623736472dc53",
-      "merged": "a77ceab1696b3f5b5b642537b735b3452bbc1b0a9853a43ef1306d7384e45137",
+      "beforeThisChange": "1f50adab5240ef6e6371189c49c07bfd5ad8916618d4397a62db1afb236034ea",
+      "merged": "2ea8c0ad5143691ceff2de7a25d0a7debbb955a088444c770b17e6b7ad7a4458",
       "notes": "docs/deep-cleanup-changes.json",
       "previousMerged": "65e6758ea46fd405eb196a5af2347a863dad51f988990ee6765623736472dc53",
       "beforeDeepCleanupSha256": "5dc16a8ad96a27a8be0691a3ae23a941a3f7e5fbc906f611f93deb91b4872f80",
@@ -4653,11 +4787,11 @@
     {
       "path": "backdrop/highlight/HighlightStyle.kt",
       "baseline": "f1c30720dd148b7e9331752d5d11e39c04572d1d538f1672aa9c5a52f890893d",
-      "previousMerged": "f1c30720dd148b7e9331752d5d11e39c04572d1d538f1672aa9c5a52f890893d",
-      "beforeThisChange": "f1c30720dd148b7e9331752d5d11e39c04572d1d538f1672aa9c5a52f890893d",
-      "merged": "dc469338693bbb2bda20cb7b35acdc4ec8525579aaf54df783a7e7caa15bd1a9",
+      "previousMerged": "53c76d1ddc12ab08c0a63dadbd0171ba6958eef043613039ac0a1f850024c74a",
+      "beforeThisChange": "53c76d1ddc12ab08c0a63dadbd0171ba6958eef043613039ac0a1f850024c74a",
+      "merged": "0ad2a6c52a4a8631e7334c486c4bc99a4ddbac6a07a006837cfd4fdbee4147df",
       "kind": "user-authorized-local-change",
-      "reason": "Opt only the 26 outer tab bar highlight into analytic capsule normals; retain the radial-normal default for other controls, both light sources, sensor behavior, intensity, material, geometry and interaction.",
+      "reason": "Restore followDeviceTilt flag on HighlightStyle.Default to drive Kyant0 DefaultHighlightShaderString angle without LiquidTab shader overrides.",
       "notes": "docs/deep-cleanup-changes.json",
       "beforeDeepCleanupSha256": "9e17ef75af36c9586c13f54027839054bb1e23a22fd7c531e5133f556479af1a",
       "beforeTabBarHighlightNormalSha256": "6ce7adb3ddbb7042bd6db7175c33735e89a6f062efbe9922d302093e006b7cc4",

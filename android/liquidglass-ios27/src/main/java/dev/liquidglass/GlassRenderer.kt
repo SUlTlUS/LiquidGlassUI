@@ -87,6 +87,8 @@ fun GlassPane(
     exportedBackdrop: com.zeaze.tianyinwallpaper.backdrop.backdrops.LayerBackdrop? = null,
     /** Sketch Goo: optional colors clipped to individual bodies, never the connecting neck. */
     pillTints: List<Color> = emptyList(),
+    /** Optional draw-time clip shape (avoids onSizeChanged recomposition during modal/sheet resize). */
+    clipShape: androidx.compose.ui.graphics.Shape? = null,
 ) {
     val sketchBackdrop = sketchBackdropOverride ?: LocalSketchGlassBackdrop.current
     if (sketchBackdrop != null) {
@@ -95,7 +97,7 @@ fun GlassPane(
         SideEffect { onFallbackChanged?.invoke(true) }
         SketchGlassPane(
             modifier, sketchBackdrop, style, cornerDp,
-            pills, blendsDp, morph, outline, glow, glowStrength, glowReachDp, glowWash, exportedBackdrop, pillTints,
+            pills, blendsDp, morph, outline, glow, glowStrength, glowReachDp, glowWash, exportedBackdrop, pillTints, clipShape,
         )
         return
     }

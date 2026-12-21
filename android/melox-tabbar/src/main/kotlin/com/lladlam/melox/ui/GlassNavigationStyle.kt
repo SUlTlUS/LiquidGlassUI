@@ -38,3 +38,4 @@ internal val LocalNavigationLight = staticCompositionLocalOf<(GraphicsLayerScope
 internal val LocalNavigationAccent = staticCompositionLocalOf<Color?> { null }
 internal val LocalNavigationFusion = staticCompositionLocalOf<TabBarFusionOverlay?> { null }
 internal val LocalNavigationLimitDrag = staticCompositionLocalOf { true }
+internal val LocalNavigationOuterShadow = staticCompositionLocalOf { true }

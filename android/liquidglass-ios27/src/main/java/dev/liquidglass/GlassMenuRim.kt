@@ -16,6 +16,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.asAndroidPath
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.platform.LocalDensity
@@ -42,15 +45,38 @@ internal fun GlassMenuRim(
     outlinePath: Path? = null,
     cornerPower: Float = 3.5f,
     roundRectRadii: GlassCornerRadii? = null,
+    shape: Shape? = null,
 ) {
     val density = LocalDensity.current.density
     val renderer = remember { GlassMenuRimRenderer() }
     Canvas(modifier) {
         val rect = platter ?: Rect(0f, 0f, size.width, size.height)
-        val resolvedRadius = min(radius, min(rect.width, rect.height) * .5f)
+        val shapeOutline = shape?.createOutline(size, layoutDirection, this)
+        val resolvedRadii = roundRectRadii ?: when (shapeOutline) {
+            is Outline.Rounded -> shapeOutline.roundRect.let { rr ->
+                GlassCornerRadii(
+                    topLeft = rr.topLeftCornerRadius.x,
+                    topRight = rr.topRightCornerRadius.x,
+                    bottomRight = rr.bottomRightCornerRadius.x,
+                    bottomLeft = rr.bottomLeftCornerRadius.x,
+                )
+            }
+            is Outline.Rectangle -> GlassCornerRadii(0f, 0f, 0f, 0f)
+            else -> null
+        }
+        val resolvedOutlinePath = outlinePath ?: when (shapeOutline) {
+            is Outline.Generic -> shapeOutline.path.asAndroidPath()
+            else -> null
+        }
+        val rawRadius = when (shapeOutline) {
+            is Outline.Rounded -> shapeOutline.roundRect.topLeftCornerRadius.x
+            is Outline.Rectangle -> 0f
+            else -> radius
+        }
+        val resolvedRadius = min(rawRadius, min(rect.width, rect.height) * .5f)
         drawIntoCanvas { canvas ->
             renderer.draw(canvas.nativeCanvas, size.width, size.height,
-                rect, resolvedRadius, style, settled, density, outlinePath, cornerPower, roundRectRadii)
+                rect, resolvedRadius, style, settled, density, resolvedOutlinePath, cornerPower, resolvedRadii)
         }
     }
 }
@@ -70,12 +96,21 @@ internal class GlassMenuRimRenderer {
         val side: Float, val corner: Float, val flat: Float, val shine: Float,
         val strength: Float,
     )
+    private data class EdgeKey(
+        val left: Float, val right: Float, val rounded: Float,
+        val side: Float, val corner: Float, val flat: Float,
+        val strength: Float, val density: Float,
+    )
     private var geometry: Geometry? = null
     private var light: Light? = null
+    private var edgeKey: EdgeKey? = null
+    private var lastBandShine: Float = Float.NaN
     private var paths: GlassMenuRimPaths? = null
     private var edgePaint: Paint? = null
     private var specularPaint: Paint? = null
     private var bandFilters: Array<ColorMatrixColorFilter?> = emptyArray()
+    private val sweepPositionsBuf = FloatArray(29)
+    private val sweepColorsBuf = LongArray(29)
 
     fun draw(
         target: android.graphics.Canvas, width: Float, height: Float,
@@ -124,42 +159,50 @@ internal class GlassMenuRimRenderer {
         val shine = style.menuRimShine * strength
         val colorSpace = ColorSpace.get(ColorSpace.Named.EXTENDED_SRGB)
 
-        edgePaint = if (maxLine > .0001f) {
-            // Dark edge is strongest at the sides, quieter at the corners,
-            // weakest across the flat top and bottom, as in FlClash.
-            val across = min(rounded / max(panel.width(), 1f), .4f)
-            fun black(level: Float): Long =
-                Color.pack(0f, 0f, 0f, level * strength, colorSpace)
-            Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                this.style = Paint.Style.STROKE
-                strokeWidth = lineWidth
-                shader = LinearGradient(
-                    panel.left, panel.centerY(), panel.right, panel.centerY(),
-                    longArrayOf(
-                        black(style.menuRimSide),
-                        black(style.menuRimCorner),
-                        black(style.menuRimFlat),
-                        black(style.menuRimFlat),
-                        black(style.menuRimCorner),
-                        black(style.menuRimSide),
-                    ),
-                    floatArrayOf(
-                        0f, across / 4f, across, 1f - across,
-                        1f - across / 4f, 1f,
-                    ),
-                    Shader.TileMode.CLAMP,
-                )
-            }
-        } else null
+        val nextEdgeKey = EdgeKey(
+            panel.left, panel.right, rounded,
+            style.menuRimSide, style.menuRimCorner, style.menuRimFlat,
+            strength, density,
+        )
+        if (edgeKey != nextEdgeKey) {
+            edgeKey = nextEdgeKey
+            edgePaint = if (maxLine > .0001f) {
+                // Dark edge is strongest at the sides, quieter at the corners,
+                // weakest across the flat top and bottom, as in FlClash.
+                val across = min(rounded / max(panel.width(), 1f), .4f)
+                fun black(level: Float): Long =
+                    Color.pack(0f, 0f, 0f, level * strength, colorSpace)
+                Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                    this.style = Paint.Style.STROKE
+                    strokeWidth = lineWidth
+                    shader = LinearGradient(
+                        panel.left, panel.centerY(), panel.right, panel.centerY(),
+                        longArrayOf(
+                            black(style.menuRimSide),
+                            black(style.menuRimCorner),
+                            black(style.menuRimFlat),
+                            black(style.menuRimFlat),
+                            black(style.menuRimCorner),
+                            black(style.menuRimSide),
+                        ),
+                        floatArrayOf(
+                            0f, across / 4f, across, 1f - across,
+                            1f - across / 4f, 1f,
+                        ),
+                        Shader.TileMode.CLAMP,
+                    )
+                }
+            } else null
+        }
 
         if (shine > .0001f) {
             val turns = menuRimTurns(panel.width(), panel.height(), rounded)
             val directionalLight = floatArrayOf(1f, .68f, .48f, .38f, .17f, .07f, .03f, 0f)
-            val sweepPositions = ArrayList<Float>(29)
-            val sweepLights = ArrayList<Float>(29)
+            var countIdx = 0
             fun stop(position: Float, index: Int) {
-                sweepPositions += position.coerceIn(0f, 1f)
-                sweepLights += directionalLight[index]
+                sweepPositionsBuf[countIdx] = position.coerceIn(0f, 1f)
+                sweepColorsBuf[countIdx] = Color.pack(1f, 1f, 1f, directionalLight[index], colorSpace)
+                countIdx++
             }
             val tau = (2.0 * PI).toFloat()
             val halfPi = (PI * .5).toFloat()
@@ -170,30 +213,35 @@ internal class GlassMenuRimRenderer {
 
             // The lens shape can be translucent. Do not replace the tint;
             // use additive light across only the inner five dp of glass.
-            specularPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            specularPaint = (specularPaint ?: Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 this.style = Paint.Style.FILL
                 blendMode = BlendMode.PLUS
+            }).apply {
                 shader = SweepGradient(
                     panel.centerX(), panel.centerY(),
-                    LongArray(sweepLights.size) { index ->
-                        Color.pack(1f, 1f, 1f, sweepLights[index], colorSpace)
-                    },
-                    sweepPositions.toFloatArray(),
+                    sweepColorsBuf,
+                    sweepPositionsBuf,
                 )
             }
-            val bands = menuShineBands
-            val count = bands.size / 3
-            bandFilters = Array(count) { bandIndex ->
-                val bandWeight = bands[bandIndex * 3 + 2]
-                // Keep the band amplitude as a float. Encoding it into
-                // ARGB8 first erased the faint inner bands completely.
-                ColorMatrixColorFilter(ColorMatrix().apply {
-                    setScale(1f, 1f, 1f, shine * bandWeight)
-                })
+            if (lastBandShine != shine || bandFilters.isEmpty()) {
+                lastBandShine = shine
+                val bands = menuShineBands
+                val count = bands.size / 3
+                bandFilters = Array(count) { bandIndex ->
+                    val bandWeight = bands[bandIndex * 3 + 2]
+                    // Keep the band amplitude as a float. Encoding it into
+                    // ARGB8 first erased the faint inner bands completely.
+                    ColorMatrixColorFilter(ColorMatrix().apply {
+                        setScale(1f, 1f, 1f, shine * bandWeight)
+                    })
+                }
             }
         } else {
             specularPaint = null
-            bandFilters = emptyArray()
+            if (bandFilters.isNotEmpty()) {
+                bandFilters = emptyArray()
+                lastBandShine = Float.NaN
+            }
         }
     }
 }

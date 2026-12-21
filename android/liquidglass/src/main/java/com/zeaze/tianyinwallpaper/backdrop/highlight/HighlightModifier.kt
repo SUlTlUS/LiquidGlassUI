@@ -26,9 +26,7 @@ import androidx.compose.ui.util.fastCoerceAtMost
 import com.zeaze.tianyinwallpaper.backdrop.RuntimeShaderCacheImpl
 import com.zeaze.tianyinwallpaper.backdrop.ShapeProvider
 import com.zeaze.tianyinwallpaper.backdrop.clipOutline
-import com.kyant.backdrop.asComposeShader
 import dev.liquidglass.rendering.GyroscopeHighlight
-import dev.liquidglass.rendering.GyroscopeHighlightShader
 import kotlin.math.ceil
 
 internal class HighlightElement(
@@ -191,19 +189,20 @@ internal class HighlightNode(
                 null
             }
         val style = highlight.style
-        paint.shader = if (style is HighlightStyle.Default && style.followDeviceTilt) {
-            runCatching {
-                runtimeShaderCache.obtainRuntimeShader("GyroscopeBloom", GyroscopeHighlightShader).apply {
-                    GyroscopeHighlight.configure(this, size.width, size.height,
-                        sensorView?.display?.rotation ?: 0, style.sensorRotation, style.color,
-                        useCapsuleNormal = style.useCapsuleNormal,
-                        includeFixedLighting = style.includeFixedLighting)
-                }.asComposeShader()
-            }.getOrElse {
-                with(style) { createShader(shapeProvider.innerShape, runtimeShaderCache) }
-            }
-        } else with(style) {
-            createShader(shapeProvider.innerShape, runtimeShaderCache)
+        val resolvedStyle = if (style is HighlightStyle.Default && style.followDeviceTilt) {
+            val dynamicAngle = GyroscopeHighlight.angleDegrees(
+                rotation = sensorView?.display?.rotation ?: 0,
+                baseAngleDegrees = style.angle
+            )
+            if (dynamicAngle == style.angle) style else style.copy(angle = dynamicAngle)
+        } else {
+            style
+        }
+        paint.shader = with(resolvedStyle) {
+            createShader(
+                shape = shapeProvider.innerShape,
+                runtimeShaderCache = runtimeShaderCache
+            )
         }
     }
 }

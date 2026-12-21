@@ -44,12 +44,14 @@ internal fun Ios26ModalLayer(
     solidSurface: Boolean = false,
     exportPaintedSurface: Boolean = false,
     transition: GlassModalTransition = GlassModalTransition.Alert,
+    sheetSpec: GlassSheetSpec? = null,
     content: @Composable BoxScope.() -> Unit,
 ) {
     Ios26ModalScope(backdrop, dark) {
         GlassModal(visible, dark, description, onDismissRequest,
             modifier = modifier, panelModifier = Modifier.offset(offsetX, offsetY).then(panelModifier),
             alignment = alignment, scrimColor = scrimColor, onClosed = onClosed, transition = transition,
+            sheetSpec = sheetSpec,
             surface = {
                 behindSurface?.invoke(this)
                 GlassModalSurface(shape, dark, Modifier.matchParentSize(), exportedBackdrop,
@@ -109,14 +111,20 @@ internal fun Ios26BottomSheetLayout(
     content: @Composable () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
+    val dark = !MaterialTheme.colors.isLight
     Box(modifier.fillMaxSize()) {
         content()
-        Ios26ModalLayer(backdrop, { scope.launch { sheetState.hide() } },
-            panelModifier = Modifier.fillMaxWidth().padding(8.dp), shape = RoundedCornerShape(32.dp),
-            surfaceColor = sheetBackgroundColor, scrimColor = Color.Black.copy(alpha = .23f),
-            dark = !MaterialTheme.colors.isLight, alignment = Alignment.BottomCenter,
-            visible = sheetState.isVisible, description = "操作面板") {
-            Column(Modifier.verticalScroll(rememberScrollState()), content = sheetContent)
+        Ios26ModalScope(backdrop, dark) {
+            GlassBottomSheet(
+                visible = sheetState.isVisible,
+                dark = dark,
+                title = "操作面板",
+                onDismissRequest = { scope.launch { sheetState.hide() } },
+                scrimColor = Color.Black.copy(alpha = .23f),
+                solidColor = sheetBackgroundColor,
+            ) {
+                Column(Modifier.verticalScroll(rememberScrollState()), content = sheetContent)
+            }
         }
     }
 }

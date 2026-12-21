@@ -145,6 +145,12 @@ private fun ColorPickerBackedModal(
         exportedBackdrop = exportedSheetBackdrop,
         // Export the processed material only; the panel rim must not enter the button lens.
         exportPaintedSurface = false,
+        sheetSpec = GlassSheetSpec(
+            detents = DefaultGlassSheetDetents,
+            fitsContent = false,
+            floatInset = DefaultGlassSheetFloatInset,
+            topCornerRadius = 32.dp,
+        ),
         description = if (inspector) "模态面板 Type=Inspector" else "模态面板 Type=Fullscreen",
     ) {
         OriginalSheetChrome(

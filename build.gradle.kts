@@ -7,7 +7,7 @@ plugins {
 
 // One consumer dependency; Gradle/Maven metadata carries the two shared rendering backends.
 subprojects {
-    if (name in setOf("liquidglass", "melox-tabbar", "liquidglass-ios27")) {
+    if (name in setOf("liquidglass", "melox-tabbar", "liquidglass-ios27", "coui")) {
         val libraryProject = this
         group = "dev.liquidglass"
         version = "2.1.7"
@@ -19,16 +19,22 @@ subprojects {
                         artifactId = when (libraryProject.name) {
                             "liquidglass" -> "liquidglass-core"
                             "melox-tabbar" -> "liquidglass-navigation"
+                            "coui" -> "coui-native"
                             else -> "liquidglass-ui"
                         }
                         pom {
-                            name.set("LiquidGlass UI")
-                            description.set("Native Compose liquid glass components for Android 13+, with iOS 26 and 27 styles")
+                            val isCoui = libraryProject.name == "coui"
+                            name.set(if (isCoui) "COUI Native System Components" else "LiquidGlass UI")
+                            description.set(
+                                if (isCoui) "Declarative Compose wrappers directly invoking ColorOS 17 system COUI components on Android 13+"
+                                else "Native Compose liquid glass components for Android 13+, with iOS 26 and 27 styles"
+                            )
                             url.set("https://github.com/SUlTlUS/LiquidGlassUI")
                             licenses {
                                 license {
-                                    name.set(if (libraryProject.name == "liquidglass") "Apache License 2.0" else "GNU General Public License v3.0")
-                                    url.set(if (libraryProject.name == "liquidglass") "https://www.apache.org/licenses/LICENSE-2.0" else "https://www.gnu.org/licenses/gpl-3.0.html")
+                                    val apache = libraryProject.name in setOf("liquidglass", "coui")
+                                    name.set(if (apache) "Apache License 2.0" else "GNU General Public License v3.0")
+                                    url.set(if (apache) "https://www.apache.org/licenses/LICENSE-2.0" else "https://www.gnu.org/licenses/gpl-3.0.html")
                                 }
                             }
                         }
@@ -49,6 +55,12 @@ tasks.register("packageLibrary") {
     dependsOn(":liquidglass:publishReleasePublicationToLocalDistributionRepository",
         ":melox-tabbar:publishReleasePublicationToLocalDistributionRepository",
         ":liquidglass-ios27:publishReleasePublicationToLocalDistributionRepository")
+}
+
+tasks.register("packageCouiLibrary") {
+    group = "distribution"
+    description = "Build COUI native AAR, sources and Maven metadata in dist/maven; does not upload."
+    dependsOn(":coui:publishReleasePublicationToLocalDistributionRepository")
 }
 
 tasks.register<Exec>("verifyDebugArtifacts") {

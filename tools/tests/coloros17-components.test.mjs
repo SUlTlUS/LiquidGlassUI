@@ -55,3 +55,54 @@ test('COUI module and android/ modules are decoupled', () => {
 test('COUI native example keeps system density', () => {
     assert.match(page, /Density\(host\.resources\.displayMetrics\.density, configuration\.fontScale\)/);
 });
+
+test('declarative CouiCatalog entries map to extracted Settings 17.0.0 classes and stay safe', () => {
+    const catalog = read('COUI/src/main/java/dev/liquidglass/coui/CouiCatalog.kt');
+    const items = [...catalog.matchAll(/item\(\s*"([^"]+)",\s*CouiComponentCategory\.\w+,\s*"[^"]+",\s*"[^"]+",\s*"([^"]+)"([^)]*)\)/g)];
+    assert.ok(items.length >= 55, `Expected >= 55 registry items, got ${items.length}`);
+    for (const [, key, shortClass, extra] of items) {
+        if (extra.includes('extractedSource = false')) continue;
+        const javaPath = path.join(root, base, 'sources/com/coui/appcompat', shortClass.replaceAll('.', '/') + '.java');
+        assert.ok(fs.existsSync(javaPath), `Missing extracted Java for ${key}: ${javaPath}`);
+    }
+    const couiDir = path.join(root, 'COUI/src/main/java/dev/liquidglass/coui');
+    for (const name of fs.readdirSync(couiDir).filter(f => f.endsWith('.kt'))) {
+        const text = fs.readFileSync(path.join(couiDir, name), 'utf8');
+        assert.doesNotMatch(text, /DexClassLoader|setHiddenApiExemptions|Runtime\.getRuntime|drawBackdrop|\.layerBackdrop\(/, name);
+    }
+    const rootBuild = read('build.gradle.kts');
+    assert.match(rootBuild, /tasks\.register\("packageCouiLibrary"\)/);
+    assert.match(rootBuild, /tasks\.register\("packageLibrary"\)/);
+    const sampleBuild = read('COUI/sample/build.gradle.kts');
+    assert.match(sampleBuild, /implementation\(project\(":coui"\)\)/);
+    assert.doesNotMatch(sampleBuild, /project\(":(liquidglass|melox-tabbar|liquidglass-ios27|sample)"\)/);
+});
+
+test('COUI sample app follows modular shell/catalog structure and stays decoupled', () => {
+    const sampleDir = path.join(root, 'COUI/sample/src/main/java/dev/liquidglass/coui/sample');
+    const requiredFiles = [
+        'CouiSampleActivity.kt',
+        'SampleAppState.kt',
+        'SamplePageChrome.kt',
+        'SampleMainShell.kt',
+        'SampleCatalog.kt',
+        'SampleBasicDemos.kt',
+        'SampleOverlayDemos.kt',
+        'SampleStructureDemos.kt',
+        'SampleSystemAndSettingsPages.kt',
+    ];
+    for (const fileName of requiredFiles) {
+        const fullPath = path.join(sampleDir, fileName);
+        assert.ok(fs.existsSync(fullPath), `Missing sample file: ${fileName}`);
+        const text = fs.readFileSync(fullPath, 'utf8');
+        assert.doesNotMatch(
+            text,
+            /DexClassLoader|setHiddenApiExemptions|Runtime\.getRuntime|drawBackdrop|\.layerBackdrop\(|dev\.liquidglass\.sample|com\.zeaze\.tianyinwallpaper/,
+            fileName,
+        );
+    }
+    const shell = read('COUI/sample/src/main/java/dev/liquidglass/coui/sample/SampleMainShell.kt');
+    assert.match(shell, /Components\(1,\s*"组件"/);
+    assert.match(shell, /Notes\(2,\s*"说明"/);
+    assert.match(shell, /Settings\(3,\s*"设置"/);
+});

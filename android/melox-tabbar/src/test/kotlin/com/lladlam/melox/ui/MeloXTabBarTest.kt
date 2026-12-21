@@ -1,6 +1,8 @@
 package com.lladlam.melox.ui
 
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.unit.dp
+import com.lladlam.melox.ui.glass.bottomBarOuterShadow
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -313,6 +315,21 @@ class MeloXTabBarTest {
         repeat(60) { limited.advance(1f / 60f) }
         assertEquals(0f, limited.lift.value, 1e-2f)
         assertEquals(0f, limited.pullX.value, 1e-2f)
+    }
+
+    @Test fun bottomBarOuterShadowUsesFullAlphaAndScalesWithTone() {
+        val light = bottomBarOuterShadow(0f)
+        val dark = bottomBarOuterShadow(1f)
+        val mid = bottomBarOuterShadow(0.5f)
+        assertEquals(24.dp, light.radius)
+        assertEquals(4.dp, light.offset.y)
+        assertEquals(1f, light.alpha, 0f)
+        assertEquals(0.16f, light.color.alpha, 0.002f)
+        assertEquals(1f, dark.alpha, 0f)
+        assertEquals(0.30f, dark.color.alpha, 0.002f)
+        assertEquals(0.23f, mid.color.alpha, 0.002f)
+        assertEquals(light, bottomBarOuterShadow(-0.5f))
+        assertEquals(dark, bottomBarOuterShadow(1.5f))
     }
 }
 

@@ -23,6 +23,8 @@ import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path as ComposePath
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.asComposePath
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalContext
@@ -109,6 +111,7 @@ internal fun SketchGlassPane(
     glowWash: Float = 0f,
     exportedBackdrop: com.zeaze.tianyinwallpaper.backdrop.backdrops.LayerBackdrop? = null,
     pillTints: List<Color> = emptyList(),
+    clipShape: Shape? = null,
 ) {
     val density = LocalDensity.current.density
     val context = LocalContext.current
@@ -173,13 +176,13 @@ internal fun SketchGlassPane(
     val ios26 = LocalGlassMenuHighlight.current == GlassMenuHighlight.Ios26
     val tintSurface = LocalGlassMenuSurfaceTint.current
     var paneSize by remember { mutableStateOf(IntSize.Zero) }
-    val ios26Shape = remember(path, paneSize, actualRadiusPx, ios26) {
-        if (ios26) menuHighlightShape(path ?: gooPlatterOutline(
+    val ios26Shape = remember(path, paneSize, actualRadiusPx, ios26, clipShape) {
+        if (ios26 && clipShape == null) menuHighlightShape(path ?: gooPlatterOutline(
             Rect(0f, 0f, paneSize.width.toFloat(), paneSize.height.toFloat()),
             min(actualRadiusPx, min(paneSize.width, paneSize.height) * .5f))) else null
     }
     val flClashRim = if (ios26) Modifier.drawGlassHighlight(shape = {
-        ios26Shape ?: androidx.compose.foundation.shape.RoundedCornerShape((actualRadiusPx / density).dp)
+        clipShape ?: ios26Shape ?: androidx.compose.foundation.shape.RoundedCornerShape((actualRadiusPx / density).dp)
     }) else rememberFlClashControlHighlight(
         style, actualRadiusPx / density,
         buttonContour?.let { listOf(it.highlightPill) } ?: pills, blendsDp, morph, outline,
@@ -188,16 +191,27 @@ internal fun SketchGlassPane(
     Box(modifier) {
     Canvas(
         Modifier.fillMaxSize()
-            .onSizeChanged { paneSize = it }
+            .then(if (ios26 && clipShape == null) Modifier.onSizeChanged { paneSize = it } else Modifier)
             // Dynamic clip MUST be outside Sketch's cached layout layer.
             // It also trims RenderEffect overshoot and stale right-edge
             // shadows while Goo is moving or buttons spring back.
             .drawWithCache {
-                val liveContour = livePathState.value ?: gooPlatterOutline(
-                    Rect(0f, 0f, size.width, size.height),
-                    min(actualRadiusPx, min(size.width, size.height) * .5f),
-                )
-                val livePath = liveContour.asComposePath()
+                val livePath = if (clipShape != null) {
+                    val shapeOutline = clipShape.createOutline(size, layoutDirection, this)
+                    ComposePath().apply {
+                        when (shapeOutline) {
+                            is Outline.Rectangle -> addRect(shapeOutline.rect)
+                            is Outline.Rounded -> addRoundRect(shapeOutline.roundRect)
+                            is Outline.Generic -> addPath(shapeOutline.path)
+                        }
+                    }
+                } else {
+                    val liveContour = livePathState.value ?: gooPlatterOutline(
+                        Rect(0f, 0f, size.width, size.height),
+                        min(actualRadiusPx, min(size.width, size.height) * .5f),
+                    )
+                    liveContour.asComposePath()
+                }
                 onDrawWithContent {
                     clipPath(livePath) { this@onDrawWithContent.drawContent() }
                 }
@@ -238,7 +252,7 @@ internal fun SketchGlassPane(
     // Alerts have no host rim, so preserve it here exactly once. Read Canvas
     // size directly (platter = null) so frame 0 renders immediately without waiting
     // for onSizeChanged.
-    if (!ios26 && style.menuRimShine > .001f && outline == null && morph == null) {
+    if (!ios26 && style.menuRimShine > .001f && outline == null && morph == null && clipShape == null) {
         GlassMenuRim(
             modifier = Modifier.fillMaxSize(),
             platter = null,

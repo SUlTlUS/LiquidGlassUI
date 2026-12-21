@@ -271,7 +271,7 @@
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassMenuRim.kt",
       "baselineSha256": "0f54fbfff6f75826bbc755ac9f899b3929695d452986f404daf4fe41d44a4f50",
       "reason": "Complete mechanism import; RequiresApi(33) rendering contracts added where needed; optical, geometry, animation and cache logic unchanged.",
-      "mergedSha256": "8642eaeba7a47cb41f4f2f43c82f01f8fd0133e0106a9ff47bf0f8b2079ccc84",
+      "mergedSha256": "4a31dd2f8e6155c64664b65059b474b74792e0619aa90924e4fbc746e531f697",
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/GlassMenuRim.kt",
       "beforeLibraryApiSha256": "b3867560ea04dae23efbff149f0527c661950a6ab2d7b856a03015514bc1b474",
       "libraryApiReview": "docs/component-library-changes.json"
@@ -353,7 +353,7 @@
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassRenderer.kt",
       "baselineSha256": "f71e77943111635c8bd1ab878c7d4bd41eb5544d6d646995c1f0de8361328f55",
       "reason": "Complete mechanism import; RequiresApi(33) rendering contracts added where needed; optical, geometry, animation and cache logic unchanged.",
-      "mergedSha256": "3af7c0addcda876bece2a47f680f59e4daaafb679abaab94726995f6aa1d7aff",
+      "mergedSha256": "c864ba00b18f81b1a5943f4d55ae1695496d2ee33c57d974f8c4c9243c7e8fdd",
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/GlassRenderer.kt",
       "beforeLibraryApiSha256": "810ed41c5e5c9fe87e17c8345127d00ba75080167a9407cef03d6ef54c5328fa",
       "libraryApiReview": "docs/component-library-changes.json"
@@ -453,7 +453,7 @@
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/MenuCardShadow.kt",
       "baselineSha256": "e71a56e5819c599eb98cfbe87a696e9f97ea9581bf1c6607496ef71de1dcb353",
       "reason": "Complete mechanism import; RequiresApi(33) rendering contracts added where needed; optical, geometry, animation and cache logic unchanged.",
-      "mergedSha256": "22f7f5ea25b4e939aa907ed05bf705b0e0aa0127fe072fad94dda7720c951bf6",
+      "mergedSha256": "e3df7ffc114b66cbdd0beaa6a700ffa5fff40d6cf3fc337e9ca23111395a192d",
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/MenuCardShadow.kt",
       "beforeLibraryApiSha256": "e71a56e5819c599eb98cfbe87a696e9f97ea9581bf1c6607496ef71de1dcb353",
       "libraryApiReview": "docs/component-library-changes.json"
@@ -633,7 +633,7 @@
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/SketchGlassBridge.kt",
       "baselineSha256": "0c63606a7e1ce508a7afc742ff0e5a966c96df4101e8e9a72558998330334cb0",
       "reason": "Goo groups use the existing contour-aware lens once, with Sketch backdrop/material and FlClash rim intact; preserve non-Goo path.",
-      "mergedSha256": "05ce5a4b782ab5631001ddea856ecc2e68475373c7ee6b56c3f28d291205e503",
+      "mergedSha256": "d753dd0812392e02ba243f523e168a8bf474c420c7450325d7c7fc335765e7d5",
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/SketchGlassBridge.kt",
       "beforeLibraryApiSha256": "aea2a379c8a5d2582c95ff7e89aac5dedc1c36c44a4593be62b517cb9d12f8c9",
       "libraryApiReview": "docs/component-library-changes.json"
@@ -1382,19 +1382,21 @@
     {
       "path": "settings.gradle.kts",
       "baselineSha256": "5dce5857888b3bef7d2e1652fde4f33f28a980edab98bb5948ee49a27a974b30",
-      "mergedSha256": "d655b93048d0c719f66da04821fd0307869e2b3d8d2fec2a32d51d3e4ff4fe01",
+      "mergedSha256": "53797dd02f665f4efb80a50b2e7a836fc8aca528bc706c5871d9adeaace8d827",
       "beforeLibraryApiSha256": "0b3a7f3ef575c9b84c0e909e3bc66e06938fe7cbdd7732d890205da3fb5e7f94",
       "libraryApiReview": "docs/component-library-changes.json",
       "beforeCouiExtractionSha256": "2c5ac90e9b19fe0e80b4960666f876e6758a2278e452eff96291a411c1a7e1bf",
-      "latestReview": "Include standalone :coui module at COUI/."
+      "latestReview": "Register standalone :coui-sample demo app module at COUI/sample.",
+      "beforeCouiSampleSha256": "1e4480b2b278b093449bb95deb09eda6cf1206c743b48b6127ff8b5523b7e006"
     },
     {
       "path": "build.gradle.kts",
       "baselineSha256": "97c3be6a703e0cff68170ea73e010eec24d4ec0cb41660d6753243461b396dce",
-      "mergedSha256": "70291f72d8fe78d1ad51e941dc78e9514cf32d286ea640b69e0ad68756b9edf4",
-      "latestReview": "Publish upstream 6c55a0a as 2.1.6; see docs/audits/changes/release-2.1.6.json.",
+      "mergedSha256": "342aa8d4dc747d15d63f035bb75da8a400c00f5327ee77c93aed65dca86e8288",
+      "latestReview": "Add :coui local Maven publication (dev.liquidglass:coui-native) and independent packageCouiLibrary task without changing packageLibrary.",
       "beforeLibraryApiSha256": "783fa80e457dc58c6207148028b97295a884517e3023838b3357991fba8ca3e6",
-      "libraryApiReview": "docs/component-library-changes.json"
+      "libraryApiReview": "docs/component-library-changes.json",
+      "beforeCouiNativeLibrarySha256": "70291f72d8fe78d1ad51e941dc78e9514cf32d286ea640b69e0ad68756b9edf4"
     },
     {
       "path": "android/sample/build.gradle.kts",
@@ -1431,12 +1433,14 @@
     {
       "path": "AGENTS.md",
       "baselineSha256": "763d2e0e71785304988a67de3adf039d52a8b85998aa3e8a09ca1f21acaad1a2",
-      "mergedSha256": "3cc33e6b8ca9e4a6050ab7f185ba2a61ac75dac8053bbe8737a1b8f5642b8cb2",
+      "mergedSha256": "5f8ca0135198b14f08054ff5ac9cd6e027eb93191061a749cc95f5cc469c151d",
       "beforeLibraryApiSha256": "8830b1b28216623ff87dee1387f4ac31edb14bdb365394bc727a93ae54bd84e7",
       "libraryApiReview": "docs/component-library-changes.json",
       "deepCleanupReview": "docs/deep-cleanup-changes.json",
-      "latestReview": "Document 2026-12-02 COUI/ module extraction and :coui Gradle build/test commands.",
-      "beforeCouiExtractionSha256": "a53375ea4ae9db4cf168448eef143ce38ee937f1e1c3003bd1df9fd2e8d47a40"
+      "latestReview": "Document :coui-sample Debug/Release build commands and APK artifact paths.",
+      "beforeCouiExtractionSha256": "a53375ea4ae9db4cf168448eef143ce38ee937f1e1c3003bd1df9fd2e8d47a40",
+      "beforeCouiNativeLibrarySha256": "3cc33e6b8ca9e4a6050ab7f185ba2a61ac75dac8053bbe8737a1b8f5642b8cb2",
+      "beforeCouiSampleSha256": "d4004e19302dde3eabc2540fa8372a046a90ff5818c85d95f56ef817978b9572"
     },
     {
       "path": "android/sample/src/main/java/dev/liquidglass/sample/IphoneExamples.kt",
@@ -1523,7 +1527,7 @@
     },
     {
       "path": "android/sample/src/main/java/dev/liquidglass/sample/Ios27ColorPickerSheetSurface.kt",
-      "mergedSha256": "c5bea4606c6bdbeecd8deb28df9a8df307a240f0fd99a1858e023909ceff7ffa",
+      "mergedSha256": "9ae32e611a6c6965806c643f92d15e9754aaa30569d9d797260381c26aa9cb4c",
       "reason": "User authorized all iOS26 popup/modal hosts to use iOS27 framework and iOS26 highlight; minimum Android13",
       "baselineSha256": null,
       "baselineReference": "Repository HEAD, not a pre-turn snapshot; existing dirty work retained",
@@ -1552,7 +1556,7 @@
     },
     {
       "path": "android/sample/src/main/java/dev/liquidglass/sample/Ios27SheetsModal.kt",
-      "mergedSha256": "e7f16f84e46a74f926f076b7889844b24001701a54c036c784f20af36308ed3e",
+      "mergedSha256": "d01f3351de5b229f898a26fb07a2a9850c8c12868dcfd4b1921227346213a840",
       "reason": "User authorized all iOS26 popup/modal hosts to use iOS27 framework and iOS26 highlight; minimum Android13",
       "baselineSha256": null,
       "baselineReference": "Repository HEAD, not a pre-turn snapshot; existing dirty work retained",
@@ -1964,6 +1968,18 @@
   "demoFiles": [],
   "addedFiles": [
     {
+      "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassSheetMotion.kt",
+      "baselineSha256": null,
+      "mergedSha256": "f565fa629e2459f97b22d1dfbd9829ededd966c06e53db78f3f3259c5edcf067",
+      "reason": "Port FlClash snap_sheet/prism_ui adaptive bottom sheet sizing, 8dp floating inset, detent snapping, and corner morphing."
+    },
+    {
+      "path": "android/liquidglass-ios27/src/test/java/dev/liquidglass/GlassSheetMotionTest.kt",
+      "baselineSha256": null,
+      "mergedSha256": "a359c2d6a3349f7cfb3a112548ac91efafbcbe8ae1dbcb5dd4ab5224822592a3",
+      "reason": "Unit tests for adaptive bottom sheet detent resolution, float factor attenuation, rubber band, and spring settle targets."
+    },
+    {
       "path": "docs/audits/changes/release-2.1.7.json",
       "baselineSha256": null,
       "mergedSha256": "fd5cbc5570249e516f1e62b2ece437aed9c8e735b723c5766e0b604d71d725a2",
@@ -2180,8 +2196,8 @@
     {
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/DockHighlight.kt",
       "baselineSha256": null,
-      "mergedSha256": "e75c6cfcf943dd0aeff346341506dd8ac6f3f698352f1fef298588345b82c86e",
-      "reason": "User-authorized dock/popup correction; remember DockAppearance layer lambda to avoid staticCompositionLocalOf subtree invalidations.",
+      "mergedSha256": "b53e11f9ff3c67e9994104735066f7858315a7745601843835cf8026714a7a8d",
+      "reason": "User-authorized dock/popup correction; remember DockAppearance layer lambda to avoid staticCompositionLocalOf subtree invalidations; scale Track highlight with progress via dockHighlightStyle.",
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/Ios27NavigationDock.kt",
       "beforeLibraryApiSha256": "4866545a59be884b8a5c56455143b27df3aa9ab0c6487c2f9e83bb446b74ad28",
       "libraryApiReview": "docs/component-library-changes.json"
@@ -2207,7 +2223,7 @@
     {
       "path": "android/liquidglass-ios27/src/test/java/dev/liquidglass/Ios27DockBodyTest.kt",
       "baselineSha256": null,
-      "mergedSha256": "67a9bb8ea765185e0bcf42340278284c691cca2b01832de6c2618e1f1dac3bf5",
+      "mergedSha256": "cdc944a07b009b36c2b4c572d943c69fa4b30ede9f46ae20a2654dd3c04489b3",
       "reason": "User-authorized dock/popup correction, regression tests or documentation.",
       "previousPath": "liquidglass-ios27/src/test/java/dev/liquidglass27/glass/Ios27DockBodyTest.kt",
       "beforeLibraryApiSha256": "22a798167731aaf8a7842939cd88d450f2f3aa526b3e0bd07ca0ced6f659672e",
@@ -2278,8 +2294,8 @@
     },
     {
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassModal.kt",
-      "mergedSha256": "94e8883fb32a5fa9ece8062ce3f820622004e50324a938e69cea2df9a172d904",
-      "reason": "User authorized all iOS26 popup/modal hosts to use iOS27 framework and iOS26 highlight; minimum Android13",
+      "mergedSha256": "bbb3fbe58594edc259c41b43ecaae962369238e35d5c90164184ec152f761a1a",
+      "reason": "User authorized all iOS26 popup/modal hosts to use iOS27 framework and iOS26 highlight; minimum Android13; support top-bar vertical drag-to-dismiss and FlClash adaptive sheet detents/float insets on BottomSheet modals.",
       "baselineSha256": null,
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/GlassModal.kt",
       "beforeLibraryApiSha256": "72a76ed64626a8f30aeb7005b514061188f075529d6ae14015e075f0aa998d12",
@@ -2287,7 +2303,7 @@
     },
     {
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassModalSurface.kt",
-      "mergedSha256": "123dbf3a3ddbecf61989d2b327e3b6ed017f24a8fb89109376914df7f33ca9d0",
+      "mergedSha256": "ee3a895dd1123983ad36d568f28a1cfff27bf0df233bd8d2d88d70f4f70fbdee",
       "reason": "User authorized all iOS26 popup/modal hosts to use iOS27 framework and iOS26 highlight; minimum Android13",
       "baselineSha256": null,
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/GlassModalSurface.kt",
@@ -2296,7 +2312,7 @@
     },
     {
       "path": "android/sample/src/main/java/dev/liquidglass/sample/Ios26ModalFramework.kt",
-      "mergedSha256": "62b474033cc65772264cb2d87d2ae77936b1b3b779da2ae39c79d4882f4152d6",
+      "mergedSha256": "af26ef6401385fc14525cff895ae260dc79e8367fffba8375d6cd3eaabbd0e9e",
       "reason": "User authorized all iOS26 popup/modal hosts to use iOS27 framework and iOS26 highlight; minimum Android13",
       "baselineSha256": null,
       "beforeLibraryApiSha256": "4a34e417fd094e98c6ef4b4457346b35cc21f57f63588e7cac39e184f2783980",
@@ -2416,11 +2432,11 @@
       "path": "docs/audits/melox-tabbar-merged-files.json",
       "baselineSha256": null,
       "beforePlayerUpdateSha256": "6de6be1c31c960561abe8afe3b0b1a1fdb49cb150f90aa2cbe38be6dc9e513b9",
-      "mergedSha256": "c0f5a77cb2e432d4d29f17837bb01bb320a6cf6c47c94b949533b7aef13890b0",
+      "mergedSha256": "b5d3a5ca6296382643536842df630e7d3e20e2821d19d9c0a4645fe8e7b79c50",
       "playerUpdateReview": "docs/melox-tabbar-merged-files.json",
       "reason": "Merge MeloX and common navigation into one renderer; selectable presets default to MeloX, independent 26/27 highlight",
       "deepCleanupReview": "docs/deep-cleanup-changes.json",
-      "latestReview": "Record 2.1.7 MeloXBottomChrome refactor.",
+      "latestReview": "Record continuous Track highlight fade fix in MeloXBackdropComponents.",
       "fusionCaptureReview": "docs/audits/changes/tabbar-fusion-capture-continuity.json"
     },
     {
@@ -2437,7 +2453,7 @@
     {
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassTabBar.kt",
       "baselineSha256": null,
-      "mergedSha256": "f02dd9b76b2fca96f1202d2c5a85c75027dbf5ffa4dcead0716816386432cdb0",
+      "mergedSha256": "1c7549281174d70341a640cc271e637014d7e44280bf5e210e1d2c48f5069715",
       "reason": "Merge MeloX and common navigation into one renderer; remember tab maps/lambdas and allow sharing an external LayerBackdrop in GlassTabBarScaffold to avoid double screen recording.",
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/UnifiedGlassTabBar.kt",
       "beforeLibraryApiSha256": "d19d952655e5182ac0e7a4ec330247e6ae746c95983e4351e7ca28b508a06f32",
@@ -2448,7 +2464,7 @@
     {
       "path": "android/melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/GlassNavigationStyle.kt",
       "baselineSha256": null,
-      "mergedSha256": "da46b058a17f53dd692ccb0d4a65c5b6fa7b9c5bb7de12cb6213d5072f16ffc2",
+      "mergedSha256": "3be0e651bcdd390aa87e2f06fdd4dd0b0bf961a1a85c2c54317e34edb8c038a0",
       "reason": "Merge MeloX and common navigation into one renderer; selectable presets default to MeloX, independent 26/27 highlight",
       "beforeLibraryApiSha256": "84f47f5bc466e74fa1c492794d754f7cab3fb456345d0ec0c195bd38638ae0cb",
       "libraryApiReview": "docs/component-library-changes.json",
@@ -2458,7 +2474,7 @@
     {
       "path": "android/melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/MeloXBottomChrome.kt",
       "baselineSha256": "4ac7388d686e35be565ce5451f0f455b9456aa5b4062d6e889c7de281c00ae90",
-      "mergedSha256": "4687c59573ca9d5e182d467bab6ccc41b9dd874d113aeaee1d24226c1807c6a5",
+      "mergedSha256": "6b48c4a6ce1824a927a7213a7630482931028d6624d32d558d0523c8cdd838d7",
       "reason": "Merge MeloX and common navigation into one renderer; selectable presets default to MeloX, independent 26/27 highlight",
       "beforeLibraryApiSha256": "fddde75016230c3e13fa0a4664e830180e7dda9ed192b38d72b603b878775b8a",
       "libraryApiReview": "docs/component-library-changes.json",
@@ -2470,7 +2486,7 @@
     {
       "path": "android/melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/MeloXTabBar.kt",
       "baselineSha256": "35371606e48438c3d9d7faa8ba0cfa6c9fa6818506f9ec8dd3fbed1f532035fc",
-      "mergedSha256": "f8c92bd71aef4c8e3474d9ef130f8b4f9feb07ad5769e65f0f28cf479975bf68",
+      "mergedSha256": "64505ec1671ac418294762b6bd3989db91062f32641e2a1ed7d0f95723b1959d",
       "reason": "Merge MeloX and common navigation into one renderer; selectable presets default to MeloX, independent 26/27 highlight",
       "beforeLibraryApiSha256": "55b79b05f6e0cdb2dd92e47cd2c4f78e30a1f9c82ac38cc34aed96c6943a4468",
       "libraryApiReview": "docs/component-library-changes.json",
@@ -2479,7 +2495,7 @@
     {
       "path": "android/melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/glass/MeloXBackdropComponents.kt",
       "baselineSha256": "cd3b483ac01d213e2edde04b66371222f176e9e9e26e891885691e09b8f493b7",
-      "mergedSha256": "01fb3a34ac694a888265b8c07355a3a60dc7cb491350672f9e1c69a0a1f8eaf1",
+      "mergedSha256": "be2de41fa76e2f9552dd54073f918354ecbee0019794834efb1040381b7c3e97",
       "reason": "Merge MeloX and common navigation into one renderer; selectable presets default to MeloX, independent 26/27 highlight",
       "beforeLibraryApiSha256": "7a521d1113a43622e3e3a55419a940fb05de6a4cbc030438af96579037d39c78",
       "libraryApiReview": "docs/component-library-changes.json",
@@ -2908,7 +2924,7 @@
     {
       "path": "android/liquidglass/src/main/java/com/zeaze/tianyinwallpaper/backdrop/highlight/HighlightModifier.kt",
       "baselineSha256": "5dc16a8ad96a27a8be0691a3ae23a941a3f7e5fbc906f611f93deb91b4872f80",
-      "mergedSha256": "a77ceab1696b3f5b5b642537b735b3452bbc1b0a9853a43ef1306d7384e45137",
+      "mergedSha256": "2ea8c0ad5143691ceff2de7a25d0a7debbb955a088444c770b17e6b7ad7a4458",
       "change": "modified",
       "reason": "Deep cleanup: shared button math, shared damped motion and press highlight, unreachable pre-33 branches and unused sample functions removed",
       "deepCleanupReview": "docs/deep-cleanup-changes.json",
@@ -2924,7 +2940,7 @@
     {
       "path": "android/liquidglass/src/main/java/com/zeaze/tianyinwallpaper/backdrop/highlight/HighlightStyle.kt",
       "baselineSha256": "9e17ef75af36c9586c13f54027839054bb1e23a22fd7c531e5133f556479af1a",
-      "mergedSha256": "dc469338693bbb2bda20cb7b35acdc4ec8525579aaf54df783a7e7caa15bd1a9",
+      "mergedSha256": "0ad2a6c52a4a8631e7334c486c4bc99a4ddbac6a07a006837cfd4fdbee4147df",
       "change": "modified",
       "reason": "Deep cleanup: shared button math, shared damped motion and press highlight, unreachable pre-33 branches and unused sample functions removed",
       "deepCleanupReview": "docs/deep-cleanup-changes.json",
@@ -3037,7 +3053,7 @@
     {
       "path": "tools/tests/glass-panel-corners.test.mjs",
       "baselineSha256": "6d641853ca98df1e0215efcf187aeba33779f1669da4a1fb437cde65990d60ab",
-      "mergedSha256": "035976be853bebe11010564178e2fe0cf4cbf62bf02cb3e3855fd9e02b2fe3c5",
+      "mergedSha256": "c482a3228c5f1fef0c07414b2856da03b348a861910a2cbe397e86cfda29a7e5",
       "change": "modified",
       "reason": "Deep cleanup: shared button math, shared damped motion and press highlight, unreachable pre-33 branches and unused sample functions removed",
       "deepCleanupReview": "docs/deep-cleanup-changes.json"
@@ -3104,8 +3120,8 @@
     },
     {
       "path": "android/liquidglass-ios27/src/test/java/dev/liquidglass/ModalHighlightParityTest.kt",
-      "mergedSha256": "88450ecb6191214659a5cffb912e1f8e303ad387128ff4ee553fe1684cdd88c0",
-      "reason": "Regression tests for iOS 27 GlassModalSurface rim parity and Alert/Action Sheet appear-animation flash fix."
+      "mergedSha256": "d06cc33b6718227ee08466ebcf6a7cd33f42363bf08b20c72453f3d59af9e2bd",
+      "reason": "Regression tests for iOS 27 GlassModalSurface rim parity, Alert/Action Sheet appear-animation flash fix, and BottomSheet top-bar drag-to-dismiss."
     },
     {
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/TabBarFusion.kt",
@@ -3329,7 +3345,7 @@
     {
       "path": "android/liquidglass/src/main/java/com/zeaze/tianyinwallpaper/backdrop/highlight/HighlightModifier.kt",
       "baselineSha256": "5dc16a8ad96a27a8be0691a3ae23a941a3f7e5fbc906f611f93deb91b4872f80",
-      "mergedSha256": "a77ceab1696b3f5b5b642537b735b3452bbc1b0a9853a43ef1306d7384e45137",
+      "mergedSha256": "2ea8c0ad5143691ceff2de7a25d0a7debbb955a088444c770b17e6b7ad7a4458",
       "deepCleanupReview": "docs/deep-cleanup-changes.json",
       "beforeTabBarHighlightNormalSha256": "9143f047500eb95535b78708a9a56df15ccb6a9cc67ae61ecc65e9bbe8d3756a",
       "tabBarHighlightNormalReview": "docs/tabbar-highlight-normal-changes.json",
@@ -3343,7 +3359,7 @@
     {
       "path": "android/liquidglass/src/main/java/com/zeaze/tianyinwallpaper/backdrop/highlight/HighlightStyle.kt",
       "baselineSha256": "9e17ef75af36c9586c13f54027839054bb1e23a22fd7c531e5133f556479af1a",
-      "mergedSha256": "dc469338693bbb2bda20cb7b35acdc4ec8525579aaf54df783a7e7caa15bd1a9",
+      "mergedSha256": "0ad2a6c52a4a8631e7334c486c4bc99a4ddbac6a07a006837cfd4fdbee4147df",
       "deepCleanupReview": "docs/deep-cleanup-changes.json",
       "beforeTabBarHighlightNormalSha256": "6ce7adb3ddbb7042bd6db7175c33735e89a6f062efbe9922d302093e006b7cc4",
       "tabBarHighlightNormalReview": "docs/tabbar-highlight-normal-changes.json",
@@ -3412,7 +3428,7 @@
       "path": "android/liquidglass/src/main/java/dev/liquidglass/rendering/GyroscopeHighlight.kt",
       "baselineSha256": "a828d137f78ab52d6cb5f9504be43bee6a6fa03f06992f059e8a1676d7359e7a",
       "beforeTabBarHighlightNormalSha256": "a828d137f78ab52d6cb5f9504be43bee6a6fa03f06992f059e8a1676d7359e7a",
-      "mergedSha256": "6d04b0060df99957d6a4a8af8b3940c62b52bffde915d4d25b7ba5f913beea85",
+      "mergedSha256": "6c3fcca6a683a9904b87d9285dc0fdc4fcc01d478af21ac9f5999ba75e21243c",
       "reason": "Opt only the 26 outer tab bar highlight into analytic capsule normals; retain the radial-normal default for other controls, both light sources, sensor behavior, intensity, material, geometry and interaction.",
       "tabBarHighlightNormalReview": "docs/tabbar-highlight-normal-changes.json",
       "beforeHighlightCoverageSha256": "d9cb618f28ca9be89682d60e4cd30d4fb96f5aa02883bb8baba1f20a2e520487",
@@ -3430,13 +3446,19 @@
       "path": "android/liquidglass/src/test/java/dev/liquidglass/rendering/GyroscopeHighlightMathTest.kt",
       "baselineSha256": "e678b629cb06a70a6b6f6224aac4a480c61e7596ee95c3dfb2f802f06849d675",
       "beforeHighlightCoverageSha256": "e678b629cb06a70a6b6f6224aac4a480c61e7596ee95c3dfb2f802f06849d675",
-      "mergedSha256": "09a38bc41b0af412dfadfaaf83921003375b84ebb275aa9c2a8e30f59de3eaec",
+      "mergedSha256": "7aaed7e348e8dac49f25cb308a40c534ad07a07034299c863e93c5aa81f3ab19",
       "reason": "Broaden only the capsule highlight angular falloff from power 2 to power 0.75. Keep peak intensity, zero-facing minimum, light sources, sensor motion, material, geometry and radial-default controls unchanged.",
       "highlightCoverageReview": "docs/tabbar-highlight-coverage-changes.json",
       "beforeHighlightSegmentSha256": "09a38bc41b0af412dfadfaaf83921003375b84ebb275aa9c2a8e30f59de3eaec",
       "highlightSegmentReview": "docs/tabbar-highlight-segment-changes.json",
       "beforeHighlightRestoreSha256": "16b9a068da4d024f571533fefc7bbc694b0182ee69e2b50a926ea5d7a555ad9a",
       "highlightRestoreReview": "docs/tabbar-highlight-restore-original-changes.json"
+    },
+    {
+      "path": "android/liquidglass/src/main/java/dev/liquidglass/rendering/GyroscopeHighlightMath.kt",
+      "baselineSha256": "0721790eca5a005155466a4c96f6e4a65df352c6d7d8c15925f4089f70b65b59",
+      "mergedSha256": "5dcf0c7be44b75f08e57e3543bf853f8d5836dfd1957a41482fbffc1d8cbb2fe",
+      "reason": "Expose angleDegrees(rotation, baseAngleDegrees) to drive original Kyant0 DefaultHighlightShaderString angle from device tilt."
     },
     {
       "path": "android/liquidglass/src/main/AndroidManifest.xml",
@@ -4527,6 +4549,109 @@
       {
         "path": "COUI/src/test/java/dev/liquidglass/coloros17/ColorOs17RomPolicyTest.kt",
         "sha256": "0cc755265abcc07d191e191d128900dea9fb1753bd7adf2d887b1ca918f2e146"
+      }
+    ]
+  },
+  "couiNativeLibraryRevision": {
+    "date": "2026-12-03",
+    "authorization": "User requested building a declarative ColorOS 17 direct-invocation system component library in COUI/ aligned with suqi8/coui and local Settings 17.0.0 extraction.",
+    "moduleDir": "COUI",
+    "gradleProject": ":coui",
+    "mavenCoordinate": "dev.liquidglass:coui-native:2.1.7",
+    "publishingTask": "packageCouiLibrary",
+    "files": [
+      {
+        "path": "COUI/build.gradle.kts",
+        "sha256": "05a71943fb1b16dec3f423c82aa1739a363782b19e39357b7b6774899fad794d"
+      },
+      {
+        "path": "COUI/README.md",
+        "sha256": "46f0e6ade1729fd9460eab94265bc2bca45ec0882087c3727ff437dd89678a78"
+      },
+      {
+        "path": "COUI/src/main/java/dev/liquidglass/coloros17/CouiClassAllowlist.kt",
+        "sha256": "37c4530d386c4a2f2ac5c2b394bf8716548f13145add6bdb46cfe95edc8ef4af"
+      },
+      {
+        "path": "COUI/src/main/java/dev/liquidglass/coloros17/ColorOs17SettingsComponents.kt",
+        "sha256": "b7539976691bf5f172f9a88b6389f891aa5fb7ef0d4db18f9584ddb8382e26d3"
+      },
+      {
+        "path": "COUI/src/main/java/dev/liquidglass/coui/CouiNativeSession.kt",
+        "sha256": "bc2f040c5781039fd2ea95f816703b93c51287abfa6127684ec1693c8a0f75e5"
+      },
+      {
+        "path": "COUI/src/main/java/dev/liquidglass/coui/CouiButtons.kt",
+        "sha256": "728fc9724edd1d89995910a3140251a155088361a7d1c44fc205144c157f6a23"
+      },
+      {
+        "path": "COUI/src/main/java/dev/liquidglass/coui/CouiTogglesAndSelection.kt",
+        "sha256": "6a7cceb7aa363d3bb1cb0aa32ce6f20c5e4bc5a245745d392eba3257398644f0"
+      },
+      {
+        "path": "COUI/src/main/java/dev/liquidglass/coui/CouiSlidersAndStepper.kt",
+        "sha256": "59486412423569c09407be09212f15a953a3844b63bccbcebca015c6507345f8"
+      },
+      {
+        "path": "COUI/src/main/java/dev/liquidglass/coui/CouiInputsAndSearch.kt",
+        "sha256": "f0a4f652692479269ef7ccb2e0bd4a732a412c8554a5209e62622292d7554ba0"
+      },
+      {
+        "path": "COUI/src/main/java/dev/liquidglass/coui/CouiNavigationAndBars.kt",
+        "sha256": "2ee8e9efa882002d525314bdfdc3c51df85e5ef1c2daba41aabf812169985a6a"
+      },
+      {
+        "path": "COUI/src/main/java/dev/liquidglass/coui/CouiPickers.kt",
+        "sha256": "64e0c85354b5c9cba5435a2757050a28843f1ac9a305d3802e82e9aa58428173"
+      },
+      {
+        "path": "COUI/src/main/java/dev/liquidglass/coui/CouiProgressAndFeedback.kt",
+        "sha256": "01b7a7e82b734729d8b2a9532b364f849328ab5c9ffb77e2ed8b6851468eadef"
+      },
+      {
+        "path": "COUI/src/main/java/dev/liquidglass/coui/CouiDialogsSheetsAndMenus.kt",
+        "sha256": "6958c961ad875dd4719246a177e45274287e9ad79292fc17d86ce59437938209"
+      },
+      {
+        "path": "COUI/src/main/java/dev/liquidglass/coui/CouiPreferences.kt",
+        "sha256": "1ff2ed3cfa7329465dbb729db4ec5643dcdab5d95b962ac55d69d0b2084b2787"
+      },
+      {
+        "path": "COUI/src/main/java/dev/liquidglass/coui/CouiCatalog.kt",
+        "sha256": "a504328d49cc5ed9f4406a6a8f765139b40b8c3d0e65ce878e77e5b660674c1d"
+      },
+      {
+        "path": "COUI/src/main/java/dev/liquidglass/coui/CouiCatalogGallery.kt",
+        "sha256": "fb50a3ffb3eade3739d51733d3a5c46cde6f6dc8ae30e5e7454cf4cc5db8313b"
+      },
+      {
+        "path": "COUI/src/test/java/dev/liquidglass/coui/CouiNativeRegistryTest.kt",
+        "sha256": "ab06147215335db1645ac0b45a189c1ac7e2b72001c3cf12843b0296885ced3d"
+      },
+      {
+        "path": "COUI/src/test/java/dev/liquidglass/coui/CouiNativeStateSyncTest.kt",
+        "sha256": "83f0968ec088b8283d2f30f360789ea71692fde8ed9b52e76133a3c9b981d53f"
+      }
+    ]
+  },
+  "couiSampleAppRevision": {
+    "date": "2026-12-03",
+    "authorization": "User requested building a COUI demo app.",
+    "moduleDir": "COUI/sample",
+    "gradleProject": ":coui-sample",
+    "applicationId": "dev.liquidglass.coui.sample",
+    "files": [
+      {
+        "path": "COUI/sample/build.gradle.kts",
+        "sha256": "7feeb1b8ce415a492d6ebdc239c423aef86becbdde7a1fcb4d1f4ab2f2ef25c3"
+      },
+      {
+        "path": "COUI/sample/src/main/AndroidManifest.xml",
+        "sha256": "f98c0acfc71088c4a5c9ba77a585da9cd5cb46b17b38140de3784129b0b6bd36"
+      },
+      {
+        "path": "COUI/sample/src/main/java/dev/liquidglass/coui/sample/CouiSampleActivity.kt",
+        "sha256": "02f704656e0965d45f5c7ab6950569c88fafa6d26f2ce493fc2a4ece216855ec"
       }
     ]
   }

@@ -37,13 +37,13 @@ import com.zeaze.tianyinwallpaper.backdrop.effects.blur
 import com.zeaze.tianyinwallpaper.backdrop.effects.lens
 import com.zeaze.tianyinwallpaper.backdrop.effects.vibrancy
 import com.zeaze.tianyinwallpaper.backdrop.highlight.Highlight
-import com.zeaze.tianyinwallpaper.backdrop.highlight.HighlightStyle
 import com.zeaze.tianyinwallpaper.backdrop.shadow.InnerShadow
 import com.zeaze.tianyinwallpaper.backdrop.shadow.Shadow
 import com.lladlam.melox.ui.theme.isMeloXDarkTheme
 import dev.liquidglass.GlassTabBarPreset
 import com.lladlam.melox.ui.LocalNavigationPreset
 import com.lladlam.melox.ui.LocalNavigationLight
+import com.lladlam.melox.ui.LocalNavigationOuterShadow
 import com.zeaze.tianyinwallpaper.catalog.components.LiquidBottomTabsSurface
 import com.lladlam.melox.ui.settings.MeloXSettingsRuntime
 import com.zeaze.tianyinwallpaper.catalog.utils.InteractiveHighlight
@@ -145,7 +145,7 @@ internal const val MeloXDropletLensScale = 49f / 56f
 /**
  * 水珠**静息态**的外投影下限（官方 `LiquidBottomTabs` 写死 `Shadow(alpha = p)` ⇒ 静息为 0）。
  *
- * 胶囊 L1 面板的静息外投影是**恒定**的 `Shadow(24dp, Black 0.12, alpha = 0.08)`；
+ * 胶囊 L1 面板的静息外投影由 [bottomBarOuterShadow] 统一提供；
  * 水珠若在静息时投影为 0，边界就只剩「取样图与胶囊的明暗差」，没有任何「被抬起」的提示
  * ⇒ 真机读成「在胶囊上挖了个洞」，而不是「胶囊里浮着一颗玻璃珠」。
  *
@@ -160,6 +160,15 @@ internal const val MeloXDropletRestShadow = 0.50f
  * 与 [MeloXDropletRestShadow] 同理：`InnerShadow` 默认色 Black 0.06 ⇒ 0.6 ≈ 3.6%。
  */
 internal const val MeloXDropletRestInnerShadow = 0.60f
+
+internal fun bottomBarOuterShadow(tone: Float): Shadow {
+    val clamped = tone.coerceIn(0f, 1f)
+    return Shadow(
+        radius = 24.dp,
+        color = Color.Black.copy(alpha = lerp(0.16f, 0.30f, clamped)),
+        alpha = 1f,
+    )
+}
 
 /** 浅色下额外叠的一层白纱浓度（=0 表示不叠），用于整体加浓的 A/B 调档。 */
 @Composable
@@ -248,8 +257,10 @@ fun Modifier.meloXLiquidBottomBar(
     //   （`spring(1f, 1000f)`，临界阻尼、静息恰 0、理论不过冲），
     //   但仍统一过一遍 `safeProgress` —— 出口只有一处，比逐个调用点核对参数便宜。
     val p = safeProgress(pressProgress)
+    val tone = bottomBarTone()
     val standard = LocalNavigationPreset.current == GlassTabBarPreset.Standard
     val decoration = LocalNavigationLight.current
+    val showOuterShadow = LocalNavigationOuterShadow.current
     return drawBackdrop(
         backdrop = backdrop,
         shape = { shape },
@@ -265,31 +276,10 @@ fun Modifier.meloXLiquidBottomBar(
             blur((if (standard) 8.dp else 2.dp).toPx())
             lens(24.dp.toPx(), 24.dp.toPx())
         },
-        highlight = if (decoration != null) null else {
-            {
-            Highlight.Default.copy(
-                alpha = 1f,
-                style = HighlightStyle.Default(useCapsuleNormal = true, includeFixedLighting = false)
-            )
-            }
-        },
-        surfaceLayerBlock = decoration?.let { decorate -> ({ decorate(this, LiquidBottomTabsSurface.Track, p) }) },
-        shadow = {
-            Shadow(
-                radius = 24.dp,
-                color = Color.Black.copy(alpha = if (standard) 0.1f else 0.12f),
-                alpha = if (standard) 1f else 0.08f + 0.22f * p,
-            )
-        },
-        innerShadow = if (standard) null else {
-            {
-            InnerShadow(
-                radius = 4.dp + 8.dp * p,
-                color = Color.Black.copy(alpha = 0.12f),
-                alpha = 0.10f + 0.30f * p,
-            )
-            }
-        },
+        highlight = if (decoration != null) null else ({ Highlight.Default }),
+        surfaceLayerBlock = decoration?.let { decorate -> ({ decorate(this, LiquidBottomTabsSurface.Track, 1f) }) },
+        shadow = if (showOuterShadow) ({ bottomBarOuterShadow(tone) }) else null,
+        innerShadow = null,
         layerBlock = {
             val scale = (1f + 16.dp.toPx() / size.width.coerceAtLeast(1f) * p).finiteOrZero()
             scaleX = scale
@@ -347,6 +337,7 @@ fun Modifier.meloXLiquidCaptureLayer(
     val p = safeProgress(pressProgress)
     val standard = LocalNavigationPreset.current == GlassTabBarPreset.Standard
     val decoration = LocalNavigationLight.current
+    val showOuterShadow = LocalNavigationOuterShadow.current
     if (MeloXSettingsRuntime.frostedGlassEnabled) {
         return drawBackdrop(
             backdrop = backdrop,
@@ -385,14 +376,11 @@ fun Modifier.meloXLiquidCaptureLayer(
                 lens(24.dp.toPx() * p, 24.dp.toPx() * p)
             }
         },
-        highlight = if (decoration != null) null else ({ Highlight.Default.copy(
-            alpha = p, style = HighlightStyle.Default(includeFixedLighting = false)) }),
-        // Only the interacting lens samples the track rim; the resting pill stays unlit.
-        surfaceLayerBlock = if (p > 0.001f) decoration?.let { decorate ->
-            ({ decorate(this, LiquidBottomTabsSurface.Track, p) })
-        } else null,
-        // 官方/BiliNext 的捕获层都没有这两个 —— 见上面注释 ②③。
-        shadow = null,
+        highlight = if (decoration != null) null else ({ Highlight.Default.copy(alpha = p) }),
+        // Track rim follows pressProgress continuously so it fades smoothly to unlit at rest without a threshold pop.
+        surfaceLayerBlock = decoration?.let { decorate -> ({ decorate(this, LiquidBottomTabsSurface.Track, p) }) },
+        // Align with Kyant0 LiquidBottomTabs Layer 2 (DefaultShadow on iOS 26, no innerShadow; shadow off on iOS 27).
+        shadow = if (showOuterShadow) ({ Shadow.Default }) else null,
         innerShadow = null,
         onDrawSurface = { drawRect(surfaceColor) },
     )
@@ -481,8 +469,7 @@ fun Modifier.meloXLiquidTabSelection(
             }
         },
         // 26 indicator rim follows the press spring, with no resting highlight.
-        highlight = if (decoration != null) null else ({ Highlight.Default.copy(
-            alpha = p, style = HighlightStyle.Default(includeFixedLighting = false)) }),
+        highlight = if (decoration != null) null else ({ Highlight.Default.copy(alpha = p) }),
         surfaceLayerBlock = decoration?.let { decorate -> ({ decorate(this, LiquidBottomTabsSurface.Indicator, p) }) },
         // 保留库默认 offset / radius / color（见上方教训），只加静息下限。
         shadow = { Shadow(color = Color.Black.copy(alpha = if (standard) 0.1f else 0.06f),

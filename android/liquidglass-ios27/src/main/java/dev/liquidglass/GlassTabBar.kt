@@ -105,6 +105,7 @@ fun GlassTabBar(
             actionTabs = actionTabs,
             animateSearchVisibility = animateSearchVisibility,
             limitButtonDrag = effects.limitButtonDrag,
+            outerShadow = !material27,
             fusionOverlay = fusionOverlay,
         )
     }

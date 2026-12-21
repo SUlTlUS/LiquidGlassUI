@@ -47,10 +47,7 @@ interface HighlightStyle {
         override val blendMode: BlendMode = BlendMode.Plus,
         val angle: Float = 45f,
         @param:FloatRange(from = 0.0) val falloff: Float = 1f,
-        val followDeviceTilt: Boolean = true,
-        val sensorRotation: Float = -45f,
-        val useCapsuleNormal: Boolean = false,
-        val includeFixedLighting: Boolean = true
+        val followDeviceTilt: Boolean = true
     ) : HighlightStyle {
 
         @Deprecated(

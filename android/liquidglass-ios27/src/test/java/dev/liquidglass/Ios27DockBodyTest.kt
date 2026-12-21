@@ -1,5 +1,6 @@
 package dev.liquidglass
 
+import com.zeaze.tianyinwallpaper.catalog.components.LiquidBottomTabsSurface
 import java.io.File
 import org.junit.Assert.*
 import org.junit.Test
@@ -23,28 +24,81 @@ class Ios27DockBodyTest {
         val optics = File("../melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/glass/MeloXBackdropComponents.kt").readText()
         val capture = optics.substringAfter("fun Modifier.meloXLiquidCaptureLayer(")
             .substringBefore("fun Modifier.meloXLiquidTabSelection(")
-        assertTrue(capture.contains("decorate(this, LiquidBottomTabsSurface.Track, p)"))
-        assertTrue(capture.contains("surfaceLayerBlock = if (p > 0.001f) decoration?.let"))
-        assertTrue(capture.substringAfter("surfaceLayerBlock =").contains("} else null,"))
+        assertTrue(capture.contains("surfaceLayerBlock = decoration?.let { decorate -> ({ decorate(this, LiquidBottomTabsSurface.Track, p) }) },"))
+        assertFalse(capture.substringAfter("surfaceLayerBlock =").substringBefore("shadow =").contains("0.001f"))
         assertFalse(capture.contains("LiquidBottomTabsSurface.Indicator"))
         assertFalse(capture.contains("layerBlock ="))
         val outer = optics.substringAfter("fun Modifier.meloXLiquidBottomBar(")
             .substringBefore("fun Modifier.meloXLiquidCaptureLayer(")
         assertTrue(outer.contains("surfaceLayerBlock = decoration?.let"))
-        val highlight26 = outer.substringAfter("highlight = if (decoration != null) null else {")
+        assertTrue(outer.contains("decorate(this, LiquidBottomTabsSurface.Track, 1f)"))
+        val highlight26 = outer.substringAfter("highlight = if (decoration != null)")
             .substringBefore("surfaceLayerBlock =")
-        assertTrue(highlight26.contains("alpha = 1f"))
-        assertTrue(highlight26.contains("HighlightStyle.Default(useCapsuleNormal = true, includeFixedLighting = false)"))
-        assertEquals(3, Regex("includeFixedLighting = false").findAll(optics).count())
+        assertTrue(highlight26.contains("null else ({ Highlight.Default }),"))
+        assertTrue(capture.contains("highlight = if (decoration != null) null else ({ Highlight.Default.copy(alpha = p) }),"))
+        assertTrue(capture.contains("shadow = if (showOuterShadow) ({ Shadow.Default }) else null,"))
+        assertTrue(capture.contains("innerShadow = null,"))
+        val selection = optics.substringAfter("fun Modifier.meloXLiquidTabSelection(")
+        assertTrue(selection.contains("highlight = if (decoration != null) null else ({ Highlight.Default.copy(alpha = p) }),"))
+        assertFalse(optics.contains("useCapsuleNormal"))
+        assertFalse(optics.contains("includeFixedLighting"))
         val player = File("../melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/player/MeloXIOSMiniPlayer.kt").readText()
         assertTrue(player.contains(".meloXLiquidBottomBar("))
         assertFalse(highlight26.contains("if (standard)"))
-        assertFalse(capture.contains("useCapsuleNormal = true"))
-        assertFalse(optics.substringAfter("fun Modifier.meloXLiquidTabSelection(")
-            .contains("useCapsuleNormal = true"))
-        val shader = File("../liquidglass/src/main/java/dev/liquidglass/rendering/GyroscopeHighlight.kt").readText()
-        assertFalse(shader.contains("highlightSegmentMask"))
-        assertFalse(shader.contains("CapsuleHighlightSegmentRange"))
+        val modifier26 = File("../liquidglass/src/main/java/com/zeaze/tianyinwallpaper/backdrop/highlight/HighlightModifier.kt").readText()
+        assertTrue(modifier26.contains("shape = shapeProvider.innerShape,"))
+        assertTrue(modifier26.contains("GyroscopeHighlight.angleDegrees("))
+        assertFalse(modifier26.contains("GyroscopeBloom"))
+        assertFalse(modifier26.contains("GyroscopeHighlightShader"))
+        val style26 = File("../liquidglass/src/main/java/com/zeaze/tianyinwallpaper/backdrop/highlight/HighlightStyle.kt").readText()
+        assertTrue(style26.contains("val followDeviceTilt: Boolean = true"))
+        assertFalse(style26.contains("sensorRotation"))
+        assertFalse(style26.contains("useCapsuleNormal"))
+        assertFalse(style26.contains("includeFixedLighting"))
+        val sensorHelper = File("../liquidglass/src/main/java/dev/liquidglass/rendering/GyroscopeHighlight.kt").readText()
+        assertFalse(sensorHelper.contains("GyroscopeHighlightShader"))
+        assertFalse(sensorHelper.contains("BLOOM_STROKE_DUAL_SHADER"))
+    }
+    @Test fun trackHighlightAttenuatesSmoothlyWithProgress() {
+        val lightFull = dockHighlightStyle(LiquidBottomTabsSurface.Track, tone = 0f, dark = false, progress = 1f)!!
+        assertEquals(0.6f, lightFull.rim, 1e-6f)
+        assertEquals(0.35f, lightFull.hairline, 1e-6f)
+        assertEquals(0.35f, lightFull.hairlineSide, 1e-6f)
+        assertEquals(1.3f, lightFull.rimWidth, 1e-6f)
+
+        val darkFull = dockHighlightStyle(LiquidBottomTabsSurface.Track, tone = 1f, dark = true, progress = 1f)!!
+        assertEquals(0.35f, darkFull.rim, 1e-6f)
+        assertEquals(0f, darkFull.hairline, 1e-6f)
+        assertEquals(0f, darkFull.hairlineSide, 1e-6f)
+        assertEquals(1.3f * 0.7f, darkFull.rimWidth, 1e-6f)
+
+        val lightHalf = dockHighlightStyle(LiquidBottomTabsSurface.Track, tone = 0f, dark = false, progress = 0.5f)!!
+        assertEquals(0.6f * 0.5f, lightHalf.rim, 1e-6f)
+        assertEquals(0.35f * 0.5f, lightHalf.hairline, 1e-6f)
+        assertEquals(0.35f * 0.5f, lightHalf.hairlineSide, 1e-6f)
+        assertEquals(1.3f, lightHalf.rimWidth, 1e-6f)
+
+        val lightThreshold = dockHighlightStyle(LiquidBottomTabsSurface.Track, tone = 0f, dark = false, progress = 0.001f)!!
+        assertEquals(0.6f * 0.001f, lightThreshold.rim, 1e-6f)
+        assertEquals(0.35f * 0.001f, lightThreshold.hairline, 1e-6f)
+        assertEquals(0.35f * 0.001f, lightThreshold.hairlineSide, 1e-6f)
+
+        val lightRest = dockHighlightStyle(LiquidBottomTabsSurface.Track, tone = 0f, dark = false, progress = 0f)!!
+        assertEquals(0f, lightRest.rim, 0f)
+        assertEquals(0f, lightRest.hairline, 0f)
+        assertEquals(0f, lightRest.hairlineSide, 0f)
+
+        val indicatorHalf = dockHighlightStyle(LiquidBottomTabsSurface.Indicator, tone = 0f, dark = false, progress = 0.5f)!!
+        assertEquals(0.6f * 0.5f, indicatorHalf.rim, 1e-6f)
+        assertEquals(0.42f * 0.5f, indicatorHalf.hairline, 1e-6f)
+        assertEquals(0.42f * 0.5f, indicatorHalf.hairlineSide, 1e-6f)
+
+        val indicatorRest = dockHighlightStyle(LiquidBottomTabsSurface.Indicator, tone = 0f, dark = false, progress = 0f)!!
+        assertEquals(0f, indicatorRest.rim, 0f)
+        assertEquals(0f, indicatorRest.hairline, 0f)
+        assertEquals(0f, indicatorRest.hairlineSide, 0f)
+
+        assertNull(dockHighlightStyle(LiquidBottomTabsSurface.Content, tone = 0f, dark = false, progress = 1f))
     }
     @Test fun publicBarUsesSingleRendererWithoutLegacyDockAliases() {
         val bar = File("src/main/java/dev/liquidglass/GlassTabBar.kt").readText()
@@ -65,5 +119,19 @@ class Ios27DockBodyTest {
         assertTrue(adapter.contains("return DockAppearance(dockShape, layer)"))
         assertFalse(adapter.contains("profileSamples"))
         assertFalse(adapter.contains("asAndroidPath"))
+    }
+
+    @Test fun ios27DockDisablesOuterShadowIndependentOfHighlight() {
+        val bar = File("src/main/java/dev/liquidglass/GlassTabBar.kt").readText()
+        assertTrue(bar.contains("outerShadow = !material27,"))
+        assertFalse(bar.contains("outerShadow = !highlight27"))
+
+        val optics = File("../melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/glass/MeloXBackdropComponents.kt").readText()
+        val outer = optics.substringAfter("fun Modifier.meloXLiquidBottomBar(")
+            .substringBefore("fun Modifier.meloXLiquidCaptureLayer(")
+        assertTrue(outer.contains("val showOuterShadow = LocalNavigationOuterShadow.current"))
+        assertTrue(outer.contains("shadow = if (showOuterShadow) ({ bottomBarOuterShadow(tone) }) else null,"))
+        assertTrue(outer.contains("innerShadow = null,"))
+        assertFalse(outer.substringAfter("shadow = if (showOuterShadow)").substringBefore("layerBlock =").contains("decoration"))
     }
 }

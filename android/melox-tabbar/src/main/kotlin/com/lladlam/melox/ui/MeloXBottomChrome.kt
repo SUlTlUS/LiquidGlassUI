@@ -793,7 +793,11 @@ internal fun MeloXBottomChrome(
                         .matchParentSize()
                         .clearAndSetSemantics { }
                         .alpha(0f)
-                        .layerBackdrop(tabsBackdrop),
+                        .layerBackdrop(tabsBackdrop)
+                        .drawBehind {
+                            dockMotion.lift.value
+                            dockHighlight.pressProgress
+                        },
                 ) {
                     // 2a. Nav capture glass surface
                     Box(

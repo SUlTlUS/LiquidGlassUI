@@ -43,14 +43,16 @@
 
 ## 其他应用的调用方式
 
-依赖独立的 `COUI/`（`:coui`）库模块，入口位于 `COUI/src/main/java/dev/liquidglass/coloros17/`：
+依赖独立的 `COUI/`（`:coui`，本地 Maven 坐标 `dev.liquidglass:coui-native:2.1.7`，通过 `.\gradlew.bat packageCouiLibrary` 发布）库模块：
 
-- `dev.liquidglass.coloros17.ColorOs17ComponentCatalog`：分类与原类白名单。
-- `dev.liquidglass.coloros17.ColorOs17RomPolicy`：ColorOS 17 ROM 版本门槛判断。
-- `ColorOs17SettingsComponents.open(activity, dark)`：异步检测和创建资源/代码上下文。
-- `session.createView(spec, onValue)`：主线程构造原 View 或原 Preference 并绑定原布局。
-- `session.showPopup(spec, attachedAnchor, onValue)`：主线程调用原 Dialog、Sheet 或 PopupMenu。
-- `session.close()`：主线程离页清理已登记的窗口和原组件 release 方法。
+- **声明式 Compose 入口（`dev.liquidglass.coui`）**：对照 [`suqi8/coui`](https://github.com/suqi8/coui) 封装全部 ColorOS 17 设置包内真实存在的系统组件，详见 [COUI/README.md](../../COUI/README.md)。提供 `CouiNativeTheme`、`CouiSessionState`（`Loading` / `Ready` / `Unavailable`）、可选 `unavailable` 占位槽位，以及覆盖按钮/文本、开关/选择、滑块/步进器、输入/搜索、导航/工具栏、选择器、进度/反馈、弹窗/面板/菜单、Preference 的完整声明式组件与内置 `CouiCatalogGallery` 演示页。
+- **底层会话入口（`dev.liquidglass.coloros17`，保持兼容）**：
+  - `dev.liquidglass.coloros17.ColorOs17ComponentCatalog`：分类与原类白名单。
+  - `dev.liquidglass.coloros17.ColorOs17RomPolicy`：ColorOS 17 ROM 版本门槛判断。
+  - `ColorOs17SettingsComponents.open(activity, dark)`：异步检测和创建资源/代码上下文。
+  - `session.createView(spec, onValue)`：主线程构造原 View 或原 Preference 并绑定原布局。
+  - `session.showPopup(spec, attachedAnchor, onValue)`：主线程调用原 Dialog、Sheet 或 PopupMenu。
+  - `session.close()`：主线程离页清理已登记的窗口和原组件 release 方法。
 
 ```kotlin
 // 在 Activity 的生命周期作用域内；open 的探测在 IO，UI 构造在主线程。

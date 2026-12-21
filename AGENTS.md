@@ -4,6 +4,8 @@
 
 ## 修改边界
 
+- 2026-12-03 按用户明确授权对照 `suqi8/coui` 与本地 `Settings 17.0.0` 提取基线在独立模块 `COUI/`（`:coui`）中构建声明式 ColorOS 17 系统组件库 `dev.liquidglass.coui`（保留原 `dev.liquidglass.coloros17` 底层会话 API 兼容）：新增 `CouiNativeTheme` / `CouiSessionState` / `CouiCatalogGallery` 及全部真实存在系统组件的声明式 Compose 封装（跳过 Settings 17.0.0 中不存在的相机、锁屏/数字键盘等），仅直接调用系统组件不仿制假控件，并提供独立本地 Maven 发布任务 `packageCouiLibrary`（`dev.liquidglass:coui-native:2.1.7`，与 `packageLibrary` 完全分离）。
+
 - 2026-12-02 按用户明确授权重构 `MeloXBottomChrome` / `TabBarDockMotion`（将 2.1.6 的 `pendingCommit`/`supersededCommits: Set` 替换为有序 FIFO `pendingCommits` 队列、`SideEffect` 同步 `selectedIndex`、250ms 宿主拒绝切页超时回正 `reconcileWithHost`，并在双指接管 `press()` 时复位残留 `stretch`），新增单测，发布 `2.1.7`（见 `docs/audits/changes/release-2.1.7.json`）。
 
 - 2026-12-02 按用户明确授权将安卓原生中调用 ColorOS/COUI 系统组件的代码（`ColorOs17SettingsComponents`、`ColorOs17ComponentCatalog`、`ColorOs17MaterialOwners`、`ColorOs17SliderBinding`、对应单测、`com.android.settings` 的 `<queries>` 声明及 `ColorOs17ExamplePage`）移入仓库根目录独立模块 `COUI/`（Gradle 模块 `:coui`，新增 `ColorOs17RomPolicy` 替代对 `:liquidglass` 的内部依赖），并从 `android/sample/` 移除 `ColorOS 17` 入口，使 `android/` 下模块与 `COUI/` 完全解耦；Oplus 顶部渐进模糊（`ColorOs17ProgressiveBlur.kt`、`ColorOs17BlurPolicy.kt`、`ColorOs17BlurPolicyTest.kt`、`ProgressiveBlurContent.kt`）仍保留在 `:liquidglass` 中。
@@ -123,8 +125,11 @@
 # 单元测试与产物校验
 .\gradlew.bat :liquidglass:testDebugUnitTest :melox-tabbar:testDebugUnitTest :liquidglass-ios27:testDebugUnitTest :verifyDebugArtifacts --no-daemon --console=plain
 
-# 独立 COUI 系统组件模块单测与 Debug AAR 构建
-.\gradlew.bat :coui:testDebugUnitTest :coui:assembleDebug --no-daemon --console=plain
+# 独立 COUI 系统组件模块单测、Debug/Release AAR 与独立本地 Maven 发布（dev.liquidglass:coui-native）
+.\gradlew.bat :coui:testDebugUnitTest :coui:assembleDebug :coui:assembleRelease packageCouiLibrary --no-daemon --console=plain
+
+# 独立 COUI 演示应用 Debug / Release APK（COUI/sample/）
+.\gradlew.bat :coui-sample:assembleDebug :coui-sample:assembleRelease --no-daemon --console=plain
 ```
 
 ### 3. Flutter 端构建命令
@@ -152,6 +157,7 @@ flutter build apk --release --obfuscate --split-debug-info=build/app/outputs/sym
 | Android 示例 Release APK | `android/sample/build/outputs/apk/release/sample-release.apk` |
 | Android 本地 Maven 仓库 | `dist/maven/dev/liquidglass/{liquidglass-core,liquidglass-navigation,liquidglass-ui}/<version>/` |
 | Android 单模块 AAR | `android/{liquidglass,melox-tabbar,liquidglass-ios27}/build/outputs/aar/<module>-{debug,release}.aar` |
+| COUI 演示 Debug / Release APK | `COUI/sample/build/outputs/apk/{debug,release}/coui-sample-{debug,release}.apk` |
 | Flutter 示例 Debug APK | `flutter/liquidglass_ui/example/build/app/outputs/flutter-apk/app-debug.apk` |
 | Flutter 示例 Release APK | `flutter/liquidglass_ui/example/build/app/outputs/flutter-apk/app-release.apk` |
 | Flutter Release 调试符号 | `flutter/liquidglass_ui/example/build/app/outputs/symbols/` |

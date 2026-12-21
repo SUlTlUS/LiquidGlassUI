@@ -84,12 +84,12 @@ test('shader fix changes only the four radius lookup arguments', () => {
     assert.equal(source, original.replaceAll('radiusAt(coord, cornerRadii)', 'radiusAt(centeredCoord, cornerRadii)'));
 });
 
-test('highlight preserves original clipping, blur, width and blending with sensor shading', () => {
+test('highlight preserves original clipping, blur, width and blending with Kyant0 sensor shading', () => {
     const original = read(baseline + 'backdrop/highlight/HighlightModifier.kt');
     const current = read(active + 'backdrop/highlight/HighlightModifier.kt');
     const between = (text, from, to) => text.slice(text.indexOf(from), text.indexOf(to));
-    // Sensor subscription and shader selection are now intentional changes. Keep
-    // the actual outline recording, clipping and layer composition byte-identical.
+    // Sensor subscription and dynamic angle feeding into Kyant0 createShader are intentional.
+    // Keep the actual outline recording, clipping and layer composition byte-identical.
     assert.equal(between(current, '        drawContent()\n', '    override fun onAttach()'),
         between(original, '        drawContent()\n', '    override fun onAttach()'));
     assert.equal(between(current, '        paint.color =', '        val style = highlight.style'),

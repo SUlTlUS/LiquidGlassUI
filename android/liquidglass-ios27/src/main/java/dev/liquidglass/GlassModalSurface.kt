@@ -31,6 +31,55 @@ fun GlassModalSurface(
 ) {
     val density = LocalDensity.current
     val direction = LocalLayoutDirection.current
+    val useSketch = LocalSketchGlassBackdrop.current != null
+    var nativeRimFallback by remember(useSketch) { mutableStateOf(useSketch) }
+    val ios26Highlight = LocalGlassMenuHighlight.current == GlassMenuHighlight.Ios26
+    // In Sketch / solidColor paths, resolve geometry at draw time from live Canvas size
+    // so resizing sheets never suffer onSizeChanged secondary recompositions or 1-frame lag.
+    if (useSketch || solidColor != null) {
+        val alertStyle = GlassStyle.alert(dark)
+        val topCornerDp = remember(shape, density, direction) {
+            val probe = shape.createOutline(androidx.compose.ui.geometry.Size(400f * density.density, 400f * density.density), direction, density)
+            when (probe) {
+                is Outline.Rounded -> probe.roundRect.topLeftCornerRadius.x / density.density
+                is Outline.Rectangle -> 0f
+                is Outline.Generic -> 34f
+            }
+        }
+        val roundRectRadii: GlassCornerRadii? = null
+        Box(modifier) {
+            MenuCardShadow(shape, density.density, dark, 1f, Modifier.fillMaxSize())
+            val materialModifier = Modifier.fillMaxSize().then(
+                if (exportedBackdrop != null) Modifier.layerBackdrop(exportedBackdrop) else Modifier)
+            if (solidColor != null) {
+                // Opaque sheets export their fill only, without blur, refraction or a glass rim.
+                Box(materialModifier.background(solidColor.copy(alpha = 1f), shape))
+            } else {
+                Box(if (exportPaintedSurface) materialModifier else Modifier.fillMaxSize()) {
+                    GlassPane(
+                        Modifier.fillMaxSize(),
+                        style = alertStyle,
+                        cornerDp = topCornerDp,
+                        exportedBackdrop = if (exportPaintedSurface) null else exportedBackdrop,
+                        clipShape = shape,
+                        onFallbackChanged = { nativeRimFallback = it },
+                    )
+                    if (!ios26Highlight && (useSketch || nativeRimFallback)) {
+                        GlassMenuRim(
+                            modifier = Modifier.fillMaxSize(),
+                            platter = null,
+                            radius = topCornerDp * density.density,
+                            style = alertStyle,
+                            settled = 1f,
+                            roundRectRadii = roundRectRadii,
+                            shape = shape,
+                        )
+                    }
+                }
+            }
+        }
+        return
+    }
     var size by remember { mutableStateOf(IntSize.Zero) }
     val outline = remember(shape, size, density, direction) { shape.createOutline(size.toSize(), direction, density) }
     val path = remember(outline) {
@@ -61,36 +110,28 @@ fun GlassModalSurface(
             is Outline.Generic -> null
         }
     }
-    val useSketch = LocalSketchGlassBackdrop.current != null
-    var nativeRimFallback by remember(useSketch) { mutableStateOf(useSketch) }
-    val ios26Highlight = LocalGlassMenuHighlight.current == GlassMenuHighlight.Ios26
     Box(modifier.onSizeChanged { size = it }) {
         if (size.width > 0 && size.height > 0) {
             MenuCardShadow(path, density.density, dark, 1f, Modifier.fillMaxSize())
             val materialModifier = Modifier.fillMaxSize().then(
                 if (exportedBackdrop != null) Modifier.layerBackdrop(exportedBackdrop) else Modifier)
-            if (solidColor != null) {
-                // Opaque sheets export their fill only, without blur, refraction or a glass rim.
-                Box(materialModifier.background(solidColor.copy(alpha = 1f), shape))
-            } else {
-                val alertStyle = GlassStyle.alert(dark)
-                val bounds = Rect(Offset.Zero, size.toSize())
-                Box(if (exportPaintedSurface) materialModifier else Modifier.fillMaxSize()) {
-                    GlassPane(Modifier.fillMaxSize(), style = alertStyle,
-                        exportedBackdrop = if (exportPaintedSurface) null else exportedBackdrop,
-                        outline = GlassOutlineRect(bounds, radius, path),
-                        onFallbackChanged = { nativeRimFallback = it })
-                    if (!ios26Highlight && (useSketch || nativeRimFallback)) {
-                        GlassMenuRim(
-                            modifier = Modifier.fillMaxSize(),
-                            platter = bounds,
-                            radius = radius,
-                            style = alertStyle,
-                            settled = 1f,
-                            outlinePath = path,
-                            roundRectRadii = roundRectRadii,
-                        )
-                    }
+            val alertStyle = GlassStyle.alert(dark)
+            val bounds = Rect(Offset.Zero, size.toSize())
+            Box(if (exportPaintedSurface) materialModifier else Modifier.fillMaxSize()) {
+                GlassPane(Modifier.fillMaxSize(), style = alertStyle,
+                    exportedBackdrop = if (exportPaintedSurface) null else exportedBackdrop,
+                    outline = GlassOutlineRect(bounds, radius, path),
+                    onFallbackChanged = { nativeRimFallback = it })
+                if (!ios26Highlight && (useSketch || nativeRimFallback)) {
+                    GlassMenuRim(
+                        modifier = Modifier.fillMaxSize(),
+                        platter = bounds,
+                        radius = radius,
+                        style = alertStyle,
+                        settled = 1f,
+                        outlinePath = path,
+                        roundRectRadii = roundRectRadii,
+                    )
                 }
             }
         }

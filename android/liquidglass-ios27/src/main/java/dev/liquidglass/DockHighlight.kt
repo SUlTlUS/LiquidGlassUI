@@ -14,6 +14,25 @@ internal class DockAppearance(
     val layer: GraphicsLayerScope.(LiquidBottomTabsSurface, Float) -> Unit,
 )
 
+internal fun dockHighlightStyle(
+    surface: LiquidBottomTabsSurface,
+    tone: Float,
+    dark: Boolean,
+    progress: Float,
+): GlassStyle? {
+    // The indicator samples Content through CombinedBackdrop. Lighting that
+    // full-width reference imports its top/bottom rim into the selected pill.
+    if (surface == LiquidBottomTabsSurface.Content) return null
+    val base = if (surface == LiquidBottomTabsSurface.Indicator) {
+        GlassStyle.interpolate(GlassStyle.lens(false), GlassStyle.lens(true), tone)
+    } else {
+        GlassStyle.interpolate(GlassStyle.pill(false), GlassStyle.pill(true), tone)
+    }
+    val materialized = base.materialize(progress)
+    // Theme-specific bright-band width; automatic backdrop tone does not select it.
+    return if (dark) materialized.copy(rimWidth = materialized.rimWidth * .7f) else materialized
+}
+
 /** Reuse 27 lighting with host-owned regular/split-search dock layouts. */
 @RequiresApi(33)
 @Composable
@@ -27,21 +46,14 @@ internal fun rememberDockAppearance(dark: Boolean, tone: () -> Float = { if (dar
     val dockShape = remember { FlClashDockShape() }
     val layer = remember(lights, density, dark, tone) {
         val block: GraphicsLayerScope.(LiquidBottomTabsSurface, Float) -> Unit = surface@ { surface, progress ->
-            // The indicator samples Content through CombinedBackdrop. Lighting that
-            // full-width reference imports its top/bottom rim into the selected pill.
-            if (surface == LiquidBottomTabsSurface.Content) {
+            val style = dockHighlightStyle(surface, tone(), dark, progress)
+            if (style == null) {
                 renderEffect = null
                 return@surface
             }
             val i = surface.ordinal
-            val style = if (surface == LiquidBottomTabsSurface.Indicator) {
-                val lens = GlassStyle.interpolate(GlassStyle.lens(false), GlassStyle.lens(true), tone())
-                // materialize scales hairline but leaves hairlineSide at its base value.
-                lens.materialize(progress).copy(hairlineSide = lens.hairlineSide * progress.coerceIn(0f, 1f))
-            } else GlassStyle.interpolate(GlassStyle.pill(false), GlassStyle.pill(true), tone())
             renderEffect = lights[i].effect(ControlHighlightInput(
-                // Theme-specific bright-band width; automatic backdrop tone does not select it.
-                if (dark) style.copy(rimWidth = style.rimWidth * .7f) else style,
+                style,
                 size.minDimension / density.density / 2f, emptyList(), emptyList(),
                 // Original dock uses LiquidGlassCorners, never an outlined radial profile.
                 null, null, null, Offset.Unspecified, 0f, null, 0f, density.density,

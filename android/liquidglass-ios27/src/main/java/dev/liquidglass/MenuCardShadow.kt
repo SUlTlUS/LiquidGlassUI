@@ -7,6 +7,9 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.asAndroidPath
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 
@@ -86,6 +89,56 @@ internal fun MenuCardShadow(
                 native.restoreToCount(save)
             } else {
                 native.drawPath(path, shadowPaint.paint)
+            }
+        }
+    }
+}
+
+/**
+ * Draw-time shape overload for resizing modals/sheets: avoids `onSizeChanged`
+ * recomposition and uses Skia's hardware-accelerated `drawRoundRect` shadow
+ * fast path for rounded rectangles instead of a full-bounds `Path` blur mask.
+ */
+@Composable
+internal fun MenuCardShadow(
+    shape: Shape,
+    density: Float,
+    dark: Boolean,
+    strength: Float,
+    modifier: Modifier = Modifier,
+) {
+    val shadowPaint = remember { MenuShadowPaintState() }
+    val scratchRect = remember { RectF() }
+    val scratchPath = remember { Path() }
+    Canvas(modifier) {
+        if (size.width <= 0f || size.height <= 0f) return@Canvas
+        val shade = (.118f * (if (dark) 1.5f else 1f) * strength)
+            .coerceIn(0f, 1f)
+        if (shade <= 0f) return@Canvas
+        shadowPaint.configure(
+            density, android.graphics.Color.argb((255f * shade).toInt(), 0, 0, 0),
+        )
+        val outline = shape.createOutline(size, layoutDirection, this)
+        drawIntoCanvas {
+            val native = it.nativeCanvas
+            when (outline) {
+                is Outline.Rounded -> {
+                    val rr = outline.roundRect
+                    scratchRect.set(rr.left, rr.top, rr.right, rr.bottom)
+                    val rx = rr.topLeftCornerRadius.x
+                    val ry = rr.topLeftCornerRadius.y
+                    native.drawRoundRect(scratchRect, rx, ry, shadowPaint.paint)
+                }
+                is Outline.Rectangle -> {
+                    val r = outline.rect
+                    scratchRect.set(r.left, r.top, r.right, r.bottom)
+                    native.drawRect(scratchRect, shadowPaint.paint)
+                }
+                is Outline.Generic -> {
+                    scratchPath.rewind()
+                    scratchPath.addPath(outline.path.asAndroidPath())
+                    native.drawPath(scratchPath, shadowPaint.paint)
+                }
             }
         }
     }

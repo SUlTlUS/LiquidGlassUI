@@ -1,5 +1,6 @@
 package dev.liquidglass.rendering
 
+import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.sqrt
@@ -54,6 +55,11 @@ internal class GyroscopeHighlightMath {
         val s = sin(radians).toFloat()
         val length = sqrt(1f + .05f * .05f)
         return floatArrayOf((c * dx - s * dy) / length, (s * dx + c * dy) / length, -.05f / length)
+    }
+
+    fun angleDegrees(rotation: Int, baseAngleDegrees: Float): Float {
+        val light = light(rotation, baseAngleDegrees + 90f)
+        return Math.toDegrees(atan2(light[1].toDouble(), light[0].toDouble())).toFloat()
     }
 
     private fun direction(x: Float, y: Float): Pair<Float, Float> {
