@@ -1,0 +1,96 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag name (e.g. v3.0.0; defaults to ref name)'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build & Publish Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run Node spec and extraction checks
+        run: |
+          node tools/verify/verify-extraction.mjs
+          node tools/verify/verify-liquidglass-spec.mjs
+          node tools/generate/generate-ios27-tokens.mjs --check
+          node --test tools/ios27/native-examples.test.mjs
+
+      - name: Clean previous dist/maven and run tests, Release APK, and Maven packaging
+        run: |
+          chmod +x gradlew
+          rm -rf dist/maven
+          ./gradlew \
+            :liquidglass:testDebugUnitTest \
+            :melox-tabbar:testDebugUnitTest \
+            :liquidglass-ios27:testDebugUnitTest \
+            :sample:assembleRelease \
+            packageLibrary \
+            --no-daemon --console=plain
+
+      - name: Package release assets
+        id: package
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          TAG="${INPUT_TAG:-${GITHUB_REF_NAME}}"
+          VERSION="${TAG#v}"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
+          mkdir -p release-assets
+          cp android/sample/build/outputs/apk/release/sample-release.apk \
+            "release-assets/LiquidGlassSketch-${VERSION}-release.apk"
+
+          (cd dist && zip -r "../release-assets/LiquidGlassUI-${VERSION}-maven.zip" maven)
+
+          (cd release-assets && sha256sum \
+            "LiquidGlassSketch-${VERSION}-release.apk" \
+            "LiquidGlassUI-${VERSION}-maven.zip" > SHA256SUMS.txt)
+
+          ls -lh release-assets
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.package.outputs.tag }}
+          name: LiquidGlass UI ${{ steps.package.outputs.tag }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            release-assets/LiquidGlassSketch-${{ steps.package.outputs.version }}-release.apk
+            release-assets/LiquidGlassUI-${{ steps.package.outputs.version }}-maven.zip
+            release-assets/SHA256SUMS.txt
