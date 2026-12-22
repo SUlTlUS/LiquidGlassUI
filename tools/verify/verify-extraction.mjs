@@ -18,7 +18,7 @@ const activeFiles = baselineRoots
     .flatMap(dir => walk(path.join(active, dir), dir))
     .sort();
 if (files.length !== 48) throw new Error('Expected the frozen 48-file source baseline');
-const sha = file => createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+const sha = file => createHash('sha256').update(fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n'), 'utf8').digest('hex');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'docs/audits/liquid-glass-merged-files.json'), 'utf8'));
 const reviewed = new Map(manifest.files.map(entry => [entry.path, entry]));
 const expectedActive = files

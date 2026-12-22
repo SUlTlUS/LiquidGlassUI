@@ -4822,19 +4822,19 @@
     {
       "path": "backdrop/Backdrop.kt",
       "reason": "User-authorized package rename from com.zeaze.tianyinwallpaper to dev.liquidglass.",
-      "baseline": "656dee9b6ef7c3b0b83f8a47ea3534e060d2146b6e130d3644cc8595a8bc7aea",
-      "merged": "7062ee1838315bf4797162a4f3f83ef6e332b1be2ff2e826e57591094f6e2acb"
+      "baseline": "d9f716a55845efa35341f55b0e75373434a4930d10175f11e56fce83411b2e4e",
+      "merged": "8b6f175369fe97cf1aad3218ffbae4d0a19451c5e3731f9fa9bd5d9d24f66400"
     },
     {
       "path": "backdrop/BackdropEffectScope.kt",
       "reason": "User-authorized package rename from com.zeaze.tianyinwallpaper to dev.liquidglass.",
-      "baseline": "c76b1e67cdb4a9059d27da4830d954274d6c9a389e7d5be25c35949d0a9d37f9",
-      "merged": "639581fdf5ef6b92427e60e875fac90f486cd8e4b969b01cf1a3bc1377a88161"
+      "baseline": "5876ae6f3a67b4f66c0c423cf42bb5798b5a9701ebfe6b2fc29cf44d0da76b9f",
+      "merged": "4fc5ee4a861a5ae61326f021b654f9ca34d39380e307926a91cf41320043101d"
     },
     {
       "path": "backdrop/DrawBackdropModifier.kt",
-      "baseline": "95e80b24af447e24afd736a2d92b650514ff3f4973f9e0389c2faa5e62388462",
-      "merged": "cec81e9980b76d692cebdb428972d964fbfc432901b46541d57d8c95f05c7c9e",
+      "baseline": "2f1d48fce46d7b23e5360a8bcf4541f4598444229e50b2e4897e97b23718cf89",
+      "merged": "6461058b6c0f60d0f403cbe77554f8dec18aadd29c492600d28182bd8d82b1dd",
       "beforeDockEdgeChange": "9acc0d8e8bcf7729c5018aebb635c19a56385b092a4a818444ea94b49c7134e9",
       "reason": "Deep cleanup: shared button math, shared damped motion and press highlight, unreachable pre-33 branches and unused sample functions removed",
       "buttonContourDecoupleReview": "docs/button-contour-decouple-changes.json",
@@ -4844,100 +4844,100 @@
     {
       "path": "backdrop/InverseLayerScope.kt",
       "reason": "User-authorized package rename from com.zeaze.tianyinwallpaper to dev.liquidglass.",
-      "baseline": "f06c4328151c0b64c66d9ce76cb6af9a4a44c3216f56d77438f8399299f42379",
-      "merged": "2f77a3f5117fa94ee703f288e2c3211c01cf7e5319f5762b5743de33af85acf3"
+      "baseline": "7b85b18c510b7858bd6b37d358d6b61173f3d443bbd54dbc319d2e5e5b9359e6",
+      "merged": "f61f7fcba6acc562b1ba500be187c765fc9a5ecc75e4d6ca3132156566d89a33"
     },
     {
       "path": "backdrop/LayerRecorder.kt",
       "reason": "User-authorized package rename from com.zeaze.tianyinwallpaper to dev.liquidglass.",
-      "baseline": "203f7d4d8a76d8df59f4ff1f673ce244d51f6b6f5a520e1c1ae1f823f0225d7d",
-      "merged": "49fad25f098e6fe97ce04ff64819afd7a484870daac00d4602026d13eac24c90"
+      "baseline": "8d7961c72150d3e18d0c1426d00e76a8e0f4be431ce5d273cf24fede8b8993c0",
+      "merged": "77b8427bfb95da6c4e601a72a63f3dca31882dc21ef79235c3dbedb602007272"
     },
     {
       "path": "backdrop/Outline.kt",
       "reason": "User-authorized package rename from com.zeaze.tianyinwallpaper to dev.liquidglass.",
-      "baseline": "97f3ffb80a0565ea6e1c55da401eaf23bd41f81e6853efdb43f1e494c0c71aba",
-      "merged": "baa81f3b72efa3d5402d709e5db48115deb145deb43f8946f2fba792f117e27b"
+      "baseline": "6ec57a2e0cd0216c6813e7837206ea54a8439260cfbea38c14e700c7ce59a216",
+      "merged": "bfacee1b12db9bc50638bd33bbc14ec7cb115914fc36d2b40fc7c209058ea96e"
     },
     {
       "path": "backdrop/RuntimeShaderCache.kt",
       "reason": "User-authorized package rename from com.zeaze.tianyinwallpaper to dev.liquidglass.",
-      "baseline": "aa2880d3f6520ad5f565fc8fc7d5f6f47202bc9dd4cd83d3f57f266319681a78",
-      "merged": "9fcf2fdc6d304cb3f2412e3930c3d7784480fe4246760f61e26a646288495759"
+      "baseline": "200701d774a12ebfd120d854c7f06e3a9c14ee312ff3b6b98c4fb1672f80eadb",
+      "merged": "38fb20130368031941655d25004c9b623714487c6d1cd80ad98b7b4e0653d8c9"
     },
     {
       "path": "backdrop/Shaders.kt",
       "kind": "user-authorized-local-change",
       "reason": "User approved fixing shared modal corner artifacts: select the correct quadrant using centeredCoord in both refraction and both highlight shaders instead of uncentered positive coordinates",
-      "baseline": "b6dc5d07a1a2d52c3b444e5f68f37e9330f6f3ddbc25b5aff43cbcd377fe1ae7",
+      "baseline": "019ff72038785dde0621f0fd05c7cf7bc7889a174026cad45400a3ce4483d075",
       "beforeThisChange": "b6dc5d07a1a2d52c3b444e5f68f37e9330f6f3ddbc25b5aff43cbcd377fe1ae7",
-      "merged": "28cadd558eb4c480d443f2dccce7f4585153a2d057464cefab516e05f2c05542",
+      "merged": "ecec8b49fd5943faceb58e20b8bcebf7a7d5df1f4a488249fe2bd458871baec8",
       "notes": "Only four radiusAt arguments changed; preserved original extraction and all material parameters. See docs/glass-panel-corners.md."
     },
     {
       "path": "backdrop/ShapeProvider.kt",
       "reason": "User-authorized package rename from com.zeaze.tianyinwallpaper to dev.liquidglass.",
-      "baseline": "01d4bd9c8c1d06ad7c079e9e98ab2044d19fdfdaf18c02b91f5d2679db0c013e",
-      "merged": "b26f0f970f7a652ea45a06539fc9ca14f3adc57e827594441e2d69fcb60812bc"
+      "baseline": "3d9dccdfb69da0634226e7fd270023e7a0dcbf26e0f22b50d34fb8904b645c5c",
+      "merged": "44f562e2a986c1b10a9d339ffd8468941354f171abdbd0e2fdb2465f7bdb8bc1"
     },
     {
       "path": "backdrop/backdrops/Backdrop.kt",
       "reason": "User-authorized package rename from com.zeaze.tianyinwallpaper to dev.liquidglass.",
-      "baseline": "26bb2f884461545caf4b76a445d8d11ed10b8c64aaaad529615614fc25e506b8",
-      "merged": "2ce09cfdec0ec0e158e367a4ed2deaa38671790e65efce2f993ef747c630e4dc"
+      "baseline": "9f88039baabf61d6776cd1d734bb0efc0f4a2bd8dfe72f7e7edd3f3f500502f0",
+      "merged": "d0b569bef865dd63b7fb9b9cbe467dd7ca7cf2a478e8b36ad53dadeea2a11af1"
     },
     {
       "path": "backdrop/backdrops/CanvasBackdrop.kt",
       "reason": "User-authorized package rename from com.zeaze.tianyinwallpaper to dev.liquidglass.",
-      "baseline": "2d771f9afc2ab4c124b3286853749423008e82e204db6ee89e252352ea72d20f",
-      "merged": "fad67be99a9b276ea86aa86b842862d4303931fcd456bd9406cf70c1ae656ccc"
+      "baseline": "332eed3eca460094408322fd16c17375cc5b0eca596dd6f108be29b8dc6c30b7",
+      "merged": "4f8e467fb0d0b39aba2abbee03e806f838c51646ef22157aba3c24a9aa4bb2d5"
     },
     {
       "path": "backdrop/backdrops/CombinedBackdrop.kt",
       "reason": "User-authorized package rename from com.zeaze.tianyinwallpaper to dev.liquidglass.",
-      "baseline": "07b79cfeb8832d484644f1ebccb16807dc5ac1d5361a53d24b775373f5db60de",
-      "merged": "e753d990fb48365420808dd6dbc4617aec46603e0086d9a707a728140a9881eb"
+      "baseline": "db65282378136563421225e264618178199838140b83e7fb5ee0ae9ac3aed902",
+      "merged": "5cf88a7281474b3e7564d2ae6a65fd32f51f7277ac405f159935fd999dbd274a"
     },
     {
       "path": "backdrop/backdrops/EmptyBackdrop.kt",
       "reason": "User-authorized package rename from com.zeaze.tianyinwallpaper to dev.liquidglass.",
-      "baseline": "cff50ece42018665124f0438be37123e6f865acedb51348871fecd2b6d59340f",
-      "merged": "6c27ad7436738576bbf30bf08ece8c4ac1fdc2e727538e0640aac96f61924610"
+      "baseline": "b520cbd204a3043327baffb7e14b0b760ce9edac9b7bedde7c8a04a06a27d6c0",
+      "merged": "e245bbccd798970909f4cf0c718fb3b819b352ce272322fa61c21ff35edf20c2"
     },
     {
       "path": "backdrop/backdrops/LayerBackdrop.kt",
       "reason": "User-authorized package rename from com.zeaze.tianyinwallpaper to dev.liquidglass.",
-      "baseline": "6e158d606a3b52f9b07fad3dc2cf3090ae3c50df8058ff2e17f6f5d59847f363",
-      "merged": "a59658696072af2810f9f572a03924e940514b323f49cf540612a2324ff545a3"
+      "baseline": "8668982f3cf232788fb8a46c6400b608cb8308be3729f1f3490b4cf8dc21862d",
+      "merged": "de5ecce8840b0e0edf0d539a4ea6b1c644fe1f63a3e39cb47b6d3d1f0557ee9a"
     },
     {
       "path": "backdrop/backdrops/LayerBackdropModifier.kt",
-      "baseline": "19a2465ada3c84cfafb40cd34feb2cdacf8e787b1e40a71af469b059eade0670",
-      "merged": "d576d8fef6e79e20b996272c9c23fefd3ff83c58792e032e312f2c0139a8124d"
+      "baseline": "31ea4651cfdee3e65406e221a3f9768e63454669886f08640257eb3214ca387b",
+      "merged": "ad515a5d361ae17b8e2c837d3d610aad1f6ba190880e52b953b980d54b70775b"
     },
     {
       "path": "backdrop/effects/Blur.kt",
-      "baseline": "40fab8510c55c893dd12b7969f1232ebf2f8d4d5e7ef17ec6fd44009e996327b",
+      "baseline": "3a6b6fe63749e987895e5904886ddeaabb7b2b81ab0fe2a007b2721d826ce47c",
       "kind": "user-authorized-local-change",
-      "merged": "fce949cd665c1da007f7cde1d44f56a4a651a9a295e8b30719a9abafcee6ecc9",
+      "merged": "171ff53013d42e5c317e28624cd8996a91ab2c18c372df0a49fbf9fafe04c775",
       "reason": "Deep cleanup: shared button math, shared damped motion and press highlight, unreachable pre-33 branches and unused sample functions removed",
       "notes": "docs/deep-cleanup-changes.json",
       "beforeDeepCleanupSha256": "40fab8510c55c893dd12b7969f1232ebf2f8d4d5e7ef17ec6fd44009e996327b"
     },
     {
       "path": "backdrop/effects/ColorFilter.kt",
-      "baseline": "1df7f6b99785d1a19445063e865e7cad22e535c63fb5b5f1c61521923e6a3814",
+      "baseline": "0836235941d22151286043057baf07fdecadd6db6b775803c326e2c9cd68520e",
       "kind": "user-authorized-local-change",
-      "merged": "e76607bd2120d3e68dc763adc47be64a17bd9a576b2a0b2f86706300200800b5",
+      "merged": "7d596203e32691963d2e2bd45290e3e5a049883b15124a329184529f4d284c2a",
       "reason": "Deep cleanup: shared button math, shared damped motion and press highlight, unreachable pre-33 branches and unused sample functions removed",
       "notes": "docs/deep-cleanup-changes.json",
       "beforeDeepCleanupSha256": "1df7f6b99785d1a19445063e865e7cad22e535c63fb5b5f1c61521923e6a3814"
     },
     {
       "path": "backdrop/effects/Lens.kt",
-      "baseline": "af025cf7dc6a28c08d8fcad452213ad717cee5f7d4e30c00f9bf3b7d65b4b198",
+      "baseline": "77bc924a09e3668dbd9a80809e2277d9594a0892b0f1a2c32783b3e5f75c0aa4",
       "kind": "user-authorized-local-change",
-      "merged": "7ce6f74df365e937ecc0f44a7780857496b32aeeef874d2825e712c0c61b3030",
+      "merged": "500da452b90d3bf1038c4c4802329378b74a5e2c298092d582b9b37ce709da57",
       "reason": "Deep cleanup: shared button math, shared damped motion and press highlight, unreachable pre-33 branches and unused sample functions removed",
       "notes": "docs/deep-cleanup-changes.json",
       "beforeDeepCleanupSha256": "af025cf7dc6a28c08d8fcad452213ad717cee5f7d4e30c00f9bf3b7d65b4b198"
@@ -4954,16 +4954,16 @@
     {
       "path": "backdrop/highlight/Highlight.kt",
       "reason": "User-authorized package rename from com.zeaze.tianyinwallpaper to dev.liquidglass.",
-      "baseline": "f0aa1e6ac75ec68074fc875161aa39b1f5cddaca366cc16f39541206452ceeef",
-      "merged": "a379ce7ae1d0e7c3e51388014a751062a5a5b3c6c0fb3ad961696e4e1ac1918a"
+      "baseline": "7d75ce2a8c70fe2eb3125588802595e413f8eaa0b0e2ae5f3404bae848dc1950",
+      "merged": "e16f9a1e5706c99a384ae1c90914cb63961a964d52b580ac58da1cbe92cf406f"
     },
     {
       "path": "backdrop/highlight/HighlightModifier.kt",
       "kind": "user-authorized-local-change",
       "reason": "Keep gyroscope tilt tracking for iOS 26 highlights, driving original Kyant0 DefaultHighlightShaderString angle instead of LiquidTab GyroscopeHighlightShader, preserving shapeProvider.innerShape.",
-      "baseline": "e8d264cb67aed09de06161271be13cde550c0be9b4d829a86b8f98c33bcf6d2e",
+      "baseline": "1cc41e6ea6856d1c4b75997de9ba28a3c2851a023cf2d814706e4d3c57d6bf8b",
       "beforeThisChange": "1f50adab5240ef6e6371189c49c07bfd5ad8916618d4397a62db1afb236034ea",
-      "merged": "cf4cb1c76cd77db2a2e4e6098f403c5ed9928b4a17689680a11c9f8df34d60e8",
+      "merged": "7e99addcf9cf700288b11478b14baa7a47043201cc9359b40c53613f1a21a5cc",
       "notes": "docs/deep-cleanup-changes.json",
       "previousMerged": "65e6758ea46fd405eb196a5af2347a863dad51f988990ee6765623736472dc53",
       "beforeDeepCleanupSha256": "5dc16a8ad96a27a8be0691a3ae23a941a3f7e5fbc906f611f93deb91b4872f80",
@@ -4978,15 +4978,15 @@
     },
     {
       "reason": "User-authorized cleanup: remove deprecated HighlightStyle.Default(intensity) compatibility constructor while keeping tilt support.",
-      "baseline": "f1c30720dd148b7e9331752d5d11e39c04572d1d538f1672aa9c5a52f890893d",
-      "merged": "05b33dbbdc3badfe248339eda2b67c66c2ee137da7c8a1a61a3a53e78c436906",
+      "baseline": "9a74e4a7019476951eac340314bb64c7557e7a14a6fa54ce6208968e50bf1846",
+      "merged": "39d079a531cc5f0d8f22c837d05389aa25dfa854d3d91864973c82957b0d07bf",
       "path": "backdrop/highlight/HighlightStyle.kt"
     },
     {
       "path": "backdrop/highlight/RenderEffect.kt",
-      "baseline": "5cd0f9a31e764ba6de1fe1644c502fe776a540806d6b01fc06b7360a8d13d909",
+      "baseline": "3976298107933c6d7de6609ea748103eae080064b4006472bda6f1dbbe3feb29",
       "kind": "user-authorized-local-change",
-      "merged": "ec6c6868896c0e36e98c8da1be7203f11b503b11f917e6afb69179dc1d6c7d66",
+      "merged": "9cb5764d600170a81421080971a36458d33cf1f00613a03f1413fc787119d0b2",
       "reason": "Deep cleanup: shared button math, shared damped motion and press highlight, unreachable pre-33 branches and unused sample functions removed",
       "notes": "docs/deep-cleanup-changes.json",
       "beforeDeepCleanupSha256": "5cd0f9a31e764ba6de1fe1644c502fe776a540806d6b01fc06b7360a8d13d909"
@@ -4994,14 +4994,14 @@
     {
       "path": "backdrop/shadow/InnerShadow.kt",
       "reason": "User-authorized package rename from com.zeaze.tianyinwallpaper to dev.liquidglass.",
-      "baseline": "67980d4f949bb0e7879867a84784229fdb0eb400949ad206fd4ee8b86e92b3af",
-      "merged": "74b7c3186e0602d000fd2db09e77d21d683b25accd9cdad01c6e4798e6c2631a"
+      "baseline": "7b796f967190d881c4f8fb35483fd39caee35bf53ed65022c87f2bc8fe5263dd",
+      "merged": "53c5e3e06ea738ff6494ac96d3e52ead03bec6c2beeb57faf68ec8f0d22725b0"
     },
     {
       "path": "backdrop/shadow/InnerShadowModifier.kt",
-      "baseline": "e3b8905efea8bcdc2ed91d004f4dbdc02eb1a14c39b71cdcfaefeac503115190",
+      "baseline": "5a8894ea9fc72703f656c05ffd0a21f404d358fcc7fae5d34fff09ff41d6d69b",
       "kind": "user-authorized-local-change",
-      "merged": "2cf0517c2fc3cd82795bf4e7548b6fbeda7064840560ae5e2b068e49895fea03",
+      "merged": "d42c409cdd7e5d56265d9b4fc782e4829c4c36f2b95f0f26a97aec9650985e63",
       "reason": "Deep cleanup: shared button math, shared damped motion and press highlight, unreachable pre-33 branches and unused sample functions removed",
       "notes": "docs/deep-cleanup-changes.json",
       "beforeDeepCleanupSha256": "e3b8905efea8bcdc2ed91d004f4dbdc02eb1a14c39b71cdcfaefeac503115190"
@@ -5009,27 +5009,27 @@
     {
       "path": "backdrop/shadow/Shadow.kt",
       "reason": "User-authorized package rename from com.zeaze.tianyinwallpaper to dev.liquidglass.",
-      "baseline": "9a5ad1461d6f99b86d9c72dc76dc892e900ed0dfbf7a170acf8e180c8422ba54",
-      "merged": "108be3c39348c20688bf6dc841e216862b2ee3d126feaa17c7800406e5e92545"
+      "baseline": "a8d2123670237e8759f63f4c4076b1eb49888cd3aef30e299064ca55bf8655e7",
+      "merged": "c03e4830a70c2aba7c092ac27fdf7abc2f14b885961999a7ce83ec9844c5f204"
     },
     {
       "path": "backdrop/shadow/ShadowModifier.kt",
       "reason": "User-authorized package rename from com.zeaze.tianyinwallpaper to dev.liquidglass.",
-      "baseline": "f58dfd96cb39ef6556b6e28e1dc74e68a10ae6c7b1189b4da40af2ab02f0c8e6",
-      "merged": "59c77cb16bb4f2bdac7746bfc307e2f6e75271ad2ad2cf2487ea34034a2a09c4"
+      "baseline": "b537ce927c0a365cd1b2f63bee1994b2f7183fd7b8476bde93792aad9c17528f",
+      "merged": "2f6a78c0b40e0fffa1d855ca09521d23db340f4ab6293e994b8d7999c1b5c3d0"
     },
     {
       "path": "catalog/components/LiquidBottomTab.kt",
       "reason": "User-authorized package rename from com.zeaze.tianyinwallpaper to dev.liquidglass.",
-      "baseline": "f7d29033dbf7714bf7a60e6b3a0f7cfbcf51705d9f52c25a687a06589a73cf89",
-      "merged": "8ba4957a0e19e78a5bf2bf1d40fa6c95c746b9709561dc8872cd30f7b60eb13b"
+      "baseline": "9a374f5b59251cb07858d4f9030bdab6655eee53fcc5af3f3848dcf20eefb0de",
+      "merged": "e87127b7b06c09c589fba9f352480d969848d76fc5e96f956d6eb59285ed864d"
     },
     {
       "path": "catalog/components/LiquidBottomTabs.kt",
       "kind": "user-authorized-local-change",
       "reason": "Remove unused legacy tab renderers/styles/split wrappers; forward old 27 dock API to unified renderer; active renderer and effects unchanged",
-      "baseline": "1756ff3de4c3385aaa2d883be08b754c04dacfa2895f97bfc7ff3e6c70aa8c1d",
-      "merged": "ccdfb4994e68560ee500a79518ce517228c3da753642a4322b5a67d3b74d4447",
+      "baseline": "d2cbfb2e402a8b701403d32ea1e985baedf40765d23e1fc04ca540bd2609d18a",
+      "merged": "4327aa93c6008199aef900ecf153b21c390bd356dad7af80daaf551342efed06",
       "beforeDockPopupChange": "4c9c1530db1488c54f437888665a3c68dfbf88af0b6b25bd755e03a2c52681cb",
       "beforeDockEdgeChange": "d95428312022488d4132fcfffbc3d5bd7de014781e7a3ff1e4c0ccdd379bd079",
       "beforeOriginalDockShape": "ffe0e1126bbb531fbb59081abe3011d129e38aabaee51808e7aa6f9cfc6e3156",
@@ -5038,9 +5038,9 @@
     },
     {
       "path": "catalog/components/LiquidButton.kt",
-      "baseline": "01705f9080a67ac36727ce858c9c1b8406aeba44b368f8629da52d904200b826",
+      "baseline": "37915815c7ddfdff3a4d298f26377478ec2e9e9c6d7f71e264a4da471ea63b62",
       "kind": "user-authorized-local-change",
-      "merged": "a61714d1a0ac354c4d1d44cb740464dac26863ca8f3618b00c5a64432ae490a6",
+      "merged": "199fa90b071bbe9a9fc276b9f81d9d55f88407f1a98edb6e850fff7d16cb435a",
       "beforeLibraryApiSha256": "01705f9080a67ac36727ce858c9c1b8406aeba44b368f8629da52d904200b826",
       "reason": "Component library 2.0: canonical API, no compatibility aliases, one tab bar renderer, audited obsolete-code removal",
       "notes": "docs/component-library-changes.json",
@@ -5051,9 +5051,9 @@
       "path": "catalog/components/LiquidButtonCore.kt",
       "kind": "user-authorized-local-change",
       "reason": "Deep cleanup: shared button math, shared damped motion and press highlight, unreachable pre-33 branches and unused sample functions removed",
-      "baseline": "85c716d3f55e3d7f9d8d1202f08bca6cdb662a081275c1a97f8cc8cea8845cdf",
+      "baseline": "b24823b266cdb1372e5bee0f88f5a11ed8296febff589e2946451a221d60b1ca",
       "beforeThisChange": "c81575558db1887a6bf8c518c3f7475bd4b628722f8e85772fbd562c143aaac8",
-      "merged": "233ee78873fbeb3e26de6ea9820a6f4e5bf2bb28f891d1e7b889afa5a93f2508",
+      "merged": "8f2b0a127465001e20318d4588c488a6d8343fdec003e2487de5894ba9112b03",
       "notes": "docs/deep-cleanup-changes.json",
       "beforeLibraryApiSha256": "27486da15f44f5f41d632d6e498c6c6fa9ad9abc1c86db711d296be7f67da89a",
       "effectSwitchReview": "docs/effect-switch-changes.json",
@@ -5076,30 +5076,30 @@
     {
       "path": "catalog/components/LiquidGlassStyles.kt",
       "kind": "user-authorized-local-change",
-      "baseline": "d81faf4e324f69e280653c6796e3c5f3daa76c85d33c4c0f193f3cd90448e195",
+      "baseline": "a39ded5b5dd7718e66ae584931693999ab85476312ba5ebb1e9d1c4924cf9663",
       "beforeThisChange": "d89deea8c12f17a76f715054d4797ad22e54d34f7d865e619a96049caa4e2349",
-      "merged": "d34873dafe3d662a9833ec0e1e6e14cd7f995e31ef78b3619b4a881f28ca63db",
+      "merged": "ffbb72bc6c71d9e627ae1313cd7b7b746fdab8abf2d0b1796bf11968df9eb0c7",
       "reason": "Remove unused legacy tab renderers/styles/split wrappers; forward old 27 dock API to unified renderer; active renderer and effects unchanged",
       "notes": "Original source baseline preserved; only unused navigation code removed, shared types and other control styles retained."
     },
     {
       "path": "catalog/components/LiquidSegmentedSelector.kt",
       "reason": "User-authorized package rename from com.zeaze.tianyinwallpaper to dev.liquidglass.",
-      "baseline": "a3351085da7db0336f4b8b7b0d031fd8532eb92adac438fd9e9bf79645b0d2d8",
-      "merged": "29fa57e395b207775fed9ba2586fdd7b2a518db0340d6d54bfa8e2546e6836d8"
+      "baseline": "43f94d0c6ffc7db2106b50e35d022fbf49ba455e3d822585bce081796563f409",
+      "merged": "b9b21aa8e4f1d6bf3a9c41ff8024bac2b59cbb86142e02297c77ef947f64c973"
     },
     {
       "path": "catalog/components/LiquidSlider.kt",
       "kind": "user-authorized-local-change",
       "reason": "1.0.11 endpoint bounds plus 1.0.10 idle dual shadow; pressed optical effects preserved",
-      "baseline": "48d9fa68dd97db17e7fb0aaae76b88078f97ec48c3a927778bff10de2dcfbff9",
-      "merged": "a408ad225990adb359d3060798c79b0fbbb66644bd3a58fb5275cae282ad6e31"
+      "baseline": "b7300498040189382bb6fd298f3711a10d39c367ddf640a1841e9325673fdf34",
+      "merged": "89bbf2b60106eb73ccf283213337b859c14fa6e9bc633057f0e05a0d520a665d"
     },
     {
       "path": "catalog/components/LiquidToggle.kt",
       "reason": "User-authorized package rename from com.zeaze.tianyinwallpaper to dev.liquidglass.",
-      "baseline": "cb97bff21ebfcc6b7dd1defd03c07f06388a7e136eedcdd4f0815a3a37efa9c0",
-      "merged": "cea3977a1836bb88a80bb55854d788ac58760b3c86410913b51cf4671c56622d"
+      "baseline": "9546b079e6c01b5940abeadb524c45085498307d7b2a12944e16f64be4f8a0f8",
+      "merged": "43224e5113ab6317ed9936440bfe692cbaf97e5e2f0d39fdf3a1ca3cae361dc0"
     },
     {
       "path": "catalog/components/PlainFallbackControls.kt",
@@ -5113,9 +5113,9 @@
     },
     {
       "path": "catalog/components/StripedGlass.kt",
-      "baseline": "30f595dd617b61ce45328c4273448adaa166d5f70f062e0299203dd9897cb9a6",
+      "baseline": "6cb2dbd24f61126c78a0693d2ecfbc8401028ab826d60aeb2aeefd51ab68fe92",
       "kind": "user-authorized-local-change",
-      "merged": "e7c2016c2e5a34910a97efd8c4b0a467c9a0a881050f602a1928569c7d44f33b",
+      "merged": "68ad650c2c6611350c8c7eab3426dea6dfd4104d913075e5db479b22050aad0d",
       "reason": "Deep cleanup: shared button math, shared damped motion and press highlight, unreachable pre-33 branches and unused sample functions removed",
       "notes": "docs/deep-cleanup-changes.json",
       "beforeDeepCleanupSha256": "30f595dd617b61ce45328c4273448adaa166d5f70f062e0299203dd9897cb9a6"
@@ -5128,28 +5128,28 @@
     },
     {
       "path": "catalog/utils/DampedDragAnimation.kt",
-      "baseline": "dbed25224a1cefbe4b8ddf2905b7020a1cc8e012dd235dbfee090f473489f1db",
+      "baseline": "7c8cd4c4ebe745e0b9dc7129a822f624255f5ecf723bfca77ee94648f7d7ace4",
       "kind": "user-authorized-local-change",
-      "merged": "189477e0663d2598a709ebd28b650538f21f9e93ab387ce2f6d818b644b0c56f",
+      "merged": "12b9696c4ae16dc4bdaa8a0736d0fb41ad4c96c689c76468398c7d3e89d3295b",
       "reason": "Deep cleanup: shared button math, shared damped motion and press highlight, unreachable pre-33 branches and unused sample functions removed",
       "notes": "docs/deep-cleanup-changes.json",
       "beforeDeepCleanupSha256": "dbed25224a1cefbe4b8ddf2905b7020a1cc8e012dd235dbfee090f473489f1db"
     },
     {
       "path": "catalog/utils/DragGestureInspector.kt",
-      "baseline": "4e10f6706e4b341a1fbd06c1d1df8fe6809d81de2f1b608601ef33a912efb401",
+      "baseline": "71eef356a74228f3dae5016b6f26a30b3a27e072d6f49cbb9d5f81cf10928edc",
       "kind": "user-authorized-local-change",
-      "merged": "4ed5f9f9247dd574f762d18f722c83a916edc3b7f8393f9080da53f3efeccb89",
+      "merged": "7b547befe393d66d3ff0fdf86bf21cf91727a68e73f9ce8d91f8016be3ae54a4",
       "reason": "Deep cleanup: shared button math, shared damped motion and press highlight, unreachable pre-33 branches and unused sample functions removed",
       "notes": "docs/deep-cleanup-changes.json",
       "beforeDeepCleanupSha256": "4e10f6706e4b341a1fbd06c1d1df8fe6809d81de2f1b608601ef33a912efb401"
     },
     {
       "path": "catalog/utils/InteractiveHighlight.kt",
-      "baseline": "75bc0b25a2ac4c183f78487a3fcb35dbd662eb1563208cddbeab848776377080",
+      "baseline": "29e753f8d0b719e42d082c2399d23df16c0aa79eb47888aa2e32fc5188fa030c",
       "kind": "user-authorized-local-change",
       "reason": "Deep cleanup: shared button math, shared damped motion and press highlight, unreachable pre-33 branches and unused sample functions removed",
-      "merged": "c1e83167083497f903f57d1373069ff59f08f93947d13b57ea42ced46dbeae34",
+      "merged": "f1d25f25618f552adcf6f5793f44d248eeeaeabeee8dd5c534b77c1bd92b2b4b",
       "animationSwitchReview": "docs/animation-switch-changes.json",
       "buttonMotionRebindReview": "docs/button-motion-rebind-changes.json",
       "notes": "docs/deep-cleanup-changes.json",
@@ -5158,20 +5158,20 @@
     {
       "path": "catalog/utils/LiquidMorph.kt",
       "reason": "User-authorized package rename from com.zeaze.tianyinwallpaper to dev.liquidglass.",
-      "baseline": "8f0641702f1b776361ca525aab9e1b2926acde4774ecd112794892293d070779",
-      "merged": "bacc00427c44abff0fa56152dcc384e0a771c34e67d49d9261c8d14ab12d7e7f"
+      "baseline": "f48aab5ecd6e7623ef87034106a7b7bd78192bfe0395c6bc9c1f9caee2ed09f2",
+      "merged": "e106dc136f25001ac8b96125c311d57b7e66ee58045745988e00bc259ad4d471"
     },
     {
       "path": "catalog/utils/ProgressConverter.kt",
       "reason": "User-authorized package rename from com.zeaze.tianyinwallpaper to dev.liquidglass.",
-      "baseline": "3e121ccee0bef0e92ddf85a3b0832c9c8c0e60198eeb2761c283f215ce5365df",
-      "merged": "4c8f2abb57b56ad9aa8cf132a2f311494db50dc31599fd03bfe0c31278b3cde1"
+      "baseline": "0ae37656540f4e707e56d0f5c696e3cb94dfe13db2f28fee21c2f583d842721f",
+      "merged": "c4137b3e2224a6591c59486f5df94b6dde7931359bd3b1b524148b8390f94981"
     },
     {
       "path": "catalog/utils/SdfShader.kt",
-      "baseline": "d7bdae61e00212547b50b2bca47d585d6aee18d8daf9cc3b4fa63992a68f696e",
+      "baseline": "cd5e3d9866db1c510eabaad04a23d6df8f3b49cd68323319c930969a5339a84c",
       "kind": "user-authorized-local-change",
-      "merged": "3e578bbb13fb5bef501dbacbf840eeb5e1ea9e1b992f67595abeb9c66f129e4c",
+      "merged": "eb98616857c5e2d377cb5949d968d718da186e7fdab00464bb64d529ed691182",
       "reason": "Deep cleanup: shared button math, shared damped motion and press highlight, unreachable pre-33 branches and unused sample functions removed",
       "notes": "docs/deep-cleanup-changes.json",
       "beforeDeepCleanupSha256": "d7bdae61e00212547b50b2bca47d585d6aee18d8daf9cc3b4fa63992a68f696e"
@@ -5179,17 +5179,17 @@
     {
       "path": "catalog/utils/UISensor.kt",
       "reason": "User-authorized package rename from com.zeaze.tianyinwallpaper to dev.liquidglass.",
-      "baseline": "68eb7018da79eeedaaf89154dfa406fed47fede09bbc56369825c5a9927fe9f7",
-      "merged": "9cd2b0cd939731188d372eccd0913766b0ae9b66a5afc12b01f3aa04e4ae940b"
+      "baseline": "4a89603087374ec507de4bbb804771fb28fdffceac9e26e87e8cbc6b5f9f2e03",
+      "merged": "c08c8097d9fd35f4ddce9800547868e86f33f71d0582e041c518e6d092cfcc03"
     },
     {
       "path": "ui/commom/ProgressiveBlurContent.kt",
       "kind": "user-authorized-local-change",
       "reason": "User-authorized 3.0.0 cleanup: rename package ui.commom -> ui.common (preserving ColorOS 17 progressive blur behavior).",
-      "baseline": "07e81385f123ca8cc243ff68ad7c8d0e4c76e7f4fd5e1ab1341a255e901856f7",
+      "baseline": "f377246c15da60e27656eb1fe00a3f8a2f9043d5ec5cd1d69176106263306877",
       "beforeThisChange": "470aa7d6ba56d12df0dc148a0dded8f147cb842557224fb3643af0735a816503",
       "previousMerged": "9211464fd9c6aaa58d3d2900d1fdf228e5c987f3ea316590f4109614306b86ac",
-      "merged": "29e410a3ac12624c3e9a74d1b362b7a65c6dca960d20b2f38d57b6235ee5c28b",
+      "merged": "f30a22fc1373c3b23d32eac4d10247f8f61ab170c59afa0687960e7634469ca9",
       "notes": "docs/deep-cleanup-changes.json",
       "beforeDeepCleanupSha256": "ef4850974d462d2bac3e8c89373934fa3ae5c8e9df3a94f00e3aed97513b0518",
       "target": "ui/common/ProgressiveBlurContent.kt"
