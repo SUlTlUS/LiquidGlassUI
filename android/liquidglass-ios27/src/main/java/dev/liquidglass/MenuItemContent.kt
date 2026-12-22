@@ -30,11 +30,10 @@ import kotlin.math.roundToInt
 
 /**
  * FlClash popup.dart::_buildRow puts a Glyph BEFORE the label and only uses
- * the trailing slot for the chevron or check. The prototype's "symbol" is a
- * legacy text glyph; the new explicit glyph takes precedence.
+ * the trailing slot for the chevron or check.
  */
 internal fun menuLeadingGlyph(action: GlassMenuAction): String? =
-    action.glyph ?: action.symbol.takeIf { it.isNotBlank() && it != "›" }
+    action.glyph?.takeIf { it.isNotBlank() }
 
 internal fun menuHasLeadingGlyph(action: GlassMenuAction): Boolean =
     action.vectorGlyph != null || menuLeadingGlyph(action) != null

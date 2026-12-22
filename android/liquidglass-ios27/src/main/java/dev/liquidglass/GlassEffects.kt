@@ -2,6 +2,7 @@ package dev.liquidglass
 
 import androidx.compose.runtime.*
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.GraphicsLayerScope
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.Outline
@@ -32,6 +33,8 @@ data class GlassEffects(
 }
 
 val LocalGlassEffects = staticCompositionLocalOf { GlassEffects() }
+
+internal val LocalGlassButtonTinted = staticCompositionLocalOf { false }
 
 @Composable
 fun currentGlassMaterial(): GlassStandard = LocalGlassEffects.current.materialFor(LocalGlassStandard.current)
@@ -74,7 +77,11 @@ private fun rememberButtonLighting27(contour: Shape?): GraphicsLayerScope.() -> 
     val context = LocalContext.current
     val density = LocalDensity.current.density
     val renderer = remember(context) { ControlHighlightRenderer(context) }
-    val style = GlassStyle.regular(isGlassDarkTheme())
+    val dark = isGlassDarkTheme()
+    val tinted = LocalGlassButtonTinted.current
+    val style = remember(dark, tinted) {
+        if (tinted) GlassStyle.tinted(Color.Transparent, dark) else GlassStyle.regular(dark)
+    }
     return remember(renderer, style, contour, density) {
         var outlineSize = Size.Unspecified
         var nativePath: android.graphics.Path? = null

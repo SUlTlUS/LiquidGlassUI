@@ -132,12 +132,12 @@ fun <T> GlassPopupBox(state: GlassPopupState<T>, anchor: GlassPopupAnchor,
         .focusProperties { canFocus = !mounted }
         .graphicsLayer { alpha = if (hideWhileOpen && state.mounted) 0f else 1f }
         .then(if (hideWhileOpen && state.mounted) Modifier.clearAndSetSemantics { } else Modifier)) {
-        // The shared Goo material is outside this source's alpha layer.
+        // The shared fusion material is outside this source's alpha layer.
         // Unregister hidden sources until the popup has fully returned.
-        CompositionLocalProvider(LocalGooButtonGroup provides
-            if (hideWhileOpen && mounted) null else LocalGooButtonGroup.current,
+        CompositionLocalProvider(
             dev.liquidglass.rendering.LocalLiquidButtonFusion provides
-                if (hideWhileOpen && mounted) null else dev.liquidglass.rendering.LocalLiquidButtonFusion.current) {
+                if (hideWhileOpen && mounted) null else dev.liquidglass.rendering.LocalLiquidButtonFusion.current,
+        ) {
             content { state.open() }
         }
     }
@@ -336,8 +336,7 @@ fun <T> GlassPopup(state: GlassPopupState<T>, anchor: GlassPopupAnchor, dark: Bo
             CompositionLocalProvider(
                 LocalContentColor provides colors.onSurface,
                 LocalSketchGlassBackdrop provides contentBackdrop,
-                // A page's Goo group must not capture buttons from another surface.
-                LocalGooButtonGroup provides null,
+                // A page's fusion group must not capture buttons from another surface.
                 dev.liquidglass.rendering.LocalLiquidButtonFusion provides null,
             ) {
                 Column(modifier.widthIn(max = 348.dp)

@@ -15,7 +15,7 @@ class MenuLazyRowsParityTest {
         section: GlassMenuSection? = null,
         subActions: List<GlassMenuAction> = emptyList(),
     ) = GlassMenuAction(
-        text = text, symbol = "•", selected = selected,
+        text = text, glyph = "•", selected = selected,
         subtitle = subtitle, section = section, subActions = subActions,
         onClick = {},
     )
@@ -102,7 +102,6 @@ class MenuLazyRowsParityTest {
         assertTrue(source.contains("menuLazyScrollOffsetPx("))
         assertTrue(source.contains("rootLazyScroll.scrollToItem(start.index, start.scrollOffset)"))
         assertTrue(source.contains("rowTopPx = card.top + 9f * density - rootScrollPx"))
-        assertTrue(source.contains("dark, submenuIndex, rootHovered, rootScrollPx"))
         assertTrue(source.contains("rootRows.itemTopDp(submenuIndex)"))
         assertTrue(source.contains("renderRootRow(index)"))
         assertTrue(source.contains(".verticalScroll(rootScroll)"))

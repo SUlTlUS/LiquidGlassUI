@@ -1,6 +1,5 @@
 package dev.liquidglass
 
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
@@ -16,25 +15,6 @@ class GlassCompletionTest {
         assertFalse(dialogActionsSideBySide(300, 8, listOf(147, 40)))
         assertFalse(dialogActionsSideBySide(300, 8, listOf(40, 40, 40)))
         assertFalse(dialogActionsSideBySide(300, 8, emptyList()))
-    }
-
-    @Test fun labelsShrinkTogetherButStopAtNineSp() {
-        assertEquals(1f, dockLabelScale(100f, 90f), 0f)
-        assertEquals(.95f, dockLabelScale(95f, 100f), .0001f)
-        assertEquals(.9f, dockLabelScale(10f, 100f), 0f)
-    }
-
-    @Test fun mouseReleaseRestoresHoverAndSpreadsLight() {
-        val motion = FlClashDockMotion(0, 4)
-        motion.hover(.1f)
-        motion.press(Offset(20f, 10f), .1f)
-        assertEquals(0f, motion.hoverShow.target, 0f)
-        motion.release(true, 0f, 80f)
-        assertEquals(1f, motion.hoverShow.target, 0f)
-        assertEquals(1f, motion.glowSpread.target, 0f)
-        repeat(240) { motion.advance(1f / 120) }
-        assertEquals(0f, motion.glow.value, .001f)
-        assertEquals(1f, motion.glowSpread.value, .001f)
     }
 
     @Test fun popupResultWaitsForReturnAnimation() = runBlocking {

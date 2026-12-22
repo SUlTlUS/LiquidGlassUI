@@ -12,10 +12,10 @@ class FlClashHeaderPressTest {
         depth = 1,
         bounds = Rect(0f, 0f, 280f, 400f),
         actions = listOf(
-            GlassMenuAction(text = "Folder", symbol = "›", subActions = listOf(
-                GlassMenuAction(text = "Leaf", symbol = "•", onClick = {}),
+            GlassMenuAction(text = "Folder", subActions = listOf(
+                GlassMenuAction(text = "Leaf", glyph = "•", onClick = {}),
             ), onClick = {}),
-            GlassMenuAction(text = "Leaf", symbol = "•", onClick = {}),
+            GlassMenuAction(text = "Leaf", glyph = "•", onClick = {}),
         ),
         rowTopPx = 65f,
         rowHeightPx = 53f,

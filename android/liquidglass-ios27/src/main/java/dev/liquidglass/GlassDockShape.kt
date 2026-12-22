@@ -8,8 +8,8 @@ import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.asComposePath
 import androidx.compose.ui.unit.LayoutDirection
 
-/** Flutter's AppShape.full / LiquidGlassCorners, with Sketch-readable optical radii. */
-internal class FlClashDockShape(
+/** Continuous superellipse dock capsule with Sketch-readable optical corner radii. */
+internal class GlassDockShape(
     topStart: CornerSize = CornerSize(50),
     topEnd: CornerSize = topStart,
     bottomEnd: CornerSize = topStart,
@@ -24,5 +24,5 @@ internal class FlClashDockShape(
 
     override fun copy(topStart: CornerSize, topEnd: CornerSize,
         bottomEnd: CornerSize, bottomStart: CornerSize): CornerBasedShape =
-        FlClashDockShape(topStart, topEnd, bottomEnd, bottomStart)
+        GlassDockShape(topStart, topEnd, bottomEnd, bottomStart)
 }

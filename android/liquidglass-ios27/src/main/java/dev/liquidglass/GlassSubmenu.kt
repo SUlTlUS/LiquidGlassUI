@@ -319,15 +319,6 @@ internal fun GlassSubmenu(
     // used powers 2 / 3.5 / 2, causing a moving double silhouette.
     val sharedOutline = remember(local, radius) { gooPlatterOutline(local, radius) }
     val contentOutline = remember(sharedOutline) { sharedOutline.asComposePath() }
-    // Only progress/hover/scroll/geometry change each animation frame.
-    // Keep the action text/selection snapshot stable; constructing its pairs
-    // every frame allocates work unrelated to motion or Sketch material.
-    val contentActionVersion = remember(owner.subActions) {
-        owner.subActions.map {
-            listOf(it.text, it.subtitle, it.glyph, it.symbol,
-                it.selected.toString(), it.section?.title)
-        }
-    }
     // Native bands MUST NOT render as a second independent rim over the
     // working AGSL pane. Their corner AA and coverage differed visibly,
     // particularly on pale backgrounds. Keep native bands as a fallback.
@@ -432,14 +423,7 @@ internal fun GlassSubmenu(
         val pressedMaskColor = (if (dark) Color.White else Color.Black)
             .copy(alpha = if (dark) .14f else .075f)
 
-        GlassCaptureBehind(
-            Modifier.fillMaxSize(),
-            contentVersion = listOf(
-                dark, owner.text, contentActionVersion,
-                hoveredRow, itemsIn, itemScroll.value, receding,
-                panel, radius, contentOutline,
-            ),
-        ) {
+        Box(Modifier.fillMaxSize()) {
             Box(Modifier.fillMaxSize().drawWithContent {
                 clipPath(contentOutline) {
                     if ((headerPressed || hoveredRow == -2) &&

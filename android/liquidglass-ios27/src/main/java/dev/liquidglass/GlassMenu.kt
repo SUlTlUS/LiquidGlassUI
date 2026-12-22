@@ -109,13 +109,12 @@ data class GlassSourceContentSnapshot(
 
 data class GlassMenuAction(
     val text: String,
-    val symbol: String = "",
     val destructive: Boolean = false,
     val selected: Boolean = false,
     val section: GlassMenuSection? = null,
     /** FlClash menu footnote: up to two lines beneath the title. */
     val subtitle: String? = null,
-    /** Optional 20dp leading Glyph; the legacy symbol also serves as fallback. */
+    /** Optional 20dp leading glyph. */
     val glyph: String? = null,
     /** A row with children unfolds a second glass card instead of dismissing. */
     val subActions: List<GlassMenuAction> = emptyList(),
@@ -1211,16 +1210,8 @@ fun GlassMorphMenu(
                 liveFrame = { motion.value.frame },
             )
         }
-        val rootOpacity = if (routeState.returning && closingNested != null) 0f
-            else frame.contentAlpha
-        val rootActionVersion = remember(actions) {
-            actions.map {
-                listOf(it.text, it.subtitle, it.glyph, it.symbol,
-                    it.selected.toString(), it.section?.title)
-            }
-        }
         if (contentVisible && !(routeState.returning && closingNested != null)) {
-            GlassCaptureBehind(
+            Box(
                 Modifier.offsetPx(card.left, card.top)
                     .size(
                         with(LocalDensity.current) { card.width.toDp() },
@@ -1238,13 +1229,6 @@ fun GlassMorphMenu(
                         clip = true
                         shape = RoundedCornerShape(24.dp)
                     },
-                // The recording wrapper already includes this card's
-                // graphicsLayer alpha and rounded-rectangle clip.
-                contentVersion = listOf(
-                    dark, submenuIndex, rootHovered, rootScrollPx,
-                    nestedProgress, rootOpacity, frame.settled, p,
-                    rootActionVersion,
-                ),
             ) {
                 // One shared row renderer: LazyColumn composes only visible
                 // indices; regular menus keep their section/variable-height

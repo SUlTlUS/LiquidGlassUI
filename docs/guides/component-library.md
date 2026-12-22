@@ -74,7 +74,7 @@ GlassTheme(standard = GlassStandard.Ios27, darkTheme = false) {
 }
 ```
 
-主题负责标准、深浅色、强调色与菜单高光。`GlassButton` 在 26 / 27 间路由，`animatePress` 只控制运动，`enabled` 控制输入。`surfaceColor` 覆盖材质色，`tint` 表示着色按钮；同色融合、异色不混色规则保持已有行为。`height` 是按钮高度，`contentPadding` 是内容内距。
+主题负责标准、深浅色、强调色与菜单高光。`GlassButton` 与 `GlassButtonGroup` 在 26 / 27 间共用同一套 `LiquidButton` + `Ios26FusionGroup` 渲染与交互机制，iOS 27 仅切换材质、高光、轮廓与外阴影参数，不再维护独立按钮/融合栈；`animatePress` 只控制运动，`enabled` 控制输入。`surfaceColor` 覆盖材质色，`tint` 表示着色按钮；同色融合、异色不混色规则保持已有行为。`height` 是按钮高度，`contentPadding` 是内容内距。
 
 开关和滑块由调用者持有业务状态。滑块默认 `valueRange = 0f..1f`、`dragAnywhere = true`，完成后通知 `onValueChangeFinished`。无共享采样源时，基础控件使用主题背景色的独立 CanvasBackdrop；需要透出真实背景时提供 `GlassScene` 或独立 Backdrop。
 

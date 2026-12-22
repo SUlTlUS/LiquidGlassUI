@@ -43,7 +43,7 @@ import com.zeaze.tianyinwallpaper.backdrop.Backdrop
 import com.zeaze.tianyinwallpaper.backdrop.backdrops.rememberCanvasBackdrop
 import dev.liquidglass.GlassButton
 import dev.liquidglass.ios27.Ios27DisclosureIndicator
-import dev.liquidglass.ios27.Ios27DisclosureVariant
+import dev.liquidglass.ios27.Ios27IndicatorVariant
 import dev.liquidglass.ios27.Ios27PageColors
 import dev.liquidglass.ios27.Ios27Tokens
 import dev.liquidglass.sample.Ios26ModalLayer as LiquidDialogLayer
@@ -190,7 +190,7 @@ internal fun Ios27ActivityViewExample(
                             Ios27DisclosureIndicator(
                                 modifier = Modifier.offset(x = 130.dp, y = 8.dp),
                                 color = colors.secondaryLabel,
-                                variant = Ios27DisclosureVariant.Glass,
+                                variant = Ios27IndicatorVariant.Glass,
                             )
                         }
                     }
@@ -216,7 +216,7 @@ internal fun Ios27ActivityViewExample(
                         Ios27DisclosureIndicator(
                             modifier = Modifier.offset(x = 4.dp),
                             color = colors.secondaryLabel,
-                            variant = Ios27DisclosureVariant.Secondary,
+                            variant = Ios27IndicatorVariant.Secondary,
                         )
                     }
 

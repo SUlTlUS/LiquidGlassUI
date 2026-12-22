@@ -4,7 +4,6 @@ import android.graphics.Matrix
 import android.graphics.Path
 import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.foundation.shape.CornerSize
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Outline
@@ -14,9 +13,6 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import com.kyant.shapes.Capsule
 import kotlin.math.min
-
-internal data class ButtonPaneContour(val path: Path, val highlightPill: GlassPill)
-internal val LocalButtonPaneContour = staticCompositionLocalOf<ButtonPaneContour?> { null }
 
 internal fun usesStretchedButtonContour(effect: GlassStandard?): Boolean = effect == GlassStandard.Ios26
 

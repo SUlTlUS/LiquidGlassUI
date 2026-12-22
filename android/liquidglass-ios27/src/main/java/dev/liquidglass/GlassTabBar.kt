@@ -67,7 +67,8 @@ fun GlassTabBar(
     val toneProvider = remember(darkTheme) { { tone } }
     val material27 = effects.materialFor(standard) == GlassStandard.Ios27
     val highlight27 = effects.highlightFor(standard) == GlassStandard.Ios27
-    val appearance = if (material27 || highlight27) rememberDockAppearance(darkTheme, toneProvider) else null
+    val appearance = if (highlight27) rememberDockAppearance(darkTheme, toneProvider) else null
+    val dockShape = remember { GlassDockShape() }
     val fusionOverlay: TabBarFusionOverlay? = remember(backdrop, highlight27) {
         backdrop?.let { source ->
             { navPill, searchPill, blendDp, overlaySurfaceColor, blurDp, dark, overlayTone ->
@@ -96,7 +97,7 @@ fun GlassTabBar(
             preset = preset, layout = layout,
             surfaceColor = if (material27) GlassStyle.interpolate(
                 GlassStyle.regular(false), GlassStyle.regular(true), tone).tint else Color.Unspecified,
-            surfaceShape = if (material27) appearance?.shape else null,
+            surfaceShape = appearance?.shape ?: dockShape,
             surfaceLayer = if (highlight27) appearance?.layer else null,
             accentColor = accentColor, minimized = collapsed, frostedGlass = frosted, automaticTone = adaptToBackground,
             onToneChanged = { tone = it }, hasMedia = player != null, miniPlayer = miniPlayerSlot,

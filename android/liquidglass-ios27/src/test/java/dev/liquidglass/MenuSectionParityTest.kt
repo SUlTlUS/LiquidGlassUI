@@ -8,10 +8,10 @@ import org.junit.Test
 /** FlClash popup.dart:_buildContent with section headers and dividers. */
 class MenuSectionParityTest {
     private val items = listOf(
-        GlassMenuAction("One", "1", section = GlassMenuSection("Main")) {},
-        GlassMenuAction("Two", "2") {},
-        GlassMenuAction("Three", "3", section = GlassMenuSection()) {},
-        GlassMenuAction("Four", "4", section = GlassMenuSection("Other")) {},
+        GlassMenuAction("One", glyph = "1", section = GlassMenuSection("Main")) {},
+        GlassMenuAction("Two", glyph = "2") {},
+        GlassMenuAction("Three", glyph = "3", section = GlassMenuSection()) {},
+        GlassMenuAction("Four", glyph = "4", section = GlassMenuSection("Other")) {},
     )
 
     private val rows = menuContentRows(items, 1f)

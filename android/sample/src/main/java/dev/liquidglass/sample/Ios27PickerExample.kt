@@ -69,7 +69,6 @@ import com.zeaze.tianyinwallpaper.backdrop.highlight.Highlight
 import com.zeaze.tianyinwallpaper.backdrop.shadow.Shadow
 import com.zeaze.tianyinwallpaper.catalog.components.WheelPicker
 import dev.liquidglass.ios27.Ios27DisclosureIndicator
-import dev.liquidglass.ios27.Ios27DisclosureVariant
 import dev.liquidglass.ios27.Ios27IndicatorGlyph
 import dev.liquidglass.ios27.Ios27IndicatorVariant
 import dev.liquidglass.ios27.Ios27ListRows
@@ -329,7 +328,7 @@ private fun PickerCalendar(
                 Box(Modifier.padding(start = 4.dp)) {
                     Ios27DisclosureIndicator(
                         color = colors.accent,
-                        variant = Ios27DisclosureVariant.PickerDisclosure,
+                        variant = Ios27IndicatorVariant.PickerDisclosure,
                     )
                 }
             }
@@ -356,7 +355,7 @@ private fun PickerCalendar(
             ) {
                 Ios27DisclosureIndicator(
                     color = colors.label,
-                    variant = Ios27DisclosureVariant.PickerNext,
+                    variant = Ios27IndicatorVariant.PickerNext,
                 )
             }
         }

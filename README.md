@@ -193,6 +193,8 @@ dist/maven/            生成的本地 Maven 仓库
 - [MeloX 来源与集成](docs/guides/melox-tabbar.md)
 - [项目修改约束](AGENTS.md)
 
-UI 与导航模块使用 GPL-3.0，核心发布声明使用 Apache-2.0；各模块及其资源目录保留对应许可证和来源信息。分发时请一并保留：[UI 许可](android/liquidglass-ios27/LICENSE)、[导航许可](android/melox-tabbar/LICENSE)、[核心许可](android/liquidglass/src/main/resources/META-INF/liquidglass-core/LICENSE)。
+本仓库原创代码及整体项目采用 **MIT Non-Commercial License (MIT-NC)**，仅限非商业用途使用，商业使用需事先获得版权方书面授权，详见根目录 [LICENSE](LICENSE)。
+
+各子模块中引入的上游开源组件仍保留其原始许可证与来源声明（UI 与导航模块含 GPL-3.0，核心发布声明含 Apache-2.0）。分发时请一并保留：[项目主许可（MIT-NC）](LICENSE)、[UI 许可](android/liquidglass-ios27/LICENSE)、[导航许可](android/melox-tabbar/LICENSE)、[核心许可](android/liquidglass/src/main/resources/META-INF/liquidglass-core/LICENSE)。
 
 `docs/baselines/*-extracted/` 和 `vendor/` 中的原始来源用于溯源。历史文档可能含旧入口或旧行为描述，当前接入以公开 API、构建配置及组件库指南为准。

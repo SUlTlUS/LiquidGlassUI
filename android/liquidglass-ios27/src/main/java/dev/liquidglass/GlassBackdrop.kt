@@ -22,7 +22,7 @@ fun GlassScene(
     background: @Composable BoxScope.() -> Unit,
     content: @Composable BoxScope.() -> Unit,
 ) {
-    RenderGlassScene(modifier = modifier, sketchMaterial = true, background = background, content = content)
+    RenderGlassScene(modifier = modifier, background = background, content = content)
 }
 
 /** Independent source inherited by host controls, including a popup's content backdrop. */
@@ -30,7 +30,7 @@ fun GlassScene(
 fun currentGlassBackdrop(): Backdrop? = LocalSketchGlassBackdrop.current
 
 /**
- * Connect an existing independent Sketch recording to iOS 27 controls.
+ * Connect an existing independent Sketch recording to glass controls.
  * The supplied backdrop MUST exclude this scope's controls and overlays.
  * Anchored popup hosts must span the root window used by positionInRoot().
  * No new capture or bitmap is created here; layout coordinates remain owned by Backdrop.
@@ -38,13 +38,10 @@ fun currentGlassBackdrop(): Backdrop? = LocalSketchGlassBackdrop.current
 @RequiresApi(33)
 @Composable
 fun GlassBackdropProvider(backdrop: Backdrop, content: @Composable () -> Unit) {
-    val frame = remember { GlassFrame() }
     val materials = remember { SketchMaterialCache() }
     CompositionLocalProvider(
-        LocalGlassFrame provides frame,
         LocalSketchGlassBackdrop provides backdrop,
         LocalSketchMaterialCache provides materials,
-        LocalGlassCaptureRegistry provides null,
         content = content,
     )
 }

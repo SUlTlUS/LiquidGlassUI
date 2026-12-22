@@ -30,10 +30,11 @@
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/FlClashContrastTint.kt",
       "baselineSha256": "ffdf3738640a441f0ad480ca2ba5a4340359fa91d78acd6c6e82a5dba91a015a",
       "reason": "Complete mechanism import; RequiresApi(33) rendering contracts added where needed; optical, geometry, animation and cache logic unchanged.",
-      "mergedSha256": "d70983a95213cad7efba22e7c83570796ca56f92110874ea462af5cc1752b16f",
+      "mergedSha256": null,
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/FlClashContrastTint.kt",
       "beforeLibraryApiSha256": "ffdf3738640a441f0ad480ca2ba5a4340359fa91d78acd6c6e82a5dba91a015a",
-      "libraryApiReview": "docs/component-library-changes.json"
+      "libraryApiReview": "docs/component-library-changes.json",
+      "removed": true
     },
     {
       "source": "app/src/main/java/dev/liquidglass27/glass/FlClashControlHighlight.kt",
@@ -50,10 +51,11 @@
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/FlClashDockMotion.kt",
       "baselineSha256": "f2e4631f2ac44ad624bcefa39ab73699681b34c914bf29343339af5cf8dcc9c7",
       "reason": "Complete mechanism import; RequiresApi(33) rendering contracts added where needed; optical, geometry, animation and cache logic unchanged.",
-      "mergedSha256": "abd740feae90a6e774a2ebe3af66793531af3b811787dadf31951da9fc60ae50",
+      "mergedSha256": null,
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/FlClashDockMotion.kt",
       "beforeLibraryApiSha256": "f2e4631f2ac44ad624bcefa39ab73699681b34c914bf29343339af5cf8dcc9c7",
-      "libraryApiReview": "docs/component-library-changes.json"
+      "libraryApiReview": "docs/component-library-changes.json",
+      "removed": true
     },
     {
       "source": "app/src/main/java/dev/liquidglass27/glass/FlClashElasticMotion.kt",
@@ -70,10 +72,11 @@
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/FlClashHazeEffect.kt",
       "baselineSha256": "8f70133aa5a7c0f264b7f32975c1ba98986d2f6f28efd490d5ffefdf58a973ed",
       "reason": "Complete mechanism import; RequiresApi(33) rendering contracts added where needed; optical, geometry, animation and cache logic unchanged.",
-      "mergedSha256": "688f06a8c3f8c534abc811c53945b3c680dd3038008c4a1e0564242c41578ea5",
+      "mergedSha256": null,
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/FlClashHazeEffect.kt",
       "beforeLibraryApiSha256": "5615fabc629b4efcdef40f312ffec5566e313ad5747ca6a69d6c430732a221b6",
-      "libraryApiReview": "docs/component-library-changes.json"
+      "libraryApiReview": "docs/component-library-changes.json",
+      "removed": true
     },
     {
       "source": "app/src/main/java/dev/liquidglass27/glass/FlClashMenuSprings.kt",
@@ -110,60 +113,67 @@
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassBackdropBlur.kt",
       "baselineSha256": "887c9e405d4a7ab80a557205039e9746cee9bc89db46001fb1777a66611257f3",
       "reason": "Complete mechanism import; RequiresApi(33) rendering contracts added where needed; optical, geometry, animation and cache logic unchanged.",
-      "mergedSha256": "c1492926547c2310b96256db5cbdc9db441d3b36447aaa377feb5e6b9e01f1f3",
+      "mergedSha256": null,
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/GlassBackdropBlur.kt",
       "beforeLibraryApiSha256": "887c9e405d4a7ab80a557205039e9746cee9bc89db46001fb1777a66611257f3",
-      "libraryApiReview": "docs/component-library-changes.json"
+      "libraryApiReview": "docs/component-library-changes.json",
+      "removed": true
     },
     {
       "source": "app/src/main/java/dev/liquidglass27/glass/GlassCapturePlanner.kt",
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassCapturePlanner.kt",
       "baselineSha256": "7c6e0e1c753899bc448e24ee2fca2be61f9b4411591fc5eac1120f12574ff96f",
       "reason": "Complete mechanism import; RequiresApi(33) rendering contracts added where needed; optical, geometry, animation and cache logic unchanged.",
-      "mergedSha256": "d7ce6d91d98282337d1bbcbe083cffb2dfe0673e7ab9ed913833969e2c95196c",
+      "mergedSha256": null,
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/GlassCapturePlanner.kt",
       "beforeLibraryApiSha256": "7c6e0e1c753899bc448e24ee2fca2be61f9b4411591fc5eac1120f12574ff96f",
-      "libraryApiReview": "docs/component-library-changes.json"
+      "libraryApiReview": "docs/component-library-changes.json",
+      "removed": true
     },
     {
       "source": "app/src/main/java/dev/liquidglass27/glass/GlassCaptureRoot.kt",
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassCaptureRoot.kt",
       "baselineSha256": "87c897dae9eeb009b4f8db6885b9ec51cb21fe1b49cc043c5d6e944f36f02dd8",
       "reason": "Complete mechanism import; RequiresApi(33) rendering contracts added where needed; optical, geometry, animation and cache logic unchanged.",
-      "mergedSha256": "b0d4155b95b3b55f9808c098973bbec4e04dc370db5bf30bc0d1d4c55aea010e",
+      "mergedSha256": null,
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/GlassCaptureRoot.kt",
       "beforeLibraryApiSha256": "87c897dae9eeb009b4f8db6885b9ec51cb21fe1b49cc043c5d6e944f36f02dd8",
-      "libraryApiReview": "docs/component-library-changes.json"
+      "libraryApiReview": "docs/component-library-changes.json",
+      "removed": true
     },
     {
       "source": "app/src/main/java/dev/liquidglass27/glass/GlassCombinedAtlas.kt",
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassCombinedAtlas.kt",
       "baselineSha256": "62f7c760ad1fbf9de5b6ccdb73e9c8ee26ae39497e3ba1995e2f7c6208f39a55",
       "reason": "Complete mechanism import; RequiresApi(33) rendering contracts added where needed; optical, geometry, animation and cache logic unchanged.",
-      "mergedSha256": "f7203d151ac7dd5a0f15e92880d8c2a81e68ab4d69b6fd1dca01931fa8452b40",
+      "mergedSha256": null,
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/GlassCombinedAtlas.kt",
       "beforeLibraryApiSha256": "76372a1fb409f9284d76d8157b17d20f9d8ee080752ebeca765c08d80cd25fb2",
-      "libraryApiReview": "docs/component-library-changes.json"
+      "libraryApiReview": "docs/component-library-changes.json",
+      "removed": true
     },
     {
       "source": "app/src/main/java/dev/liquidglass27/glass/GlassControlFallback.kt",
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassControlFallback.kt",
       "baselineSha256": "6a287ec78533f4d3a737d4990112538d42ab4822b53a9575491205b33fb4642c",
       "reason": "Complete mechanism import; RequiresApi(33) rendering contracts added where needed; optical, geometry, animation and cache logic unchanged.",
-      "mergedSha256": "e09b165118f06ca5bc574a5c94324e45c144b502b29069ee93bce84c1c55ae2c",
+      "mergedSha256": null,
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/GlassControlFallback.kt",
       "beforeLibraryApiSha256": "6a287ec78533f4d3a737d4990112538d42ab4822b53a9575491205b33fb4642c",
-      "libraryApiReview": "docs/component-library-changes.json"
+      "libraryApiReview": "docs/component-library-changes.json",
+      "removed": true
     },
     {
       "source": "app/src/main/java/dev/liquidglass27/glass/GlassControls.kt",
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassControls.kt",
       "baselineSha256": "aa7a085d87aaf3c7e4456e0905c2544de2d2eb77ad6b223a3cea6847d908ed06",
       "reason": "Complete mechanism import; RequiresApi(33) rendering contracts added where needed; optical, geometry, animation and cache logic unchanged.",
-      "mergedSha256": "69d4cc4e2856f329f41f7a85f1062391d03d216addba3e4e600c36ece6ce2d80",
+      "mergedSha256": null,
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/GlassControls.kt",
       "beforeLibraryApiSha256": "9d10df7e1c06e9be1b00528b61b349064990ea6e0fc5b9084a140ec2825cca70",
-      "libraryApiReview": "docs/component-library-changes.json"
+      "libraryApiReview": "docs/component-library-changes.json",
+      "removed": true,
+      "latestReview": "Pruned dead iOS 27 standalone button/Goo stack after unifying onto LiquidButton + Ios26FusionGroup."
     },
     {
       "source": "app/src/main/java/dev/liquidglass27/glass/GlassCornerCurveCache.kt",
@@ -231,27 +241,29 @@
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassGpuFrostAtlas.kt",
       "baselineSha256": "ce0819d18d9b130b24ff7eef2db87076a6dfbd35b1c677c2dbf5c3415d1cdad8",
       "reason": "Complete mechanism import; RequiresApi(33) rendering contracts added where needed; optical, geometry, animation and cache logic unchanged.",
-      "mergedSha256": "fe28e4e1d09141a1cfcd7d793928d493f0162a65c3dc98fe233a3ec143c50885",
+      "mergedSha256": null,
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/GlassGpuFrostAtlas.kt",
       "beforeLibraryApiSha256": "ce0819d18d9b130b24ff7eef2db87076a6dfbd35b1c677c2dbf5c3415d1cdad8",
-      "libraryApiReview": "docs/component-library-changes.json"
+      "libraryApiReview": "docs/component-library-changes.json",
+      "removed": true
     },
     {
       "source": "app/src/main/java/dev/liquidglass27/glass/GlassGpuResidentAtlas.kt",
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassGpuResidentAtlas.kt",
       "baselineSha256": "b72bea53aab82b882f3f286c7034cf44beb569b6dcf66c582e5cf9a5ea91b0ef",
       "reason": "Complete mechanism import; RequiresApi(33) rendering contracts added where needed; optical, geometry, animation and cache logic unchanged.",
-      "mergedSha256": "f59cebfe80edb3d460ba685533a6b228cf35d09f3ce8ac811da536f27c601893",
+      "mergedSha256": null,
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/GlassGpuResidentAtlas.kt",
       "beforeLibraryApiSha256": "afb8e97461bd8f0f916e7e5b599ae8eadc898539d5d2744686e713677bc5dc9a",
-      "libraryApiReview": "docs/component-library-changes.json"
+      "libraryApiReview": "docs/component-library-changes.json",
+      "removed": true
     },
     {
       "source": "app/src/main/java/dev/liquidglass27/glass/GlassMenu.kt",
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassMenu.kt",
       "baselineSha256": "55f082a6376026b4d6bbf6169b544c13ba224081e84b4e56e288920cbe6360ae",
       "reason": "Complete mechanism import; RequiresApi(33) rendering contracts added where needed; optical, geometry, animation and cache logic unchanged.",
-      "mergedSha256": "219d6cb748ecc835942e4be861e312ac0b7076ffcc194afe2f46c71a61a9a93e",
+      "mergedSha256": "932b0c288f13410c08f2471c3fbd649ba07feb66d9de9b3d4a2a567b91870fcb",
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/GlassMenu.kt",
       "beforeLibraryApiSha256": "98156d2823c70766a2c42132145867fdb6c49e8dfd309c19bb45168a8f36841a",
       "libraryApiReview": "docs/component-library-changes.json"
@@ -311,7 +323,7 @@
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassPopup.kt",
       "baselineSha256": "2f70279b060b5a61dfe5b1042e0560774a98a80e8f2ebc552e68b1630c15d7b8",
       "reason": "API annotations and user-authorized popup correction: shared menu surface/corners/light and uniform content transforms.",
-      "mergedSha256": "942ffe67ba8869afcd04ac931ae4aa6fc0b02d539cdc008d69a996cd9bfd4641",
+      "mergedSha256": "893db6422dace488bac64a2960be3240807faf2570f815d1abec0520c4cde74b",
       "popupImeReview": "docs/popup-ime-changes.json",
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/GlassPopup.kt",
       "beforeLibraryApiSha256": "99e58355b60d06e379d804aaeab8944bb987fcfdac00d09c18dcc2020061600c",
@@ -353,7 +365,7 @@
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassRenderer.kt",
       "baselineSha256": "f71e77943111635c8bd1ab878c7d4bd41eb5544d6d646995c1f0de8361328f55",
       "reason": "Complete mechanism import; RequiresApi(33) rendering contracts added where needed; optical, geometry, animation and cache logic unchanged.",
-      "mergedSha256": "c864ba00b18f81b1a5943f4d55ae1695496d2ee33c57d974f8c4c9243c7e8fdd",
+      "mergedSha256": "0b28178f81db98b417f9ca82768c3b143da3f5fd7a5e8105737482e4ff7d40fb",
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/GlassRenderer.kt",
       "beforeLibraryApiSha256": "810ed41c5e5c9fe87e17c8345127d00ba75080167a9407cef03d6ef54c5328fa",
       "libraryApiReview": "docs/component-library-changes.json"
@@ -363,7 +375,7 @@
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassRenderScene.kt",
       "baselineSha256": "6c3b3ca1e7298b88a3d47654d21be3c9620be6745205d0de12d0d37e24363f8e",
       "reason": "Complete mechanism import; RequiresApi(33) rendering contracts added where needed; optical, geometry, animation and cache logic unchanged.",
-      "mergedSha256": "fd922ce4e8320325c41f05be2f80fcd67f9630b0271ec3a7104fc6a5da100d6e",
+      "mergedSha256": "fdeb839c8553f59334bfcf32e73c6225349671f3f18afbb8ec7c315dcab68664",
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/GlassScene.kt",
       "beforeLibraryApiSha256": "5c3c3207e237083d93011bbcbc64928d5e411f96edc1db33e6f9682920fbc9b9",
       "libraryApiReview": "docs/component-library-changes.json"
@@ -373,7 +385,7 @@
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassShaderPrograms.kt",
       "baselineSha256": "a00fa6b799e35b2216d69b823532cb5e5784c7f5c95a4bef89dee3a31eb54c34",
       "reason": "Complete mechanism import; RequiresApi(33) rendering contracts added where needed; optical, geometry, animation and cache logic unchanged.",
-      "mergedSha256": "d63c2da34f41eaa956044e7aef5b3c003e66873e6af039530b0ed18e6954d6ac",
+      "mergedSha256": "a0465e98cf7b32fd357a1fec52061f48c9338b8fb1f98b6daed01e74f7c2861a",
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/GlassShaderPrograms.kt",
       "beforeLibraryApiSha256": "51c31fb6baeb114bc9b0c4754552ecd9a6dd9d3587a773753a7baa24b16ec0db",
       "libraryApiReview": "docs/component-library-changes.json"
@@ -393,7 +405,7 @@
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassSubmenu.kt",
       "baselineSha256": "3250017154b9003b444dc3d0602009a907bd1a8a30eeb89934aa1ce4a89aef62",
       "reason": "Complete mechanism import; RequiresApi(33) rendering contracts added where needed; optical, geometry, animation and cache logic unchanged.",
-      "mergedSha256": "a72ce82f5213f80c184524206d1a169323dc83fffcb7768005f8b231ac0b7704",
+      "mergedSha256": "eba2ce85a3e23309be5cf6ffe384cbe9a4c949918edfa85e2b2a70114b0d0f64",
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/GlassSubmenu.kt",
       "beforeLibraryApiSha256": "a309dca2d75dc742b89dd740c2c02dc4dd0c189ba59fc2d49e6b1db9f31c9a00",
       "libraryApiReview": "docs/component-library-changes.json"
@@ -513,7 +525,7 @@
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/MenuItemContent.kt",
       "baselineSha256": "eb130f0b60fb5435d4028ce7c23cb20f59ea11bfc764878b5a7f292164d00b9d",
       "reason": "Complete mechanism import; RequiresApi(33) rendering contracts added where needed; optical, geometry, animation and cache logic unchanged.",
-      "mergedSha256": "fb16dcb6ce3c479e44d7521b234a3c9c930b1ba583e3444ad0b349d3072726bc",
+      "mergedSha256": "ddf518d381e7b9eb545bf08508e766286421928f216521170d1ada65a1e16158",
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/MenuItemContent.kt",
       "beforeLibraryApiSha256": "eb130f0b60fb5435d4028ce7c23cb20f59ea11bfc764878b5a7f292164d00b9d",
       "libraryApiReview": "docs/component-library-changes.json"
@@ -633,7 +645,7 @@
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/SketchGlassBridge.kt",
       "baselineSha256": "0c63606a7e1ce508a7afc742ff0e5a966c96df4101e8e9a72558998330334cb0",
       "reason": "Goo groups use the existing contour-aware lens once, with Sketch backdrop/material and FlClash rim intact; preserve non-Goo path.",
-      "mergedSha256": "d753dd0812392e02ba243f523e168a8bf474c420c7450325d7c7fc335765e7d5",
+      "mergedSha256": "b105e432709fce247610680dd345dddd3161acd3e92ea8694937e52f1c94e57a",
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/SketchGlassBridge.kt",
       "beforeLibraryApiSha256": "aea2a379c8a5d2582c95ff7e89aac5dedc1c36c44a4593be62b517cb9d12f8c9",
       "libraryApiReview": "docs/component-library-changes.json"
@@ -710,21 +722,24 @@
       "path": "android/liquidglass-ios27/src/main/assets/shaders/flclash_glass.agsl",
       "baselineSha256": "d7cce62a4a31d2e44329e7929cac494d9dc4d7dc89754bf59eac5e7aead673ba",
       "reason": "Import complete non-demo iOS 27 mechanism, shader and regression coverage.",
-      "mergedSha256": "d7cce62a4a31d2e44329e7929cac494d9dc4d7dc89754bf59eac5e7aead673ba"
+      "mergedSha256": null,
+      "removed": true
     },
     {
       "source": "app/src/main/assets/shaders/flclash_glass_compat.agsl",
       "path": "android/liquidglass-ios27/src/main/assets/shaders/flclash_glass_compat.agsl",
       "baselineSha256": "2575ce22333ba87feb19566f70ee4e5ba657207533dabe37db3fc82b4408bc35",
       "reason": "Import complete non-demo iOS 27 mechanism, shader and regression coverage.",
-      "mergedSha256": "2575ce22333ba87feb19566f70ee4e5ba657207533dabe37db3fc82b4408bc35"
+      "mergedSha256": null,
+      "removed": true
     },
     {
       "source": "app/src/main/assets/shaders/sketch_contrast_tint.agsl",
       "path": "android/liquidglass-ios27/src/main/assets/shaders/sketch_contrast_tint.agsl",
       "baselineSha256": "fb232c1659cf919c9ac8cd6ce7c473c5792d4ce22ba623c9c9b6bb05c1b84483",
       "reason": "Import complete non-demo iOS 27 mechanism, shader and regression coverage.",
-      "mergedSha256": "fb232c1659cf919c9ac8cd6ce7c473c5792d4ce22ba623c9c9b6bb05c1b84483"
+      "mergedSha256": null,
+      "removed": true
     },
     {
       "source": "app/src/main/assets/shaders/sketch_goo_lens.agsl",
@@ -758,10 +773,11 @@
       "path": "android/liquidglass-ios27/src/test/java/dev/liquidglass/FlClashDockMotionTest.kt",
       "baselineSha256": "294e8a59b0a496dffe0259c4cc7b33471d028be807348cad7aad5f3073bd5900",
       "reason": "Preserve all upstream regression coverage; adapt app fallback paths to liquidglass-ios27 only.",
-      "mergedSha256": "f6bb2f2be18248016c160a2a6e2a599aa22bb001fc93a62516e08b355024d560",
+      "mergedSha256": null,
       "previousPath": "liquidglass-ios27/src/test/java/dev/liquidglass27/glass/FlClashDockMotionTest.kt",
       "beforeLibraryApiSha256": "294e8a59b0a496dffe0259c4cc7b33471d028be807348cad7aad5f3073bd5900",
-      "libraryApiReview": "docs/component-library-changes.json"
+      "libraryApiReview": "docs/component-library-changes.json",
+      "removed": true
     },
     {
       "source": "app/src/test/java/dev/liquidglass27/glass/FlClashElasticMotionTest.kt",
@@ -778,7 +794,7 @@
       "path": "android/liquidglass-ios27/src/test/java/dev/liquidglass/FlClashHeaderPressTest.kt",
       "baselineSha256": "a738a4e9524e033649085cc717f2574fbf79f63e148ac40ac0b88ca15fb72347",
       "reason": "Preserve all upstream regression coverage; adapt app fallback paths to liquidglass-ios27 only.",
-      "mergedSha256": "df1160718e7d4e91fdcfc90e5a78052641dab78973a82dbfb4ed86bd5e5496f3",
+      "mergedSha256": "323eefe88a1e7479d15ee72fd3b69eb8f4cace22a66755695716efc0ab6df918",
       "previousPath": "liquidglass-ios27/src/test/java/dev/liquidglass27/glass/FlClashHeaderPressTest.kt",
       "beforeLibraryApiSha256": "a738a4e9524e033649085cc717f2574fbf79f63e148ac40ac0b88ca15fb72347",
       "libraryApiReview": "docs/component-library-changes.json"
@@ -788,7 +804,7 @@
       "path": "android/liquidglass-ios27/src/test/java/dev/liquidglass/FlClashMenuItemParityTest.kt",
       "baselineSha256": "cd4b77990ca7587fc213c81609e1ad0d0a2e31c61e38de49a4e884babb2ec7b4",
       "reason": "Preserve all upstream regression coverage; adapt app fallback paths to liquidglass-ios27 only.",
-      "mergedSha256": "ccaec4373c5543477942fcd78f7e3c475f4bf929defd0024d93451577d322671",
+      "mergedSha256": "cc363f5b207dafa4d863d1b57aab57addf1f6447e2a5542608791d4db19dccf3",
       "previousPath": "liquidglass-ios27/src/test/java/dev/liquidglass27/glass/FlClashMenuItemParityTest.kt",
       "beforeLibraryApiSha256": "cd4b77990ca7587fc213c81609e1ad0d0a2e31c61e38de49a4e884babb2ec7b4",
       "libraryApiReview": "docs/component-library-changes.json"
@@ -828,10 +844,11 @@
       "path": "android/liquidglass-ios27/src/test/java/dev/liquidglass/GlassCapturePlannerTest.kt",
       "baselineSha256": "bed4d40014c417fe0b1c65782bb1299f73a7d8c6bbd3b408e4b4adabddc2e80e",
       "reason": "Preserve all upstream regression coverage; adapt app fallback paths to liquidglass-ios27 only.",
-      "mergedSha256": "867044502d71fa640ecbf984e2ea15e2c01c0efa79ce5eb0ed2fb3693af521d6",
+      "mergedSha256": null,
       "previousPath": "liquidglass-ios27/src/test/java/dev/liquidglass27/glass/GlassCapturePlannerTest.kt",
       "beforeLibraryApiSha256": "bed4d40014c417fe0b1c65782bb1299f73a7d8c6bbd3b408e4b4adabddc2e80e",
-      "libraryApiReview": "docs/component-library-changes.json"
+      "libraryApiReview": "docs/component-library-changes.json",
+      "removed": true
     },
     {
       "source": "app/src/test/java/dev/liquidglass27/glass/GlassCarriedPressTest.kt",
@@ -848,7 +865,7 @@
       "path": "android/liquidglass-ios27/src/test/java/dev/liquidglass/GlassCompletionTest.kt",
       "baselineSha256": "b72e40ea128771490a7558b12c620cc97e8dec6a9eb2d9e1e197682b8278ad2e",
       "reason": "Preserve all upstream regression coverage; adapt app fallback paths to liquidglass-ios27 only.",
-      "mergedSha256": "e2f9000a792eec2876ff480e5b56cd36e5b2767cee9bbfce4e430a0fdb8d1731",
+      "mergedSha256": "e5a36c34c89aa234cb1f0321440fc54eaee4c04ce7bd5f984f0f6f2162e88236",
       "previousPath": "liquidglass-ios27/src/test/java/dev/liquidglass27/glass/GlassCompletionTest.kt",
       "beforeLibraryApiSha256": "b72e40ea128771490a7558b12c620cc97e8dec6a9eb2d9e1e197682b8278ad2e",
       "libraryApiReview": "docs/component-library-changes.json"
@@ -878,10 +895,11 @@
       "path": "android/liquidglass-ios27/src/test/java/dev/liquidglass/GlassGpuAtlasStatsTest.kt",
       "baselineSha256": "8ca1af87bd87ab7d5cb5eba04e81c25aa26ade50113c8fecb2265bcc31a4437e",
       "reason": "Preserve all upstream regression coverage; adapt app fallback paths to liquidglass-ios27 only.",
-      "mergedSha256": "56a1335fe7577437d20116cbc3ee990467e4f0d542cee49b5159e036306d445d",
+      "mergedSha256": null,
       "previousPath": "liquidglass-ios27/src/test/java/dev/liquidglass27/glass/GlassGpuAtlasStatsTest.kt",
       "beforeLibraryApiSha256": "8ca1af87bd87ab7d5cb5eba04e81c25aa26ade50113c8fecb2265bcc31a4437e",
-      "libraryApiReview": "docs/component-library-changes.json"
+      "libraryApiReview": "docs/component-library-changes.json",
+      "removed": true
     },
     {
       "source": "app/src/test/java/dev/liquidglass27/glass/GlassHighlightStyleTest.kt",
@@ -898,7 +916,7 @@
       "path": "android/liquidglass-ios27/src/test/java/dev/liquidglass/GlassMenuGestureHitTest.kt",
       "baselineSha256": "99df19bc6002024328b10bc05664ff4b3b700eb4713b5ff6bcdfc355b0f4303d",
       "reason": "Preserve all upstream regression coverage; adapt app fallback paths to liquidglass-ios27 only.",
-      "mergedSha256": "a6cc85c7d28ec3890cb3da91cdcf55b8608b7567a095d1ba7c4bcef3a1464daf",
+      "mergedSha256": "40796b7effa4c26bce43039b60d0827b969fc01dc036a4416943973c711d4532",
       "previousPath": "liquidglass-ios27/src/test/java/dev/liquidglass27/glass/GlassMenuGestureHitTest.kt",
       "beforeLibraryApiSha256": "99df19bc6002024328b10bc05664ff4b3b700eb4713b5ff6bcdfc355b0f4303d",
       "libraryApiReview": "docs/component-library-changes.json"
@@ -938,7 +956,7 @@
       "path": "android/liquidglass-ios27/src/test/java/dev/liquidglass/GlassMenuTopLevelActivationTest.kt",
       "baselineSha256": "87df3fd2d188619e42a3f389d82d3da473a75276108d080e165f40eda1cc8305",
       "reason": "Preserve all upstream regression coverage; adapt app fallback paths to liquidglass-ios27 only.",
-      "mergedSha256": "d3db61d6506821dfcd2a580702afceef4d6290bf8dfcd2b19702d1f1f7ac8137",
+      "mergedSha256": "5d6a46092400c6277d6bae3d7c022f19fcde9c7e6aebc47f253e90cf74b92b57",
       "previousPath": "liquidglass-ios27/src/test/java/dev/liquidglass27/glass/GlassMenuTopLevelActivationTest.kt",
       "beforeLibraryApiSha256": "87df3fd2d188619e42a3f389d82d3da473a75276108d080e165f40eda1cc8305",
       "libraryApiReview": "docs/component-library-changes.json"
@@ -1088,7 +1106,7 @@
       "path": "android/liquidglass-ios27/src/test/java/dev/liquidglass/MenuLabelWidthCacheTest.kt",
       "baselineSha256": "7dc86de6f9e877a8d30f7b73c5c00c711d737c5de386d746d3a92de82e1ddcca",
       "reason": "Preserve all upstream regression coverage; adapt app fallback paths to liquidglass-ios27 only.",
-      "mergedSha256": "8bc0ae987f0ea3a3645258cbf0e254aebdb7cd1c39f7c9dcd6ea6fceeb406b76",
+      "mergedSha256": "5044504c69ea8c874b867d32aba0d9012d0c6a0167d78f32224fb0d243c56d05",
       "previousPath": "liquidglass-ios27/src/test/java/dev/liquidglass27/glass/MenuLabelWidthCacheTest.kt",
       "beforeLibraryApiSha256": "7dc86de6f9e877a8d30f7b73c5c00c711d737c5de386d746d3a92de82e1ddcca",
       "libraryApiReview": "docs/component-library-changes.json"
@@ -1098,7 +1116,7 @@
       "path": "android/liquidglass-ios27/src/test/java/dev/liquidglass/MenuLazyRowsParityTest.kt",
       "baselineSha256": "ff14b06cd06ee9ac4dda3fd4b60296d950904f1488211cc9a5b9c1e899648420",
       "reason": "Preserve all upstream regression coverage; adapt app fallback paths to liquidglass-ios27 only.",
-      "mergedSha256": "ee830ca656b4916bd44ee86336c3d7b18530c50f1b3e005b994b19c27e29e063",
+      "mergedSha256": "05964a4b115b5b38f5bd403b988df6f23a15ed2369f7b4bcf28af1954b8f731d",
       "previousPath": "liquidglass-ios27/src/test/java/dev/liquidglass27/glass/MenuLazyRowsParityTest.kt",
       "beforeLibraryApiSha256": "ff14b06cd06ee9ac4dda3fd4b60296d950904f1488211cc9a5b9c1e899648420",
       "libraryApiReview": "docs/component-library-changes.json"
@@ -1158,7 +1176,7 @@
       "path": "android/liquidglass-ios27/src/test/java/dev/liquidglass/MenuPressedMaskMorphTest.kt",
       "baselineSha256": "eb27fb286ff9e7570b0e702cb321ffb5b594163e0040b807228aa97041188e9a",
       "reason": "Preserve all upstream regression coverage; adapt app fallback paths to liquidglass-ios27 only.",
-      "mergedSha256": "7687eee202103aed619682c2078ffab8f612f978efbc18e74b8ae1f9d5d9a7c1",
+      "mergedSha256": "a57ea85547281caacc651cf738be0a1c15da3f7b7319bed02bac7ad95f225d7f",
       "previousPath": "liquidglass-ios27/src/test/java/dev/liquidglass27/glass/MenuPressedMaskMorphTest.kt",
       "beforeLibraryApiSha256": "eb27fb286ff9e7570b0e702cb321ffb5b594163e0040b807228aa97041188e9a",
       "libraryApiReview": "docs/component-library-changes.json"
@@ -1198,7 +1216,7 @@
       "path": "android/liquidglass-ios27/src/test/java/dev/liquidglass/MenuSectionParityTest.kt",
       "baselineSha256": "be79fa0cc4aed7bdccf461a36df9f95dfc27c1bdf3c65a8dc21b7165fcc8de34",
       "reason": "Preserve all upstream regression coverage; adapt app fallback paths to liquidglass-ios27 only.",
-      "mergedSha256": "61ab50b6d53459309b479b668f328d1ce9fafd803aefec959b8243a3925ebe08",
+      "mergedSha256": "6b5f6e720b5d0802ea6060ccde1e6ef82cf94c6e7638bd6b6552ef473dc5eb4d",
       "previousPath": "liquidglass-ios27/src/test/java/dev/liquidglass27/glass/MenuSectionParityTest.kt",
       "beforeLibraryApiSha256": "be79fa0cc4aed7bdccf461a36df9f95dfc27c1bdf3c65a8dc21b7165fcc8de34",
       "libraryApiReview": "docs/component-library-changes.json"
@@ -1218,7 +1236,7 @@
       "path": "android/liquidglass-ios27/src/test/java/dev/liquidglass/MenuSubtitleGlyphParityTest.kt",
       "baselineSha256": "2d470826ed8b1c971b70977743a8ebfabafa20298759729c4ead1cf57f0b7341",
       "reason": "Preserve all upstream regression coverage; adapt app fallback paths to liquidglass-ios27 only.",
-      "mergedSha256": "aa80097528238dd45e7e2eea19768a577e63f7b93360fa640fb92ebe724f2c1a",
+      "mergedSha256": "3369a52c833f4e74a1f7a6be7aa3e581a0ae26a78caf2d6e604fea8f24a957bd",
       "previousPath": "liquidglass-ios27/src/test/java/dev/liquidglass27/glass/MenuSubtitleGlyphParityTest.kt",
       "beforeLibraryApiSha256": "2d470826ed8b1c971b70977743a8ebfabafa20298759729c4ead1cf57f0b7341",
       "libraryApiReview": "docs/component-library-changes.json"
@@ -1278,7 +1296,7 @@
       "path": "android/liquidglass-ios27/src/test/java/dev/liquidglass/SketchOpticalInputsTest.kt",
       "baselineSha256": "19c867a80d4a3bfc9bacf66342327e0d3253cae938ac4af965a5b98e040f6547",
       "reason": "Preserve all upstream regression coverage; adapt app fallback paths to liquidglass-ios27 only.",
-      "mergedSha256": "3d20a2902b08b17036bb961dc2662e16b76f1f87e43f680b3fc89973741b3c18",
+      "mergedSha256": "542898ba949fa7f8f2ffc3f5264b1aebef66d588a5980acd219557ecd9cc9847",
       "previousPath": "liquidglass-ios27/src/test/java/dev/liquidglass27/glass/SketchOpticalInputsTest.kt",
       "beforeLibraryApiSha256": "19c867a80d4a3bfc9bacf66342327e0d3253cae938ac4af965a5b98e040f6547",
       "libraryApiReview": "docs/component-library-changes.json"
@@ -1417,7 +1435,7 @@
     {
       "path": "tools/verify/verify-android-artifacts.ps1",
       "baselineSha256": "5c85947a966a3c78d61b516baac2015e37951ca182b6ba3a4bef622c8be7ebb2",
-      "mergedSha256": "d6a9dce25908a1535526f78f5d2fbbccf5263f2f0f7310d6361877696ffd660d",
+      "mergedSha256": "553f8252152e2c3cdca864dbdf361360f0b823a770c6deae3745051d1babe5f2",
       "beforeLibraryApiSha256": "cf5d003cb141c93acf9550723d686c24b0ff3faf90d86a118d3ce1ceba2fa221",
       "libraryApiReview": "docs/component-library-changes.json",
       "latestReview": "Verify that the sample APK stores the MeloX variable font uncompressed."
@@ -1433,14 +1451,15 @@
     {
       "path": "AGENTS.md",
       "baselineSha256": "763d2e0e71785304988a67de3adf039d52a8b85998aa3e8a09ca1f21acaad1a2",
-      "mergedSha256": "5f8ca0135198b14f08054ff5ac9cd6e027eb93191061a749cc95f5cc469c151d",
+      "mergedSha256": "a112177ae85b95d3e42ad2e434eabc7677f4c6132a73b14b734019631955bcad",
       "beforeLibraryApiSha256": "8830b1b28216623ff87dee1387f4ac31edb14bdb365394bc727a93ae54bd84e7",
       "libraryApiReview": "docs/component-library-changes.json",
       "deepCleanupReview": "docs/deep-cleanup-changes.json",
-      "latestReview": "Document :coui-sample Debug/Release build commands and APK artifact paths.",
+      "latestReview": "Unify iOS 27 GlassButton and GlassButtonGroup onto iOS 26 LiquidButton and Ios26FusionGroup with parameter overrides preserving visuals and interactions.",
       "beforeCouiExtractionSha256": "a53375ea4ae9db4cf168448eef143ce38ee937f1e1c3003bd1df9fd2e8d47a40",
       "beforeCouiNativeLibrarySha256": "3cc33e6b8ca9e4a6050ab7f185ba2a61ac75dac8053bbe8737a1b8f5642b8cb2",
-      "beforeCouiSampleSha256": "d4004e19302dde3eabc2540fa8372a046a90ff5818c85d95f56ef817978b9572"
+      "beforeCouiSampleSha256": "d4004e19302dde3eabc2540fa8372a046a90ff5818c85d95f56ef817978b9572",
+      "beforeIos27UnificationSha256": "5f8ca0135198b14f08054ff5ac9cd6e027eb93191061a749cc95f5cc469c151d"
     },
     {
       "path": "android/sample/src/main/java/dev/liquidglass/sample/IphoneExamples.kt",
@@ -1556,12 +1575,14 @@
     },
     {
       "path": "android/sample/src/main/java/dev/liquidglass/sample/Ios27SheetsModal.kt",
-      "mergedSha256": "d01f3351de5b229f898a26fb07a2a9850c8c12868dcfd4b1921227346213a840",
+      "mergedSha256": "a525dfe10499dbc902fbce949df473769e881a0c8c92235915779bd63e44c329",
       "reason": "User authorized all iOS26 popup/modal hosts to use iOS27 framework and iOS26 highlight; minimum Android13",
       "baselineSha256": null,
       "baselineReference": "Repository HEAD, not a pre-turn snapshot; existing dirty work retained",
       "beforeLibraryApiSha256": "018324ae38b9d06854ce1647fa78a8a92f25a5636e57ce06265d69cc7b5ef0f4",
-      "libraryApiReview": "docs/component-library-changes.json"
+      "libraryApiReview": "docs/component-library-changes.json",
+      "beforeIos27UnificationSha256": "d01f3351de5b229f898a26fb07a2a9850c8c12868dcfd4b1921227346213a840",
+      "latestReview": "Unify iOS 27 GlassButton and GlassButtonGroup onto iOS 26 LiquidButton and Ios26FusionGroup with parameter overrides preserving visuals and interactions."
     },
     {
       "path": "android/sample/src/main/java/dev/liquidglass/sample/Ios27TextFieldsExample.kt",
@@ -2080,7 +2101,7 @@
     {
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassBackdrop.kt",
       "baselineSha256": null,
-      "mergedSha256": "de50bad1d981f817ea687a4cd21083da004fd536e8b7a34ed35c48cd91d8cd07",
+      "mergedSha256": "a4864b869658632814557b217ac95da6357ec1e57d6c94e34e50018a6062c9eb",
       "reason": "New standard boundary, host integration, provenance or migration validation.",
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/Ios27Glass.kt",
       "beforeLibraryApiSha256": "b223d5d7d5a86b56a90beff3b420f8a11de42753fd43bab964f7763b2de6c26c",
@@ -2196,7 +2217,7 @@
     {
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/DockHighlight.kt",
       "baselineSha256": null,
-      "mergedSha256": "b53e11f9ff3c67e9994104735066f7858315a7745601843835cf8026714a7a8d",
+      "mergedSha256": "06afe2e64607a7900a2fd3e6d02f9486be9ada26e7c4a49de552eab6b3ea8d14",
       "reason": "User-authorized dock/popup correction; remember DockAppearance layer lambda to avoid staticCompositionLocalOf subtree invalidations; scale Track highlight with progress via dockHighlightStyle.",
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/Ios27NavigationDock.kt",
       "beforeLibraryApiSha256": "4866545a59be884b8a5c56455143b27df3aa9ab0c6487c2f9e83bb446b74ad28",
@@ -2223,7 +2244,7 @@
     {
       "path": "android/liquidglass-ios27/src/test/java/dev/liquidglass/Ios27DockBodyTest.kt",
       "baselineSha256": null,
-      "mergedSha256": "cdc944a07b009b36c2b4c572d943c69fa4b30ede9f46ae20a2654dd3c04489b3",
+      "mergedSha256": "19e80c2bf79662f58a5ec2d3955791bc6980d3ed254226b3ec87cdc92dc9d0f3",
       "reason": "User-authorized dock/popup correction, regression tests or documentation.",
       "previousPath": "liquidglass-ios27/src/test/java/dev/liquidglass27/glass/Ios27DockBodyTest.kt",
       "beforeLibraryApiSha256": "22a798167731aaf8a7842939cd88d450f2f3aa526b3e0bd07ca0ced6f659672e",
@@ -2249,7 +2270,7 @@
     },
     {
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GooButtonGroup.kt",
-      "mergedSha256": "3a578d5cc3b29d2eb2bdf793dcf889e2735aa7cf95e21e9c34071e0ce6a9d69d",
+      "mergedSha256": "4dba77c30de30e89ca2089393fefae84557d89fed86174a787f85fa9662e348b",
       "reason": "Generic Goo button groups and physical grouping regression coverage",
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/GooButtonGroup.kt",
       "beforeLibraryApiSha256": "8b7e7f51b8ad7ebd00a99920b95f78a9d4cd23c799c61a3717ad143ddfffde18",
@@ -2265,11 +2286,13 @@
     },
     {
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/FlClashDockShape.kt",
-      "mergedSha256": "90aa3cd62a8636bf0fd193209495bd643f589733998c05946422d04f8a87b9cb",
+      "mergedSha256": null,
       "reason": "Native Android Path adapter for original dock contour and Sketch optical corner radii",
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/FlClashDockShape.kt",
       "beforeLibraryApiSha256": "a5a6743bb6ceb19cf8d9d7763ba0c1c0fb7f042feadc782a7489fa414f975ccd",
-      "libraryApiReview": "docs/component-library-changes.json"
+      "libraryApiReview": "docs/component-library-changes.json",
+      "removed": true,
+      "latestReview": "Renamed to GlassDockShape and shared by both iOS 26 and iOS 27 GlassTabBar."
     },
     {
       "path": "android/liquidglass/src/main/java/dev/liquidglass/rendering/GlassHighlight.kt",
@@ -2303,7 +2326,7 @@
     },
     {
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassModalSurface.kt",
-      "mergedSha256": "ee3a895dd1123983ad36d568f28a1cfff27bf0df233bd8d2d88d70f4f70fbdee",
+      "mergedSha256": "85388c54b9c2d0c8ec2473dfd8e0496b8ecca96269ba0a6d0ff66a7106e33a07",
       "reason": "User authorized all iOS26 popup/modal hosts to use iOS27 framework and iOS26 highlight; minimum Android13",
       "baselineSha256": null,
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/GlassModalSurface.kt",
@@ -2348,16 +2371,20 @@
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/Ios26FusionGroup.kt",
       "reason": "Restore iOS26 fusion using neck-only geometry and rendering, observing the unchanged original per-button material/input/transform",
       "baselineSha256": null,
-      "mergedSha256": "74dd7e1fe53a1ce619d5269e7c55f15f75eb3cdc856cef3e9aed2f72b3e780bf",
+      "mergedSha256": "2b11aaa1b08f32b91dc62dda283094a19019368b960dc7e3949691c5a974e200",
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/Ios26FusionGroup.kt",
       "beforeLibraryApiSha256": "3164a0509ee2d00df1d83aa1a675cf2e5caad11f96c3b7cac878e3a6e9f77c66",
-      "libraryApiReview": "docs/component-library-changes.json"
+      "libraryApiReview": "docs/component-library-changes.json",
+      "beforeIos27UnificationSha256": "74dd7e1fe53a1ce619d5269e7c55f15f75eb3cdc856cef3e9aed2f72b3e780bf",
+      "latestReview": "Unify iOS 27 GlassButton and GlassButtonGroup onto iOS 26 LiquidButton and Ios26FusionGroup with parameter overrides preserving visuals and interactions."
     },
     {
       "path": "android/liquidglass/src/main/java/dev/liquidglass/rendering/LiquidButtonFusion.kt",
       "reason": "Restore iOS26 fusion using neck-only geometry and rendering, observing the unchanged original per-button material/input/transform",
       "baselineSha256": null,
-      "mergedSha256": "1e198bdf5164a9929d9ae8e2e55cc8e5c9776ab52c4cd6c3ba02359e7bc04b84"
+      "mergedSha256": "2e53829e8798c389cc4a2ae9bdae11b0fd3fc9bf7b2a21594a2060d4c4ea53d0",
+      "beforeIos27UnificationSha256": "1e198bdf5164a9929d9ae8e2e55cc8e5c9776ab52c4cd6c3ba02359e7bc04b84",
+      "latestReview": "Unify iOS 27 GlassButton and GlassButtonGroup onto iOS 26 LiquidButton and Ios26FusionGroup with parameter overrides preserving visuals and interactions."
     },
     {
       "path": "android/liquidglass-ios27/src/main/assets/shaders/ios26_fusion_feather.agsl",
@@ -2453,7 +2480,7 @@
     {
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassTabBar.kt",
       "baselineSha256": null,
-      "mergedSha256": "1c7549281174d70341a640cc271e637014d7e44280bf5e210e1d2c48f5069715",
+      "mergedSha256": "b41417c0f70732fe1fb73775af746d1301c3577ce38cc36690541ff4c1248bac",
       "reason": "Merge MeloX and common navigation into one renderer; remember tab maps/lambdas and allow sharing an external LayerBackdrop in GlassTabBarScaffold to avoid double screen recording.",
       "previousPath": "liquidglass-ios27/src/main/java/dev/liquidglass27/glass/UnifiedGlassTabBar.kt",
       "beforeLibraryApiSha256": "d19d952655e5182ac0e7a4ec330247e6ae746c95983e4351e7ca28b508a06f32",
@@ -2589,15 +2616,19 @@
     {
       "path": "android/liquidglass/src/main/java/com/zeaze/tianyinwallpaper/catalog/components/LiquidButton.kt",
       "baselineSha256": "01705f9080a67ac36727ce858c9c1b8406aeba44b368f8629da52d904200b826",
-      "mergedSha256": "7d8115f21527598be1177b90577a7c2b3e0b3384dece95f3a6e5374433e4b823",
-      "reason": "Component library 2.0: canonical API, no compatibility aliases, one tab bar renderer, audited obsolete-code removal"
+      "mergedSha256": "73e431e1e916660fe827a1a12be1b233826d6dd2f6df1a577f1b772452e088e1",
+      "reason": "Component library 2.0: canonical API, no compatibility aliases, one tab bar renderer, audited obsolete-code removal",
+      "beforeIos27UnificationSha256": "7d8115f21527598be1177b90577a7c2b3e0b3384dece95f3a6e5374433e4b823",
+      "latestReview": "Unify iOS 27 GlassButton and GlassButtonGroup onto iOS 26 LiquidButton and Ios26FusionGroup with parameter overrides preserving visuals and interactions."
     },
     {
       "path": "android/liquidglass/src/main/java/com/zeaze/tianyinwallpaper/catalog/components/LiquidButtonCore.kt",
       "baselineSha256": "27486da15f44f5f41d632d6e498c6c6fa9ad9abc1c86db711d296be7f67da89a",
-      "mergedSha256": "5feb35132a9abfbdb4f393c0284ae616e1bbbe4c4fd1ec33721f1546995aa784",
+      "mergedSha256": "65f9c751c2f4463f8cd7544de56fffeb0d9aeff7d9584373b056b3641e03b06b",
       "reason": "Component library 2.0: canonical API, no compatibility aliases, one tab bar renderer, audited obsolete-code removal",
-      "deepCleanupReview": "docs/deep-cleanup-changes.json"
+      "deepCleanupReview": "docs/deep-cleanup-changes.json",
+      "beforeIos27UnificationSha256": "5feb35132a9abfbdb4f393c0284ae616e1bbbe4c4fd1ec33721f1546995aa784",
+      "latestReview": "Unify iOS 27 GlassButton and GlassButtonGroup onto iOS 26 LiquidButton and Ios26FusionGroup with parameter overrides preserving visuals and interactions."
     },
     {
       "path": "android/liquidglass/src/main/java/com/zeaze/tianyinwallpaper/catalog/components/PlainFallbackControls.kt",
@@ -2697,16 +2728,19 @@
     {
       "path": "docs/guides/component-library.md",
       "baselineSha256": null,
-      "mergedSha256": "7424fed88f2c24cb8960749202e42b6e0d7c11ad664ab00fa9a6c9c74862f60b",
+      "mergedSha256": "8d0a8226a3151481b5623aca7933f7a2b23100ad7d53de18595d4f5f83056d44",
       "reason": "Component library 2.0: canonical API, no compatibility aliases, one tab bar renderer, audited obsolete-code removal",
       "deepCleanupReview": "docs/deep-cleanup-changes.json",
-      "latestReview": "Document font-free library packaging and host-controlled fonts."
+      "latestReview": "Unify iOS 27 GlassButton and GlassButtonGroup onto iOS 26 LiquidButton and Ios26FusionGroup with parameter overrides preserving visuals and interactions.",
+      "beforeIos27UnificationSha256": "7424fed88f2c24cb8960749202e42b6e0d7c11ad664ab00fa9a6c9c74862f60b"
     },
     {
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassComponents.kt",
       "baselineSha256": null,
-      "mergedSha256": "480c710830a5fd4ae46b2f9728f096a68b66bf99068b529c625907af369df098",
-      "reason": "Component library 2.0: canonical API, no compatibility aliases, one tab bar renderer, audited obsolete-code removal"
+      "mergedSha256": "1d7b135184b4609ee4b3f31b703acff8c1d5c917af65855919f3f6798c2ab4a7",
+      "reason": "Component library 2.0: canonical API, no compatibility aliases, one tab bar renderer, audited obsolete-code removal",
+      "beforeIos27UnificationSha256": "480c710830a5fd4ae46b2f9728f096a68b66bf99068b529c625907af369df098",
+      "latestReview": "Unify iOS 27 GlassButton and GlassButtonGroup onto iOS 26 LiquidButton and Ios26FusionGroup with parameter overrides preserving visuals and interactions."
     },
     {
       "path": "android/liquidglass-ios27/src/main/resources/META-INF/liquidglass-ui/LICENSE",
@@ -2757,8 +2791,10 @@
     {
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassEffects.kt",
       "baselineSha256": null,
-      "mergedSha256": "4326369af580ca63a44f2d7fe6acf41fea079099a6f896b39f4c88e77cda0e7e",
-      "reason": "Independent overall standard, material and highlight selection; preserve existing shared motion"
+      "mergedSha256": "17cf8e4c8d67a40ad2db5deddf854821872ea0a240b9ca0af38cbe8f577eeffe",
+      "reason": "Independent overall standard, material and highlight selection; preserve existing shared motion",
+      "beforeIos27UnificationSha256": "4326369af580ca63a44f2d7fe6acf41fea079099a6f896b39f4c88e77cda0e7e",
+      "latestReview": "Unify iOS 27 GlassButton and GlassButtonGroup onto iOS 26 LiquidButton and Ios26FusionGroup with parameter overrides preserving visuals and interactions."
     },
     {
       "path": "android/liquidglass-ios27/src/test/java/dev/liquidglass/GlassEffectsTest.kt",
@@ -2808,7 +2844,7 @@
     {
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/ButtonDrag.kt",
       "baselineSha256": null,
-      "mergedSha256": "d608ef2bfab0c8debfa7e4b0b7f4a4dc640bd1c44a2c2374d06afcdcb9c500ef",
+      "mergedSha256": "2b634c070191eabf8f997d8a853a32267349dbdbfa34af2b1a31644491991332",
       "reason": "Remove original 27 button motion (#3); bind adapted former 27-material motion (#1) to 26 and former 26-material directional motion (#2) to 27, with smooth extra-stretch limit; material-independent routing",
       "deepCleanupReview": "docs/deep-cleanup-changes.json"
     },
@@ -2853,7 +2889,7 @@
     {
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/ButtonContour.kt",
       "baselineSha256": null,
-      "mergedSha256": "4de55a577b5330f12dfa0a4d585efd1407eed7e8279e56133d8b1fa5a26b2af9",
+      "mergedSha256": "2f991b44d3760bd317be59921a8dd717ec1adfa65a8caf9186d7a821a7d2364c",
       "reason": "Decouple actual button contours from material: preset 26 reflows the capsule and preset 27 stretches its original contour; synchronize standalone/Goo/rim/refraction/feather geometry and refresh backdrop clip provider"
     },
     {
@@ -3067,13 +3103,15 @@
     {
       "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GooPaintLayer.kt",
       "baselineSha256": null,
-      "mergedSha256": "37c103f77dafb4b067894015fe582e6d771b7485fae45c4f9ef4021fe0b60e02",
-      "reason": "Expand shared Goo material paint bounds with live button contours; preserve unlimited drag, foreground layout and input coordinates"
+      "mergedSha256": null,
+      "reason": "Expand shared Goo material paint bounds with live button contours; preserve unlimited drag, foreground layout and input coordinates",
+      "removed": true,
+      "latestReview": "Pruned dead iOS 27 standalone button/Goo stack after unifying onto LiquidButton + Ios26FusionGroup."
     },
     {
       "path": "android/liquidglass-ios27/src/test/java/dev/liquidglass/GooPaintBoundsTest.kt",
       "baselineSha256": null,
-      "mergedSha256": "66a195411e5cf04c9b82a861185c6da04e73f311bfc108068ff1577927b313b4",
+      "mergedSha256": "4cc84b7b430e4401bb09f721fcce97a0b545187d17cf6d792b95fecedf5a1e85",
       "reason": "Expand shared Goo material paint bounds with live button contours; preserve unlimited drag, foreground layout and input coordinates"
     },
     {
@@ -3143,6 +3181,21 @@
       "fusionCaptureReview": "docs/audits/changes/tabbar-fusion-capture-continuity.json",
       "fourDirectionOverflowReview": "docs/audits/changes/tabbar-four-direction-overflow.json",
       "captureOnlyScopeReview": "docs/audits/changes/tabbar-capture-only-scope.json"
+    },
+    {
+      "path": "android/liquidglass-ios27/src/test/java/dev/liquidglass/GlassButtonUnificationTest.kt",
+      "baselineSha256": null,
+      "mergedSha256": "61258957077ac403c5264c9bf1bba19ae8bcd265b5c3d6fcbe4d90ba2f7d02ff",
+      "reason": "Unify iOS 27 GlassButton and GlassButtonGroup onto iOS 26 LiquidButton and Ios26FusionGroup with parameter overrides preserving visuals and interactions.",
+      "date": "2026-12-22"
+    },
+    {
+      "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassDockShape.kt",
+      "baselineSha256": null,
+      "mergedSha256": "91c51c1d5bc88b4ffea3397ce888b47513e9237d9b5e7218002768e852e20521",
+      "previousPath": "android/liquidglass-ios27/src/main/java/dev/liquidglass/FlClashDockShape.kt",
+      "reason": "Rename FlClashDockShape to GlassDockShape and share across iOS 26 and iOS 27 GlassTabBar.",
+      "date": "2026-12-22"
     }
   ],
   "nativeExamplesRevision": {
@@ -3238,7 +3291,7 @@
     {
       "path": "android/liquidglass/src/main/java/com/zeaze/tianyinwallpaper/catalog/components/LiquidButtonCore.kt",
       "baselineSha256": "85c716d3f55e3d7f9d8d1202f08bca6cdb662a081275c1a97f8cc8cea8845cdf",
-      "mergedSha256": "5feb35132a9abfbdb4f393c0284ae616e1bbbe4c4fd1ec33721f1546995aa784",
+      "mergedSha256": "65f9c751c2f4463f8cd7544de56fffeb0d9aeff7d9584373b056b3641e03b06b",
       "authorization": "User explicitly requested fixing idle iOS26 glass modal button brightness",
       "reason": "Opt-in preservation of already processed backdrop colors; default false keeps prior behavior and fusion hooks",
       "date": "2026-11-03",
@@ -3247,7 +3300,9 @@
       "animationSwitchReview": "docs/animation-switch-changes.json",
       "buttonMotionRebindReview": "docs/button-motion-rebind-changes.json",
       "buttonContourDecoupleReview": "docs/button-contour-decouple-changes.json",
-      "deepCleanupReview": "docs/deep-cleanup-changes.json"
+      "deepCleanupReview": "docs/deep-cleanup-changes.json",
+      "beforeIos27UnificationSha256": "5feb35132a9abfbdb4f393c0284ae616e1bbbe4c4fd1ec33721f1546995aa784",
+      "latestReview": "Unify iOS 27 GlassButton and GlassButtonGroup onto iOS 26 LiquidButton and Ios26FusionGroup with parameter overrides preserving visuals and interactions."
     },
     {
       "path": "android/liquidglass/src/main/java/com/zeaze/tianyinwallpaper/catalog/components/LiquidGlassStyles.kt",
@@ -3281,8 +3336,10 @@
     {
       "path": "android/liquidglass/src/main/java/com/zeaze/tianyinwallpaper/catalog/components/LiquidButton.kt",
       "baselineSha256": "01705f9080a67ac36727ce858c9c1b8406aeba44b368f8629da52d904200b826",
-      "mergedSha256": "7d8115f21527598be1177b90577a7c2b3e0b3384dece95f3a6e5374433e4b823",
-      "libraryApiReview": "docs/component-library-changes.json"
+      "mergedSha256": "73e431e1e916660fe827a1a12be1b233826d6dd2f6df1a577f1b772452e088e1",
+      "libraryApiReview": "docs/component-library-changes.json",
+      "beforeIos27UnificationSha256": "7d8115f21527598be1177b90577a7c2b3e0b3384dece95f3a6e5374433e4b823",
+      "latestReview": "Unify iOS 27 GlassButton and GlassButtonGroup onto iOS 26 LiquidButton and Ios26FusionGroup with parameter overrides preserving visuals and interactions."
     },
     {
       "path": "android/liquidglass/src/main/java/com/zeaze/tianyinwallpaper/catalog/components/PlainFallbackControls.kt",

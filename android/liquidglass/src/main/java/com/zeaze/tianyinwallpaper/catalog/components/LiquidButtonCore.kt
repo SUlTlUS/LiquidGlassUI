@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.GraphicsLayerScope
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
@@ -51,6 +52,9 @@ import dev.liquidglass.rendering.LiquidButtonFusionMaterial
 import dev.liquidglass.rendering.LocalGlassButtonLighting
 import dev.liquidglass.rendering.LocalGlassButtonMotion
 import com.zeaze.tianyinwallpaper.backdrop.highlight.Highlight
+import com.zeaze.tianyinwallpaper.backdrop.shadow.Shadow
+
+private val DefaultButtonShadow = { Shadow.Default }
 
 @Composable
 internal fun LiquidButtonCore(
@@ -72,6 +76,8 @@ internal fun LiquidButtonCore(
     iconOffsetY: Dp,
     content: (@Composable RowScope.() -> Unit)?,
     enabled: Boolean = true,
+    showShadow: Boolean = true,
+    tintedHighlight: Boolean = tint.isSpecified,
 ) {
     val animationScope = rememberCoroutineScope()
     val motion = LocalGlassButtonMotion.current
@@ -85,51 +91,84 @@ internal fun LiquidButtonCore(
         style.pressedExpansion.value * buttonDensity, style.dragInitialDerivative)
     val lighting = LocalGlassButtonLighting.current?.invoke(customFrame?.contour)
     val fusion = LocalLiquidButtonFusion.current?.invoke(
-        LiquidButtonFusionMaterial(backdrop, style, tint, surfaceColor, luminanceState, customFrame?.effect))
+        LiquidButtonFusionMaterial(
+            backdrop = backdrop,
+            style = style,
+            tint = tint,
+            surface = surfaceColor,
+            luminance = luminanceState,
+            buttonEffect = customFrame?.effect,
+            tintedHighlight = tintedHighlight,
+            showShadow = showShadow,
+        )
+    )
+    val groupDrawsGlass = fusion?.ownsGlassSurface == true
+    val glassModifier = if (groupDrawsGlass) {
+        Modifier.graphicsLayer {
+            if (isInteractive && enabled) {
+                val progress = interactiveHighlight.pressProgress
+                val custom = customFrame
+                if (custom != null) {
+                    scaleX = custom.scaleX; scaleY = custom.scaleY
+                    translationX = custom.offset.x; translationY = custom.offset.y
+                } else {
+                    applyDefaultButtonTransform(interactiveHighlight, style)
+                }
+                fusion?.onTransform?.invoke(scaleX, scaleY, translationX, translationY, custom?.press ?: progress)
+            } else {
+                fusion?.onTransform?.invoke(1f, 1f, 0f, 0f, 0f)
+            }
+            clip = true
+            shape = customFrame?.contour ?: Capsule()
+        }
+    } else {
+        Modifier.drawBackdrop(
+            backdrop = backdrop,
+            shape = { customFrame?.contour ?: Capsule() },
+            highlight = if (lighting == null) ({ Highlight.Default }) else null,
+            shadow = if (showShadow) DefaultButtonShadow else null,
+            surfaceLayerBlock = lighting,
+            effects = {
+                if (!style.preserveBackdropColors) {
+                    luminanceState?.let { state ->
+                        colorControls(
+                            brightness = state.brightness,
+                            contrast = state.contrast,
+                            saturation = state.saturation
+                        )
+                    } ?: vibrancy()
+                }
+                blur(style.blurRadius.toPx())
+                lens(style.lensRadiusX.toPx(), style.lensRadiusY.toPx())
+            },
+            layerBlock = if (isInteractive && enabled) {
+                {
+                    val progress = interactiveHighlight.pressProgress
+                    val custom = customFrame
+                    if (custom != null) {
+                        scaleX = custom.scaleX; scaleY = custom.scaleY
+                        translationX = custom.offset.x; translationY = custom.offset.y
+                    } else {
+                        applyDefaultButtonTransform(interactiveHighlight, style)
+                    }
+                    fusion?.onTransform?.invoke(scaleX, scaleY, translationX, translationY, custom?.press ?: progress)
+                }
+            } else null,
+            onDrawSurface = {
+                if (tint.isSpecified) {
+                    drawRect(tint, blendMode = BlendMode.Hue)
+                    drawRect(tint.copy(alpha = 0.75f))
+                }
+                if (surfaceColor.isSpecified) drawRect(surfaceColor)
+            }
+        )
+    }
 
     Row(
         modifier
             .onSizeChanged { buttonSize = it }
             .then(fusion?.modifier ?: Modifier)
-            .drawBackdrop(
-                backdrop = backdrop,
-                shape = { customFrame?.contour ?: Capsule() },
-                highlight = if (lighting == null) ({ Highlight.Default }) else null,
-                surfaceLayerBlock = lighting,
-                effects = {
-                    if (!style.preserveBackdropColors) {
-                        luminanceState?.let { state ->
-                            colorControls(
-                                brightness = state.brightness,
-                                contrast = state.contrast,
-                                saturation = state.saturation
-                            )
-                        } ?: vibrancy()
-                    }
-                    blur(style.blurRadius.toPx())
-                    lens(style.lensRadiusX.toPx(), style.lensRadiusY.toPx())
-                },
-                layerBlock = if (isInteractive && enabled) {
-                    {
-                        val progress = interactiveHighlight.pressProgress
-                        val custom = customFrame
-                        if (custom != null) {
-                            scaleX = custom.scaleX; scaleY = custom.scaleY
-                            translationX = custom.offset.x; translationY = custom.offset.y
-                        } else {
-                            applyDefaultButtonTransform(interactiveHighlight, style)
-                        }
-                        fusion?.onTransform?.invoke(scaleX, scaleY, translationX, translationY, custom?.press ?: progress)
-                    }
-                } else null,
-                onDrawSurface = {
-                    if (tint.isSpecified) {
-                        drawRect(tint, blendMode = BlendMode.Hue)
-                        drawRect(tint.copy(alpha = 0.75f))
-                    }
-                    if (surfaceColor.isSpecified) drawRect(surfaceColor)
-                }
-            )
+            .then(glassModifier)
             .clickable(
                 enabled = enabled,
                 interactionSource = null,

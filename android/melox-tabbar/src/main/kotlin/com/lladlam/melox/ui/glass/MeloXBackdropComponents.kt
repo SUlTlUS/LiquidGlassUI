@@ -227,9 +227,6 @@ fun Modifier.meloXLiquidBottomBar(
     tint: Color,
     surfaceColor: Color,
     pressProgress: Float = 0f,
-    // 官方面板 lens 是固定 24dp；此参数仅为兼容既有调用点保留，不再参与 lens。
-    // （照搬官方之后 lens 值由本函数内部固定，不由调用方注入。）
-    refractionHeight: Dp = 24.dp,
     exportedBackdrop: LayerBackdrop? = null,
     panelDecoration: (androidx.compose.ui.graphics.drawscope.DrawScope.() -> Unit)? = null,
 ): Modifier {

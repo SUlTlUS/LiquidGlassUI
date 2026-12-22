@@ -125,6 +125,10 @@ class Ios27DockBodyTest {
         val bar = File("src/main/java/dev/liquidglass/GlassTabBar.kt").readText()
         assertTrue(bar.contains("outerShadow = !material27,"))
         assertFalse(bar.contains("outerShadow = !highlight27"))
+        assertTrue(bar.contains("GlassDockShape()"))
+        assertTrue(bar.contains("surfaceShape = appearance?.shape ?: dockShape,"))
+        assertFalse(bar.contains("FlClashDockShape"))
+        assertFalse(File("src/main/java/dev/liquidglass/FlClashDockShape.kt").exists())
 
         val optics = File("../melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/glass/MeloXBackdropComponents.kt").readText()
         val outer = optics.substringAfter("fun Modifier.meloXLiquidBottomBar(")

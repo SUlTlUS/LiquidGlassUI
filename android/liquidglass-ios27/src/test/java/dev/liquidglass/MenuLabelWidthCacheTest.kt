@@ -6,7 +6,7 @@ import org.junit.Test
 
 class MenuLabelWidthCacheTest {
     private fun actions(vararg labels: String): List<GlassMenuAction> =
-        labels.map { GlassMenuAction(text = it, symbol = "•", onClick = {}) }
+        labels.map { GlassMenuAction(text = it, glyph = "•", onClick = {}) }
 
     @Test
     fun staticLabelsAreMeasuredOnceAcrossThousandsOfAnimationFrames() {
@@ -78,7 +78,7 @@ class MenuLabelWidthCacheTest {
     @Test
     fun vectorOnlyGlyphReservesLeadingSpaceAndInvalidatesWidth() {
         val cache = MenuLabelWidthCache()
-        val plain = GlassMenuAction("Option", "", onClick = {})
+        val plain = GlassMenuAction("Option", onClick = {})
         val vector = plain.copy(vectorGlyph = GlassGlyph(emptyList()))
         assertEquals(false, menuHasLeadingGlyph(plain))
         assertEquals(true, menuHasLeadingGlyph(vector))

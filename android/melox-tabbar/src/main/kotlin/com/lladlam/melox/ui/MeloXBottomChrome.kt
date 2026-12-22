@@ -444,7 +444,6 @@ internal fun MeloXBottomChrome(
                             tint = bottomLiquidGlassTint(),
                             surfaceColor = navigationSurface,
                             pressProgress = 0f,
-                            refractionHeight = lerpDp(10.dp, 8.dp, bounceFrac),
                         ),
                 )
             }

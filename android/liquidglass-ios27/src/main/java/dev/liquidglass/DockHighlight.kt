@@ -43,7 +43,7 @@ internal fun rememberDockAppearance(dark: Boolean, tone: () -> Float = { if (dar
     val lights = remember(context) {
         List(LiquidBottomTabsSurface.entries.size) { ControlHighlightRenderer(context, dock = true) }
     }
-    val dockShape = remember { FlClashDockShape() }
+    val dockShape = remember { GlassDockShape() }
     val layer = remember(lights, density, dark, tone) {
         val block: GraphicsLayerScope.(LiquidBottomTabsSurface, Float) -> Unit = surface@ { surface, progress ->
             val style = dockHighlightStyle(surface, tone(), dark, progress)

@@ -9,10 +9,10 @@ import org.junit.Test
 
 /** FlClash popup.dart::_buildItem / _revealChecked / _buildLazyContent. */
 class FlClashMenuItemParityTest {
-    private val disabled = GlassMenuAction(text = "Disabled", symbol = "○")
-    private val selected = GlassMenuAction(text = "Selected", symbol = "●", selected = true) {}
+    private val disabled = GlassMenuAction(text = "Disabled", glyph = "○")
+    private val selected = GlassMenuAction(text = "Selected", glyph = "●", selected = true) {}
     private val folder = GlassMenuAction(
-        text = "Folder", symbol = "›", subActions = listOf(disabled),
+        text = "Folder", subActions = listOf(disabled),
     )
     private val actions = listOf(disabled, selected, folder)
 

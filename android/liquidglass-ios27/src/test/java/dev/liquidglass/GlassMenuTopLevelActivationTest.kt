@@ -10,7 +10,7 @@ class GlassMenuTopLevelActivationTest {
         depth = depth,
         bounds = Rect(0f, 0f, 200f, 400f),
         actions = List(3) { i ->
-            GlassMenuAction(text = "Item " + i, symbol = "•", onClick = {})
+            GlassMenuAction(text = "Item " + i, glyph = "•", onClick = {})
         },
         rowTopPx = 0f,
         rowHeightPx = 53f,

@@ -1,9 +1,5 @@
 package dev.liquidglass
 
-import android.graphics.Path
-import android.graphics.RectF
-import android.graphics.RenderEffect
-import android.graphics.RuntimeShader
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
@@ -11,13 +7,12 @@ import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asComposePath
-import androidx.compose.ui.graphics.asComposeRenderEffect
 import androidx.compose.ui.graphics.drawscope.clipPath
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.layout
@@ -25,8 +20,11 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.IntRect
+import androidx.compose.ui.unit.IntSize
 import com.zeaze.tianyinwallpaper.backdrop.drawBackdrop
 import com.zeaze.tianyinwallpaper.backdrop.effects.*
+import com.zeaze.tianyinwallpaper.backdrop.shadow.Shadow
 import dev.liquidglass.rendering.*
 import kotlin.math.*
 
@@ -35,7 +33,8 @@ private data class OriginalButtonTransform(
     val x: Float = 0f, val y: Float = 0f, val press: Float = 0f,
 )
 
-private class FusionButton(val material: LiquidButtonFusionMaterial) {
+private class FusionButton(material: LiquidButtonFusionMaterial) {
+    var material by mutableStateOf(material)
     var bounds by mutableStateOf(Rect.Zero)
     var transform by mutableStateOf(OriginalButtonTransform())
     var coordinates: LayoutCoordinates? = null
@@ -64,7 +63,44 @@ private class FusionRegistry {
     }
 }
 
-/** Original iOS26 buttons draw themselves. Only newly formed necks are painted above them. */
+internal fun fusionPaintBounds(viewport: IntSize, pills: List<GlassPill>, blendsDp: List<Float>, density: Float): IntRect {
+    // Keep at least 24dp paint-only margin around live contours so unlimited drag,
+    // outer shadows, and sketch_goo_lens halfMinor/bevel match the original 27 Goo layer
+    // without adding any layout padding.
+    val margin = max(24f, 2f + (blendsDp.maxOrNull() ?: 0f).coerceAtLeast(0f) * .25f) * density
+    var left = 0f
+    var top = 0f
+    var right = viewport.width.toFloat()
+    var bottom = viewport.height.toFloat()
+    for (pill in pills) {
+        left = minOf(left, pill.centerX - pill.halfWidth - margin)
+        top = minOf(top, pill.centerY - pill.halfHeight - margin)
+        right = maxOf(right, pill.centerX + pill.halfWidth + margin)
+        bottom = maxOf(bottom, pill.centerY + pill.halfHeight + margin)
+    }
+    return IntRect(floor(left).toInt(), floor(top).toInt(), ceil(right).toInt(), ceil(bottom).toInt())
+}
+
+internal fun fusionColorRuns(colors: List<Pair<Color, Color>>): List<IntRange> {
+    if (colors.isEmpty()) return emptyList()
+    val runs = mutableListOf<IntRange>()
+    var start = 0
+    for (i in 1 until colors.size) {
+        if (colors[i] != colors[i - 1]) {
+            runs.add(start until i)
+            start = i
+        }
+    }
+    runs.add(start until colors.size)
+    return runs
+}
+
+/**
+ * Unified single-pass button fusion for both iOS 26 and iOS 27.
+ * Buttons keep their own LiquidButtonCore layout, input, foreground and press glow;
+ * the group draws one continuous SDF glass layer behind content so fusion refraction
+ * matches original iOS 27 Goo with zero seam or bevel discontinuity.
+ */
 @RequiresApi(33)
 @Composable
 fun Ios26FusionGroup(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
@@ -74,17 +110,53 @@ fun Ios26FusionGroup(modifier: Modifier = Modifier, content: @Composable BoxScop
         registry.coordinates = it
         registry.buttons.forEach(registry::locate)
     }) {
+        val buttons = registry.buttons.filter { it.bounds.width > 0f && it.bounds.height > 0f }
+        val pills = buttons.map { it.pill() }
+        // Color does not divide geometry; optics and sampling boundaries still do.
+        val rows = gooButtonBatches(pills, buttons.map {
+            it.material.copy(
+                tint = Color.Unspecified,
+                surface = Color.Unspecified,
+                buttonEffect = null,
+                tintedHighlight = false,
+            )
+        })
+        if (rows.isNotEmpty()) {
+            BoxWithConstraints(Modifier.matchParentSize()) {
+                val viewport = IntSize(constraints.maxWidth, constraints.maxHeight)
+                for (row in rows) {
+                    val group = row.map { buttons[it] }
+                    val shapes = row.map { pills[it] }
+                    val blends = (1 until group.size).map { i ->
+                        val press = max(group[i - 1].transform.press, group[i].transform.press).coerceIn(0f, 1f)
+                        8f + 8f * press
+                    }
+                    FusionBatchLayer(
+                        viewport = viewport,
+                        group = group,
+                        pills = shapes,
+                        blendsDp = blends,
+                        density = density,
+                    )
+                }
+            }
+        }
         CompositionLocalProvider(LocalLiquidButtonFusion provides { material ->
-            val button = remember(registry, material) { FusionButton(material) }
-            DisposableEffect(button) {
+            val button = remember(registry) { FusionButton(material) }
+            SideEffect { button.material = material }
+            DisposableEffect(registry, button) {
                 registry.buttons.add(button)
                 onDispose { registry.buttons.remove(button) }
             }
-            remember(button) {
-                LiquidButtonFusionAttachment(Modifier.onGloballyPositioned {
-                    button.coordinates = it
-                    registry.locate(button)
-                }) { sx, sy, x, y, press ->
+            val ownsSurface = button in registry.buttons && button.bounds.width > 0f && button.bounds.height > 0f
+            remember(button, ownsSurface) {
+                LiquidButtonFusionAttachment(
+                    modifier = Modifier.onGloballyPositioned {
+                        button.coordinates = it
+                        registry.locate(button)
+                    },
+                    ownsGlassSurface = ownsSurface,
+                ) { sx, sy, x, y, press ->
                     if (sx.isFinite() && sy.isFinite() && x.isFinite() && y.isFinite() &&
                         press.isFinite() && sx > 0f && sy > 0f) {
                         button.transform = OriginalButtonTransform(sx, sy, x, y, press)
@@ -92,128 +164,140 @@ fun Ios26FusionGroup(modifier: Modifier = Modifier, content: @Composable BoxScop
                 }
             }
         }) { content() }
-
-        val buttons = registry.buttons.filter { it.bounds.width > 0 && it.bounds.height > 0 }
-        val rects = buttons.map { it.painted() }
-        val pills = buttons.map { it.pill() }
-        // Color does not divide geometry; optics and sampling boundaries still do.
-        val rows = gooButtonBatches(pills, buttons.map {
-            it.material.copy(tint = Color.Unspecified, surface = Color.Unspecified, buttonEffect = null)
-        })
-        for (row in rows) for (pair in row.zipWithNext()) {
-            val a = rects[pair.first]
-            val b = rects[pair.second]
-            val press = max(buttons[pair.first].transform.press, buttons[pair.second].transform.press).coerceIn(0f, 1f)
-            val blend = 8f + 8f * press
-            if (b.left - a.right < blend * density) {
-                key(buttons[pair.first], buttons[pair.second]) {
-                    val cache = remember { GooRowPathCache() }
-                    val pa = pills[pair.first]
-                    val pb = pills[pair.second]
-                    val connection = remember(pa, pb, blend, density) { fusionConnection(pa, pb, blend, density, cache) }
-                    if (connection != null) Box(Modifier.matchParentSize()) {
-                        FusionNeck(buttons[pair.first].material, buttons[pair.second].material, connection, blend)
-                    }
-                }
-            }
-        }
     }
 }
 
-private class FusionConnection(
-    val bounds: Rect, val outline: Path, val pills: List<GlassPill>,
-)
-
-private fun fusionConnection(a: GlassPill, b: GlassPill, blend: Float, density: Float, cache: GooRowPathCache): FusionConnection? {
-    val union = gooRowOutline(listOf(a, b), listOf(blend), density, cache)
-    val bodies = Path().apply {
-        addPath(cache.pill(0, a) { buttonPillOutline(a) })
-        addPath(cache.pill(1, b) { buttonPillOutline(b) })
-    }
-    val neck = Path()
-    if (!neck.op(union, bodies, Path.Op.DIFFERENCE) || neck.isEmpty) return null
-    val area = RectF().also { neck.computeBounds(it, true) }
-    if (area.width() < .1f || area.height() < .1f) return null
-    // Include the feathered attachment plus refraction lookups. No hard patch edge is painted.
-    val pad = (32f + 8f) * density
-    val left = floor(area.left - pad)
-    val top = floor(area.top - pad)
-    val bounds = Rect(left, top, ceil(area.right + pad), ceil(area.bottom + pad))
-    val shiftA = a.copy(centerX = a.centerX - left, centerY = a.centerY - top)
-    val shiftB = b.copy(centerX = b.centerX - left, centerY = b.centerY - top)
-    union.offset(-left, -top)
-    return FusionConnection(bounds, union, listOf(shiftA, shiftB))
-}
-
+@RequiresApi(33)
 @Composable
-private fun FusionNeck(material: LiquidButtonFusionMaterial, other: LiquidButtonFusionMaterial,
-    geometry: FusionConnection, blend: Float) {
+private fun FusionBatchLayer(
+    viewport: IntSize,
+    group: List<FusionButton>,
+    pills: List<GlassPill>,
+    blendsDp: List<Float>,
+    density: Float,
+) {
     val context = LocalContext.current
-    val density = LocalDensity.current.density
     val shader = remember(context) {
         context.assets.open("shaders/sketch_goo_lens.agsl").bufferedReader().use { it.readText() }
     }
-    val feather = remember(context) {
-        RuntimeShader(context.assets.open("shaders/ios26_fusion_feather.agsl").bufferedReader().use { it.readText() })
+    val bounds = fusionPaintBounds(viewport, pills, blendsDp, density)
+    val origin = Offset(bounds.left.toFloat(), bounds.top.toFloat())
+    val localPills = remember(pills, origin) {
+        if (origin == Offset.Zero) pills else pills.map {
+            it.copy(centerX = it.centerX - origin.x, centerY = it.centerY - origin.y)
+        }
     }
-    val contour = remember(geometry) { menuHighlightShape(geometry.outline) }
-    val lighting = if (currentGlassHighlight() == GlassMenuHighlight.Ios26)
-        Modifier.drawGlassHighlight(shape = { contour })
-    else rememberFlClashControlHighlight(GlassStyle.regular(isGlassDarkTheme()), 0f,
-        geometry.pills, listOf(blend), null, null, geometry.outline,
-        androidx.compose.ui.geometry.Offset.Unspecified, 0f)
+    val rowCache = remember(density) { GooRowPathCache() }
+    val unionPath = remember(localPills, blendsDp, density) {
+        gooRowOutline(localPills, blendsDp, density, rowCache)
+    }
+    val primary = group.first().material
+    val dark = isGlassDarkTheme()
+    val highlight26 = currentGlassHighlight() == GlassMenuHighlight.Ios26
+    val unionShape = remember(unionPath, highlight26, primary.showShadow) {
+        if (highlight26 || primary.showShadow) menuHighlightShape(unionPath) else null
+    }
+    val batchHighlightStyle = remember(dark, group.map { it.material.tintedHighlight }) {
+        if (group.all { it.material.tintedHighlight }) GlassStyle.tinted(Color.Transparent, dark)
+        else GlassStyle.regular(dark)
+    }
+    val lighting = if (highlight26) {
+        Modifier.drawGlassHighlight(shape = { unionShape!! })
+    } else {
+        rememberFlClashControlHighlight(
+            style = batchHighlightStyle,
+            cornerDp = 0f,
+            pills = localPills,
+            blendsDp = blendsDp,
+            morph = null,
+            outline = null,
+            nativePath = unionPath,
+            glow = Offset.Unspecified,
+            glowStrength = 0f,
+        )
+    }
     val opticalShape = remember { SketchGlassShape(null, CornerSize(0f)) }
-    val mixedColors = material.tint != other.tint || material.surface != other.surface
-    val bodyPaths = remember(geometry, mixedColors) {
-        if (!mixedColors) emptyList() else geometry.pills.map { pill ->
-            buttonPillOutline(pill).asComposePath()
+    val colorPairs = group.map { it.material.tint to it.material.surface }
+    val colorRuns = remember(colorPairs) { fusionColorRuns(colorPairs) }
+    val runCaches = remember(density) { List(6) { GooRowPathCache() } }
+    val mixedRegions = remember(localPills, blendsDp, colorRuns, density) {
+        if (colorRuns.size <= 1) emptyList() else colorRuns.map { run ->
+            gooRowOutline(
+                localPills.subList(run.first, run.last + 1),
+                (run.first until run.last).map { blendsDp.getOrElse(it) { 0f } },
+                density,
+                runCaches[run.first],
+            ).asComposePath() to colorPairs[run.first]
         }
     }
-    Canvas(Modifier.layout { measurable, constraints ->
-        val bounds = geometry.bounds
-        val child = measurable.measure(Constraints.fixed(bounds.width.toInt(), bounds.height.toInt()))
-        layout(constraints.maxWidth, constraints.maxHeight) { child.place(bounds.left.toInt(), bounds.top.toInt()) }
-    }.drawWithCache {
-        val outline = geometry.outline.asComposePath()
-        onDrawWithContent { clipPath(outline) { this@onDrawWithContent.drawContent() } }
-    }.graphicsLayer {
-        val a = geometry.pills[0]
-        val b = geometry.pills[1]
-        feather.setFloatUniform("uPillA", a.centerX, a.centerY, a.halfWidth, a.halfHeight)
-        feather.setFloatUniform("uPillB", b.centerX, b.centerY, b.halfWidth, b.halfHeight)
-        fun bindScale(name: String, pill: GlassPill) {
-            val stretched = usesStretchedButtonContour(pill.buttonEffect)
-            feather.setFloatUniform(name, if (stretched) pill.halfWidth / pill.restHalfWidth else 1f,
-                if (stretched) pill.halfHeight / pill.restHalfHeight else 1f)
-        }
-        bindScale("uScaleA", a)
-        bindScale("uScaleB", b)
-        feather.setFloatUniform("uBlend", blend * density)
-        feather.setFloatUniform("uDensity", density)
-        // Feather material and highlight together; neither leaves a rectangular patch edge.
-        renderEffect = RenderEffect.createRuntimeShaderEffect(feather, "uContent").asComposeRenderEffect()
-    }.then(lighting)
-        .drawBackdrop(material.backdrop, shape = { opticalShape }, effects = {
-            if (!material.style.preserveBackdropColors) {
-                material.luminance?.let { colorControls(brightness = it.brightness, contrast = it.contrast, saturation = it.saturation) }
-                    ?: vibrancy()
-            }
-            blur(material.style.blurRadius.toPx())
-            // This SDF refraction is restricted to the neck. Original button lens calls stay untouched.
-            gooAwareSketchLens(shader, null, null, geometry.pills, listOf(blend), density,
-                cornerPower = 2f, radiusPx = 0f, refractionDp = material.style.lensRadiusY.value,
-                bevelDp = material.style.lensRadiusX.value, dispersionDp = 0f, endShade = 0f)
-        }, highlight = null, shadow = null, onDrawSurface = {
-            fun paintColors(body: LiquidButtonFusionMaterial) {
-                if (body.tint.isSpecified) {
-                    drawRect(body.tint, blendMode = BlendMode.Hue)
-                    drawRect(body.tint.copy(alpha = .75f))
+    val shadowModifier = if (primary.showShadow && unionShape != null) {
+        Modifier.drawGlassShadow(shape = { unionShape }, shadow = { Shadow.Default })
+    } else Modifier
+
+    Canvas(
+        Modifier
+            .layout { measurable, constraints ->
+                val child = measurable.measure(
+                    Constraints.fixed(bounds.width.coerceAtLeast(1), bounds.height.coerceAtLeast(1)),
+                )
+                layout(constraints.maxWidth, constraints.maxHeight) {
+                    child.place(bounds.left, bounds.top)
                 }
-                if (body.surface.isSpecified) drawRect(body.surface)
             }
-            if (!mixedColors) paintColors(material) else {
-                clipPath(bodyPaths[0]) { paintColors(material) }
-                clipPath(bodyPaths[1]) { paintColors(other) }
+            .then(shadowModifier)
+            .drawWithCache {
+                val clip = unionPath.asComposePath()
+                onDrawWithContent { clipPath(clip) { this@onDrawWithContent.drawContent() } }
             }
-        })) {}
+            .then(lighting)
+            .drawBackdrop(
+                backdrop = primary.backdrop,
+                shape = { opticalShape },
+                effects = {
+                    // Match SketchMaterialCache.applyGoo stage order & optics for both 26 and 27:
+                    // blur first keeps padding = 0 so sketch_goo_lens aligns with pill SDF coordinates.
+                    blur(primary.style.blurRadius.toPx())
+                    gooAwareSketchLens(
+                        shaderText = shader,
+                        morph = null,
+                        outline = null,
+                        pills = localPills,
+                        blendsDp = blendsDp,
+                        densityPx = density,
+                        cornerPower = 2f,
+                        radiusPx = 0f,
+                        refractionDp = primary.style.lensRadiusX.value,
+                        bevelDp = primary.style.lensRadiusY.value,
+                        dispersionDp = 0f,
+                        endShade = 0f,
+                    )
+                    if (!primary.style.preserveBackdropColors) {
+                        primary.luminance?.let {
+                            colorControls(brightness = it.brightness, contrast = it.contrast, saturation = it.saturation)
+                        } ?: vibrancy()
+                    }
+                },
+                highlight = null,
+                shadow = null,
+                onDrawSurface = {
+                    fun paintColorPair(pair: Pair<Color, Color>) {
+                        val (tint, surface) = pair
+                        if (tint.isSpecified) {
+                            drawRect(tint, blendMode = BlendMode.Hue)
+                            drawRect(tint.copy(alpha = .75f))
+                        }
+                        if (surface.isSpecified) drawRect(surface)
+                    }
+                    if (mixedRegions.isEmpty()) {
+                        paintColorPair(colorPairs.first())
+                    } else {
+                        mixedRegions.forEach { (body, pair) ->
+                            if (pair.first.isSpecified || pair.second.isSpecified) {
+                                clipPath(body) { paintColorPair(pair) }
+                            }
+                        }
+                    }
+                },
+            ),
+    ) {}
 }

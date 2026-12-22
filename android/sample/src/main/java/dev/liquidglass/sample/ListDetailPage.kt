@@ -190,7 +190,7 @@ private fun ListDetailContent(dark: Boolean, onBack: () -> Unit) {
                                     }
                                     4 -> Ios27DisclosureIndicator(
                                         color = colors.accent,
-                                        variant = Ios27DisclosureVariant.Disclosure,
+                                        variant = Ios27IndicatorVariant.Disclosure,
                                     )
                                     5 -> ValuePill(dateLabel, 106.dp) { pickDate() }
                                     6 -> Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {

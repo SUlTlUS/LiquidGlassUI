@@ -14,7 +14,7 @@ class GooPaintBoundsTest {
     @Test fun normalButtonRetainsTheExistingPaintArea() {
         val frame = buttonDragTransform(GlassStandard.Ios27, rest, 0f, Offset.Zero, 1f)
         assertEquals(IntRect(0, 0, 240, 96),
-            gooPaintBounds(viewport, listOf(buttonPill(rest, frame, GlassStandard.Ios27)), emptyList(), 1f))
+            fusionPaintBounds(viewport, listOf(buttonPill(rest, frame, GlassStandard.Ios27)), emptyList(), 1f))
     }
 
     @Test fun unlimitedDragKeepsTheWholeContourInEveryDirection() {
@@ -23,17 +23,17 @@ class GooPaintBoundsTest {
         )) {
             val frame = buttonDragTransform(effect, rest, 1f, drag, 1f, limitDrag = false)
             val pill = buttonPill(rest, frame, effect)
-            val paint = gooPaintBounds(viewport, listOf(pill), emptyList(), 1f)
-            assertTrue(paint.left <= pill.centerX - pill.halfWidth - 2f)
-            assertTrue(paint.top <= pill.centerY - pill.halfHeight - 2f)
-            assertTrue(paint.right >= pill.centerX + pill.halfWidth + 2f)
-            assertTrue(paint.bottom >= pill.centerY + pill.halfHeight + 2f)
+            val paint = fusionPaintBounds(viewport, listOf(pill), emptyList(), 1f)
+            assertTrue(paint.left <= pill.centerX - pill.halfWidth - 24f)
+            assertTrue(paint.top <= pill.centerY - pill.halfHeight - 24f)
+            assertTrue(paint.right >= pill.centerX + pill.halfWidth + 24f)
+            assertTrue(paint.bottom >= pill.centerY + pill.halfHeight + 24f)
             assertTrue(paint.width > viewport.width || paint.height > viewport.height)
         }
     }
 
-    @Test fun includesBothEndsAndTheBlendMarginWithoutShrinkingTheViewport() {
+    @Test fun includesBothEndsAndThePaintMarginWithoutShrinkingTheViewport() {
         val pills = listOf(GlassPill(-10f, 48f, 22f, 40f), GlassPill(250f, 96f, 30f, 50f))
-        assertEquals(IntRect(-38, 0, 286, 152), gooPaintBounds(viewport, pills, listOf(16f), 1f))
+        assertEquals(IntRect(-56, -16, 304, 170), fusionPaintBounds(viewport, pills, listOf(16f), 1f))
     }
 }

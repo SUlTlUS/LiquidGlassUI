@@ -10,7 +10,7 @@ import org.junit.Test
 class GlassMenuGestureHitTest {
     private fun actions(count: Int): List<GlassMenuAction> =
         List(count) { index ->
-            GlassMenuAction(text = "Item $index", symbol = "•", onClick = {})
+            GlassMenuAction(text = "Item $index", glyph = "•", onClick = {})
         }
 
     private fun root() = GlassMenuHitLevel(

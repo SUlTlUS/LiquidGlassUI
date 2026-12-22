@@ -40,9 +40,6 @@ enum class Ios27IndicatorVariant {
     PopupMenu,
 }
 
-/** Compatibility name kept for callers that only use disclosure-style arrows. */
-typealias Ios27DisclosureVariant = Ios27IndicatorVariant
-
 private data class IndicatorSource(
     val width: Float,
     val height: Float,
@@ -80,7 +77,7 @@ fun Ios27IndicatorGlyph(
 fun Ios27DisclosureIndicator(
     modifier: Modifier = Modifier,
     color: Color = LocalIos27PageColors.current.secondaryLabel,
-    variant: Ios27DisclosureVariant = Ios27DisclosureVariant.DrillIn,
+    variant: Ios27IndicatorVariant = Ios27IndicatorVariant.DrillIn,
 ) {
     Ios27IndicatorGlyph(variant = variant, modifier = modifier, color = color)
 }

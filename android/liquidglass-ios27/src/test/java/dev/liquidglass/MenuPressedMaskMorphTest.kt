@@ -185,7 +185,6 @@ class MenuPressedMaskMorphTest {
         val source = sourceCode()
         assertFalse(source.contains("pressMaskAnimatable"))
         assertFalse(source.contains("pressMaskCoroutine"))
-        assertTrue(source.contains("GlassCaptureBehind("))
         assertTrue(source.contains("menuPressedHeaderMaskBounds("))
     }
 }

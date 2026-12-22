@@ -1,6 +1,5 @@
 package dev.liquidglass
 
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import com.zeaze.tianyinwallpaper.catalog.components.LiquidButtonStyle
@@ -59,11 +58,3 @@ internal fun buttonDragTransform(
         scaleY = restY + stretchY * resistanceY,
     )
 }
-
-@Composable
-internal fun buttonAnimationStandard() = LocalGlassEffects.current.buttonAnimation(LocalGlassStandard.current)
-
-internal fun elasticButtonTransform(state: ElasticPressState, bounds: Rect, density: Float, maxGrowthPx: Float = 16f * density) =
-    buttonDragTransform(state.animationStandard, bounds,
-        state.buttonPress.value, state.buttonDrag.value, density, hover = state.motion.hover.value,
-        maxGrowthPx = maxGrowthPx, limitDrag = state.limitButtonDrag)

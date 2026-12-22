@@ -20,7 +20,6 @@ $ios27Required = @(
     'dev/liquidglass/GlassBackdropKt',
     'dev/liquidglass/GlassRenderSceneKt',
     'dev/liquidglass/GlassComponentsKt',
-    'dev/liquidglass/GlassControlsKt',
     'dev/liquidglass/GooButtonGroupKt',
     'dev/liquidglass/DockHighlightKt',
     'dev/liquidglass/GlassTabBarKt',
@@ -32,7 +31,7 @@ $ios27Required = @(
     'dev/liquidglass/SketchMaterialCache',
     'dev/liquidglass/GlassGlyphs'
 )
-$ios27Assets = @('flclash_control_highlight', 'flclash_glass', 'flclash_glass_compat', 'sketch_contrast_tint', 'sketch_goo_lens')
+$ios27Assets = @('flclash_control_highlight', 'sketch_goo_lens', 'ios26_fusion_feather')
 function Read-ZipEntry($entry) {
     $inputStream = $entry.Open()
     $buffer = [System.IO.MemoryStream]::new()
@@ -72,7 +71,7 @@ if (!$ApkOnly) {
         foreach ($asset in $ios27Assets) {
             if (!$aar27.GetEntry("assets/shaders/$asset.agsl")) { throw "iOS 27 AAR missing shader: $asset" }
         }
-        Write-Output 'PASS: iOS 27 AAR includes mechanism classes and all five shaders.'
+        Write-Output 'PASS: iOS 27 AAR includes mechanism classes and all required shaders.'
     } finally { $aar27.Dispose() }
 }
 $defined = [System.Collections.Generic.HashSet[string]]::new()

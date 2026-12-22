@@ -4,6 +4,114 @@
   "mergedCommit": "7c37be469afe478071f5107b8613158ca3b8b43d",
   "frameworkChanges": [
     {
+      "kind": "ios27-reuse-ios26-mechanism",
+      "date": "2026-12-22",
+      "authorization": "User explicitly requested making iOS 27 reuse the same mechanism and interaction as iOS 26, adjusting parameters to preserve current visual effects and interactions without maintaining a separate stack.",
+      "reason": "Unify iOS 27 GlassButton and GlassButtonGroup onto iOS 26 LiquidButton and Ios26FusionGroup with parameter overrides preserving visuals and interactions.",
+      "notes": "docs/guides/component-library.md",
+      "files": [
+        {
+          "path": "android/liquidglass/src/main/java/com/zeaze/tianyinwallpaper/catalog/components/LiquidButton.kt",
+          "mergedSha256": "73e431e1e916660fe827a1a12be1b233826d6dd2f6df1a577f1b772452e088e1"
+        },
+        {
+          "path": "android/liquidglass/src/main/java/com/zeaze/tianyinwallpaper/catalog/components/LiquidButtonCore.kt",
+          "mergedSha256": "65f9c751c2f4463f8cd7544de56fffeb0d9aeff7d9584373b056b3641e03b06b"
+        },
+        {
+          "path": "android/liquidglass/src/main/java/dev/liquidglass/rendering/LiquidButtonFusion.kt",
+          "mergedSha256": "2e53829e8798c389cc4a2ae9bdae11b0fd3fc9bf7b2a21594a2060d4c4ea53d0"
+        },
+        {
+          "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassComponents.kt",
+          "mergedSha256": "1d7b135184b4609ee4b3f31b703acff8c1d5c917af65855919f3f6798c2ab4a7"
+        },
+        {
+          "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassEffects.kt",
+          "mergedSha256": "17cf8e4c8d67a40ad2db5deddf854821872ea0a240b9ca0af38cbe8f577eeffe"
+        },
+        {
+          "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/Ios26FusionGroup.kt",
+          "mergedSha256": "2b11aaa1b08f32b91dc62dda283094a19019368b960dc7e3949691c5a974e200"
+        },
+        {
+          "path": "android/liquidglass-ios27/src/test/java/dev/liquidglass/GlassButtonUnificationTest.kt",
+          "mergedSha256": "61258957077ac403c5264c9bf1bba19ae8bcd265b5c3d6fcbe4d90ba2f7d02ff"
+        },
+        {
+          "path": "android/sample/src/main/java/dev/liquidglass/sample/Ios27SheetsModal.kt",
+          "mergedSha256": "a525dfe10499dbc902fbce949df473769e881a0c8c92235915779bd63e44c329"
+        },
+        {
+          "path": "AGENTS.md",
+          "mergedSha256": "a112177ae85b95d3e42ad2e434eabc7677f4c6132a73b14b734019631955bcad"
+        },
+        {
+          "path": "docs/guides/component-library.md",
+          "mergedSha256": "8d0a8226a3151481b5623aca7933f7a2b23100ad7d53de18595d4f5f83056d44"
+        },
+        {
+          "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassDockShape.kt",
+          "mergedSha256": "91c51c1d5bc88b4ffea3397ce888b47513e9237d9b5e7218002768e852e20521"
+        },
+        {
+          "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/DockHighlight.kt",
+          "mergedSha256": "06afe2e64607a7900a2fd3e6d02f9486be9ada26e7c4a49de552eab6b3ea8d14"
+        },
+        {
+          "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassTabBar.kt",
+          "mergedSha256": "b41417c0f70732fe1fb73775af746d1301c3577ce38cc36690541ff4c1248bac"
+        },
+        {
+          "path": "android/liquidglass-ios27/src/test/java/dev/liquidglass/Ios27DockBodyTest.kt",
+          "mergedSha256": "19e80c2bf79662f58a5ec2d3955791bc6980d3ed254226b3ec87cdc92dc9d0f3"
+        },
+        {
+          "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/FlClashDockShape.kt",
+          "removed": true,
+          "mergedSha256": null
+        },
+        {
+          "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassControls.kt",
+          "removed": true,
+          "mergedSha256": null
+        },
+        {
+          "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GooPaintLayer.kt",
+          "removed": true,
+          "mergedSha256": null
+        },
+        {
+          "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GooButtonGroup.kt",
+          "mergedSha256": "4dba77c30de30e89ca2089393fefae84557d89fed86174a787f85fa9662e348b"
+        },
+        {
+          "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassPopup.kt",
+          "mergedSha256": "893db6422dace488bac64a2960be3240807faf2570f815d1abec0520c4cde74b"
+        },
+        {
+          "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/ButtonContour.kt",
+          "mergedSha256": "2f991b44d3760bd317be59921a8dd717ec1adfa65a8caf9186d7a821a7d2364c"
+        },
+        {
+          "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/ButtonDrag.kt",
+          "mergedSha256": "2b634c070191eabf8f997d8a853a32267349dbdbfa34af2b1a31644491991332"
+        },
+        {
+          "path": "android/liquidglass-ios27/src/main/java/dev/liquidglass/SketchGlassBridge.kt",
+          "mergedSha256": "b105e432709fce247610680dd345dddd3161acd3e92ea8694937e52f1c94e57a"
+        },
+        {
+          "path": "android/liquidglass-ios27/src/test/java/dev/liquidglass/GooPaintBoundsTest.kt",
+          "mergedSha256": "4cc84b7b430e4401bb09f721fcce97a0b545187d17cf6d792b95fecedf5a1e85"
+        },
+        {
+          "path": "tools/verify/verify-android-artifacts.ps1",
+          "mergedSha256": "9e27596d9756475820ac8a3f8ba562449cc4f302ec3735a6a0db4d7e52b4c627"
+        }
+      ]
+    },
+    {
       "kind": "coui-sample-demo-app",
       "date": "2026-12-03",
       "authorization": "User requested building a COUI demo app.",
@@ -4809,14 +4917,16 @@
       "reason": "Deep cleanup: shared button math, shared damped motion and press highlight, unreachable pre-33 branches and unused sample functions removed",
       "baseline": "85c716d3f55e3d7f9d8d1202f08bca6cdb662a081275c1a97f8cc8cea8845cdf",
       "beforeThisChange": "c81575558db1887a6bf8c518c3f7475bd4b628722f8e85772fbd562c143aaac8",
-      "merged": "5feb35132a9abfbdb4f393c0284ae616e1bbbe4c4fd1ec33721f1546995aa784",
+      "merged": "65f9c751c2f4463f8cd7544de56fffeb0d9aeff7d9584373b056b3641e03b06b",
       "notes": "docs/deep-cleanup-changes.json",
       "beforeLibraryApiSha256": "27486da15f44f5f41d632d6e498c6c6fa9ad9abc1c86db711d296be7f67da89a",
       "effectSwitchReview": "docs/effect-switch-changes.json",
       "animationSwitchReview": "docs/animation-switch-changes.json",
       "buttonMotionRebindReview": "docs/button-motion-rebind-changes.json",
       "buttonContourDecoupleReview": "docs/button-contour-decouple-changes.json",
-      "beforeDeepCleanupSha256": "292d20bd1b6e4b27052ddf8dfe66b703f48d49c94ccc5c10a8fc7ec6badd5f4e"
+      "beforeDeepCleanupSha256": "292d20bd1b6e4b27052ddf8dfe66b703f48d49c94ccc5c10a8fc7ec6badd5f4e",
+      "beforeIos27UnificationSha256": "5feb35132a9abfbdb4f393c0284ae616e1bbbe4c4fd1ec33721f1546995aa784",
+      "latestReview": "Unify iOS 27 GlassButton and GlassButtonGroup onto iOS 26 LiquidButton and Ios26FusionGroup with parameter overrides preserving visuals and interactions."
     },
     {
       "path": "catalog/components/LiquidGlassStyles.kt",
@@ -4831,10 +4941,12 @@
       "path": "catalog/components/LiquidButton.kt",
       "baseline": "01705f9080a67ac36727ce858c9c1b8406aeba44b368f8629da52d904200b826",
       "kind": "user-authorized-local-change",
-      "merged": "7d8115f21527598be1177b90577a7c2b3e0b3384dece95f3a6e5374433e4b823",
+      "merged": "73e431e1e916660fe827a1a12be1b233826d6dd2f6df1a577f1b772452e088e1",
       "beforeLibraryApiSha256": "01705f9080a67ac36727ce858c9c1b8406aeba44b368f8629da52d904200b826",
       "reason": "Component library 2.0: canonical API, no compatibility aliases, one tab bar renderer, audited obsolete-code removal",
-      "notes": "docs/component-library-changes.json"
+      "notes": "docs/component-library-changes.json",
+      "beforeIos27UnificationSha256": "7d8115f21527598be1177b90577a7c2b3e0b3384dece95f3a6e5374433e4b823",
+      "latestReview": "Unify iOS 27 GlassButton and GlassButtonGroup onto iOS 26 LiquidButton and Ios26FusionGroup with parameter overrides preserving visuals and interactions."
     },
     {
       "path": "catalog/components/PlainFallbackControls.kt",
@@ -4965,6 +5077,12 @@
       "reason": "Deep cleanup: shared button math, shared damped motion and press highlight, unreachable pre-33 branches and unused sample functions removed",
       "notes": "docs/deep-cleanup-changes.json",
       "beforeDeepCleanupSha256": "d7bdae61e00212547b50b2bca47d585d6aee18d8daf9cc3b4fa63992a68f696e"
+    },
+    {
+      "file": "backdrop/highlight/HighlightStyle.kt",
+      "reason": "User-authorized cleanup: remove deprecated HighlightStyle.Default(intensity) compatibility constructor while keeping tilt support.",
+      "baseline": "f1c30720dd148b7e9331752d5d11e39c04572d1d538f1672aa9c5a52f890893d",
+      "merged": "44a75ea03a1162ebbaf46ce93e3b2e49d7fa28896fe6f03da24b479ebba672f8"
     }
   ]
 }

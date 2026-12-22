@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.zeaze.tianyinwallpaper.backdrop.Backdrop
@@ -14,7 +15,7 @@ import com.zeaze.tianyinwallpaper.catalog.utils.AdaptiveLuminanceGlassState
 /**
  * 天音液态玻璃按钮公开入口。
  *
- * iOS 26 rendering backend. Public cross-standard controls live in dev.liquidglass.
+ * Shared rendering backend for iOS 26 and iOS 27 buttons. Public cross-standard controls live in dev.liquidglass.
  */
 @Composable
 fun LiquidButton(
@@ -35,6 +36,8 @@ fun LiquidButton(
     iconOffsetX: Dp = 0.dp,
     iconOffsetY: Dp = 0.dp,
     enabled: Boolean = true,
+    showShadow: Boolean = true,
+    tintedHighlight: Boolean = tint.isSpecified,
     content: (@Composable RowScope.() -> Unit)? = null
 ) {
     LiquidButtonCore(
@@ -56,5 +59,7 @@ fun LiquidButton(
         iconOffsetY = iconOffsetY,
         content = content,
         enabled = enabled,
+        showShadow = showShadow,
+        tintedHighlight = tintedHighlight,
     )
 }

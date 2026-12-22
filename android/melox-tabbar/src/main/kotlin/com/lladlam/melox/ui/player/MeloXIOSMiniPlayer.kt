@@ -603,7 +603,6 @@ private fun MiniPlayerSurface(alpha: Float, pressProgress: Float) {
             tint = bottomLiquidGlassTint(),
             surfaceColor = bottomGlassSurfaceColor(),
             pressProgress = pressProgress,
-            refractionHeight = 8.dp,
         ),
     )
 }

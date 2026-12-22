@@ -50,20 +50,6 @@ interface HighlightStyle {
         val followDeviceTilt: Boolean = true
     ) : HighlightStyle {
 
-        @Deprecated(
-            "Use the constructor with color parameter instead.",
-            ReplaceWith("HighlightStyle.Default(color = Color.White.copy(alpha = intensity), angle = angle, falloff = falloff)")
-        )
-        constructor(
-            intensity: Float,
-            angle: Float = 45f,
-            falloff: Float = 1f
-        ) : this(
-            color = Color.White.copy(alpha = intensity),
-            angle = angle,
-            falloff = falloff
-        )
-
         override fun DrawScope.createShader(
             shape: Shape,
             runtimeShaderCache: RuntimeShaderCache

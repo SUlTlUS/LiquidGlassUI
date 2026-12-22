@@ -14,7 +14,6 @@ import kotlinx.coroutines.launch
 @androidx.annotation.RequiresApi(33)
 internal object GlassShaderPrograms {
     const val Control = "shaders/flclash_control_highlight.agsl"
-    const val Material = "shaders/flclash_glass.agsl"
     private val sources = ConcurrentHashMap<String, String>()
     private val prepared = ConcurrentHashMap<String, RuntimeShader>()
     // The dock has two visible surfaces. Never share their mutable uniforms.
@@ -28,17 +27,13 @@ internal object GlassShaderPrograms {
         started = true
         val app = context.applicationContext
         scope.launch {
-            for (asset in listOf(Control, Material)) {
-                runCatching { create(app, asset) }.onSuccess {
-                    prepared.putIfAbsent(asset, it)
-                }.onFailure { Log.e("LiquidGlass27", "Shader preparation failed: $asset", it) }
-                if (asset == Control) {
-                    repeat(2) {
-                        runCatching { create(app, Control) }
-                            .onSuccess { preparedDockControls.add(it) }
-                            .onFailure { Log.e("LiquidGlass27", "Dock shader preparation failed", it) }
-                    }
-                }
+            runCatching { create(app, Control) }.onSuccess {
+                prepared.putIfAbsent(Control, it)
+            }.onFailure { Log.e("LiquidGlass27", "Shader preparation failed: $Control", it) }
+            repeat(2) {
+                runCatching { create(app, Control) }
+                    .onSuccess { preparedDockControls.add(it) }
+                    .onFailure { Log.e("LiquidGlass27", "Dock shader preparation failed", it) }
             }
         }
     }

@@ -126,10 +126,7 @@ private fun ColorPickerBackedModal(
     val exportedSheetBackdrop = rememberLayerBackdrop()
     val ios26 = currentGlassMaterial() == GlassStandard.Ios26
     val paintedBackdrop = rememberTransformAwareBackdrop(exportedSheetBackdrop)
-    val toolbarBackdrop: Backdrop? =
-        if (backdrop != null) {
-            if (ios26) paintedBackdrop else exportedSheetBackdrop
-        } else null
+    val toolbarBackdrop: Backdrop? = if (backdrop != null) paintedBackdrop else null
     var actionActivated by rememberSaveable { mutableStateOf(false) }
 
     // Fullscreen / Inspector now use the exact same LiquidDialog hierarchy as Color Picker:
@@ -164,7 +161,7 @@ private fun ColorPickerBackedModal(
                 actionActivated = true
                 onAction()
             },
-            buttonStyle = if (ios26) SheetOnGlassButtonStyle else SheetToolbarGlassStyle,
+            buttonStyle = if (ios26) SheetOnGlassButtonStyle else LiquidButtonStyle.Default,
         )
     }
 }
@@ -196,7 +193,15 @@ private fun FullscreenStackModal(
                     .padding(horizontal = 16.dp).background(colors.group, StackShape))
             },
             description = "模态面板 Type=Fullscreen Stack") {
-            OriginalSheetChrome(file, exported, colors, dark, actionActivated, onDismiss) {
+            OriginalSheetChrome(
+                file = file,
+                toolbarBackdrop = exported,
+                colors = colors,
+                dark = dark,
+                actionActivated = actionActivated,
+                onDismiss = onDismiss,
+                buttonStyle = if (currentGlassMaterial() == GlassStandard.Ios26) SheetToolbarGlassStyle else LiquidButtonStyle.Default,
+            ) {
                 actionActivated = true; onAction()
             }
         }

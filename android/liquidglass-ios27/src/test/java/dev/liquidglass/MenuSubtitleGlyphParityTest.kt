@@ -12,7 +12,7 @@ import org.junit.Test
 class MenuSubtitleGlyphParityTest {
     private fun item(label: String, subtitle: String? = null,
                      section: GlassMenuSection? = null): GlassMenuAction =
-        GlassMenuAction(label, "✦", subtitle = subtitle, section = section, onClick = {})
+        GlassMenuAction(label, glyph = "✦", subtitle = subtitle, section = section, onClick = {})
 
     @Test
     fun subtitleAddsPreciselyOneOrTwoLinesWithoutChangingOrdinaryRows() {
@@ -70,7 +70,7 @@ class MenuSubtitleGlyphParityTest {
     }
 
     @Test
-    fun leadingGlyphOverridesLegacySymbolAndEndMarkMatchesOriginal() {
+    fun leadingGlyphAndEndMarkMatchOriginal() {
         val ordinary = item("A")
         assertEquals("✦", menuLeadingGlyph(ordinary))
         assertEquals("★", menuLeadingGlyph(ordinary.copy(glyph = "★")))
@@ -78,7 +78,8 @@ class MenuSubtitleGlyphParityTest {
         assertTrue(menuHasEndMark(ordinary.copy(selected = true)))
         assertTrue(menuHasEndMark(ordinary.copy(subActions = listOf(item("B")))))
         assertTrue(menuHasEndMark(ordinary, header = true))
-        assertEquals(null, menuLeadingGlyph(ordinary.copy(glyph = null, symbol = "›")))
+        assertEquals(null, menuLeadingGlyph(ordinary.copy(glyph = null)))
+        assertEquals(null, menuLeadingGlyph(ordinary.copy(glyph = "   ")))
     }
 
     @Test

@@ -1,18 +1,14 @@
 package dev.liquidglass
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.isSpecified
-import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.offset
 import com.zeaze.tianyinwallpaper.backdrop.Backdrop
 import com.zeaze.tianyinwallpaper.backdrop.backdrops.rememberCanvasBackdrop
 import com.zeaze.tianyinwallpaper.catalog.components.LiquidButton
@@ -28,6 +24,38 @@ private fun resolveBackdrop(backdrop: Backdrop?): Backdrop {
     val background = LocalGlassBackgroundColor.current
     val fallback = rememberCanvasBackdrop { drawRect(background) }
     return backdrop ?: currentGlassBackdrop() ?: fallback
+}
+
+internal data class ResolvedGlassButtonParams(
+    val tint: Color,
+    val surfaceColor: Color,
+    val showShadow: Boolean,
+    val tintedHighlight: Boolean,
+)
+
+/** Both standards share LiquidButton's mechanism and interaction; only material parameters differ. */
+internal fun resolveGlassButtonParams(
+    material: GlassStandard,
+    dark: Boolean,
+    tint: Color,
+    surfaceColor: Color,
+): ResolvedGlassButtonParams {
+    if (material == GlassStandard.Ios26) {
+        return ResolvedGlassButtonParams(
+            tint = tint,
+            surfaceColor = surfaceColor,
+            showShadow = true,
+            tintedHighlight = tint.isSpecified,
+        )
+    }
+    val style = (if (tint.isSpecified) GlassStyle.tinted(tint, dark) else GlassStyle.regular(dark))
+        .let { if (surfaceColor.isSpecified) it.copy(tint = surfaceColor) else it }
+    return ResolvedGlassButtonParams(
+        tint = Color.Unspecified,
+        surfaceColor = style.tint,
+        showShadow = false,
+        tintedHighlight = tint.isSpecified,
+    )
 }
 
 /** A button following GlassTheme's standard. [animatePress] controls motion, [enabled] controls input. */
@@ -47,38 +75,38 @@ fun GlassButton(
     content: @Composable RowScope.() -> Unit,
 ) {
     val source = resolveBackdrop(backdrop)
-    if (currentGlassMaterial() == GlassStandard.Ios26) {
-        LiquidButton(onClick, source, modifier, animatePress, tint, surfaceColor, luminanceState,
-            style, height, contentPadding, enabled = enabled, content = content)
-        return
-    }
-    val dark = isGlassDarkTheme()
-    val material = (if (tint.isSpecified) GlassStyle.tinted(tint, dark) else GlassStyle.regular(dark))
-        .let { if (surfaceColor.isSpecified) it.copy(tint = surfaceColor) else it }
-    GlassBackdropProvider(source) {
-        val body: @Composable BoxScope.() -> Unit = {
-            Row(Modifier.padding(contentPadding), horizontalArrangement = Arrangement.spacedBy(style.contentSpacing,
-                Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically, content = content)
-        }
-        if (animatePress && enabled) ElasticGlassButton(modifier.height(height), material, onClick = onClick, content = body)
-        else Box(modifier.height(height).clickable(enabled = enabled, onClick = onClick), contentAlignment = Alignment.Center) {
-            GlassPane(Modifier.matchParentSize(), material)
-            body()
-        }
+    val params = resolveGlassButtonParams(currentGlassMaterial(), isGlassDarkTheme(), tint, surfaceColor)
+    CompositionLocalProvider(LocalGlassButtonTinted provides params.tintedHighlight) {
+        LiquidButton(
+            onClick = onClick,
+            backdrop = source,
+            modifier = modifier,
+            isInteractive = animatePress,
+            tint = params.tint,
+            surfaceColor = params.surfaceColor,
+            luminanceState = luminanceState,
+            style = style,
+            buttonHeight = height,
+            contentPadding = contentPadding,
+            enabled = enabled,
+            showShadow = params.showShadow,
+            tintedHighlight = params.tintedHighlight,
+            content = content,
+        )
     }
 }
 
-/** Goo uses the selected standard, while the reserved paint margin leaves measured layout unchanged. */
+/** Both standards share the same button fusion mechanism; only per-button material parameters vary. */
 @Composable
 fun GlassButtonGroup(modifier: Modifier = Modifier, backdrop: Backdrop? = currentGlassBackdrop(),
     content: @Composable BoxScope.() -> Unit) {
-    if (currentGlassMaterial() == GlassStandard.Ios26) Ios26FusionGroup(modifier, content)
-    else GlassBackdropProvider(resolveBackdrop(backdrop)) {
-        GooGlassGroup(modifier.layout { measurable, constraints ->
-            val inset = 24.dp.roundToPx()
-            val child = measurable.measure(constraints.offset(inset * 2, inset * 2))
-            layout(child.width - inset * 2, child.height - inset * 2) { child.place(-inset, -inset) }
-        }, content = content)
+    val source = resolveBackdrop(backdrop)
+    if (currentGlassBackdrop() === source) {
+        Ios26FusionGroup(modifier, content)
+    } else {
+        GlassBackdropProvider(source) {
+            Ios26FusionGroup(modifier, content)
+        }
     }
 }
 

@@ -26,22 +26,8 @@ class SketchOpticalInputsTest {
         assertEquals(0f, sketchBaseBlurDp(lightPill), 0f)
         assertEquals(0f, sketchBaseBlurDp(darkPill), 0f)
         assertEquals(15.6f, lightPill.hazeBlur, 0f)
-        assertEquals(.28f, flClashHazeWeights(lightPill).first, .00001f)
-        assertEquals(.72f, flClashHazeWeights(lightPill).second, .00001f)
-        assertEquals(.28f, flClashHazeWeights(darkPill).first, .00001f)
-        assertEquals(.72f, flClashHazeWeights(darkPill).second, .00001f)
         assertEquals(0f, sketchBaseBlurDp(GlassStyle.lens(false)), 0f)
         assertEquals(0f, sketchBaseBlurDp(GlassStyle.regular(false).materialize(0f)), 0f)
-    }
-
-    @Test
-    fun noHazeNeedsNoSecondGpuEffectBranch() {
-        for (style in listOf(GlassStyle.regular(false), GlassStyle.menu(true),
-                GlassStyle.alert(false), GlassStyle.lens(true))) {
-            assertEquals(1f, flClashHazeWeights(style).first, 0f)
-            assertEquals(0f, flClashHazeWeights(style).second, 0f)
-        }
-        assertEquals(0f, flClashHazeWeights(GlassStyle.pill(true).materialize(0f)).second, 0f)
     }
 
     @Test

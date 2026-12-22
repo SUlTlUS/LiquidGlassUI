@@ -128,12 +128,10 @@ internal fun SketchGlassPane(
     // Geometry cache belongs to THIS composed pane, never to Sketch or a
     // global bitmap cache. Reuse unchanged neighbor contours during presses.
     val gooRowCache = remember(density) { GooRowPathCache() }
-    val buttonContour = LocalButtonPaneContour.current
     // Glass optics belong to Sketch; do not install FlClash material shaders.
     // Only shape clipping and rim/highlight are supplied by FlClash.
-    val path = remember(morph, outline, pills, blendsDp, density, buttonContour) {
+    val path = remember(morph, outline, pills, blendsDp, density) {
         when {
-            buttonContour != null -> buttonContour.path
             morph != null -> morph.nativePath ?: gooPairOutline(
                 morph.platter, morph.radius, morph.droplet, morph.blend,
                 density = density, coarse = false,
@@ -185,7 +183,7 @@ internal fun SketchGlassPane(
         clipShape ?: ios26Shape ?: androidx.compose.foundation.shape.RoundedCornerShape((actualRadiusPx / density).dp)
     }) else rememberFlClashControlHighlight(
         style, actualRadiusPx / density,
-        buttonContour?.let { listOf(it.highlightPill) } ?: pills, blendsDp, morph, outline,
+        pills, blendsDp, morph, outline,
         path, glow, glowStrength, glowReachDp, glowWash,
     )
     Box(modifier) {
