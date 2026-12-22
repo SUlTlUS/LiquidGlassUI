@@ -1,11 +1,14 @@
-/// LiquidGlass UI for Flutter (iOS 27)
+/// LiquidGlass UI for Flutter (iOS 27) — High-level Component Library
 ///
-/// Adapted directly from FlClash's iOS 27 Liquid Glass engine and aligned
-/// 1-to-1 with the native Compose `dev.liquidglass` component library for
-/// Android < 13 and cross-platform Flutter applications.
+/// Aligned 1-to-1 with the native Compose `dev.liquidglass` component library
+/// for Android < 13 and cross-platform Flutter applications.
+///
+/// For low-level FlClash rendering primitives (`LiquidGlass`, `LiquidGlassHost`,
+/// `GooSurface`, `FloatingNavigationBar`, `CommonPopupMenu`, etc.), import
+/// `package:liquidglass_ui/primitives.dart`.
 library liquidglass_ui;
 
-// 1-to-1 Public Component Library API (mirrors dev.liquidglass & dev.liquidglass.ios27)
+// High-level Public Component Library API
 export 'src/components/glass_button.dart';
 export 'src/components/glass_dialog.dart';
 export 'src/components/glass_glyphs.dart';
@@ -22,37 +25,6 @@ export 'src/components/glass_theme.dart';
 export 'src/components/glass_top_chrome.dart';
 export 'src/components/ios27_layout.dart';
 
-// Underlying FlClash iOS 27 primitives (exported for advanced customization)
-export 'src/flclash/dialog.dart' show AlertActions, CommonDialog, showFloatingDialog;
-export 'src/flclash/goo.dart' show GooPane, GooSurface;
-export 'src/flclash/liquid_glass.dart'
-    show
-        LiquidGlass,
-        LiquidGlassFade,
-        LiquidGlassGlow,
-        LiquidGlassGroup,
-        LiquidGlassHost,
-        LiquidGlassQuality,
-        LiquidGlassRim,
-        LiquidGlassScope,
-        LiquidGlassStyle;
-export 'src/flclash/navigation_dock.dart'
-    show
-        ElasticButton,
-        ElasticHover,
-        ElasticPress,
-        FloatingNavigationBar,
-        NavigationDock,
-        NavigationDockDestination;
-export 'src/flclash/popup.dart'
-    show
-        CommonPopupBox,
-        CommonPopupMenu,
-        CommonPopupMenuItem,
-        CommonPopupMenuSection,
-        CommonPopupRoute,
-        PopupAnchorResolver,
-        PopupMenuCard,
-        PopupPlacement;
-export 'src/flclash/shape.dart' show AppCorner, AppRadius, AppShape;
-export 'src/flclash/switch.dart' show CommonSwitch;
+// Parameter enums referenced by high-level component signatures
+export 'src/flclash/liquid_glass.dart' show LiquidGlassQuality;
+export 'src/flclash/popup.dart' show PopupAnchorResolver, PopupPlacement;

@@ -278,3 +278,75 @@ class _GlassThemeScope extends InheritedWidget {
   @override
   bool updateShouldNotify(_GlassThemeScope oldWidget) => data != oldWidget.data;
 }
+
+/// One-step root application widget combining [GlassTheme], [MaterialApp], and
+/// [GlassTheme.appBuilder] so dialogs, alerts, menus, popups, and modals
+/// automatically refract the live page behind them without 3-level nesting.
+class GlassApp extends StatelessWidget {
+  const GlassApp({
+    super.key,
+    this.title = '',
+    this.home,
+    this.routes = const <String, WidgetBuilder>{},
+    this.initialRoute,
+    this.onGenerateRoute,
+    this.debugShowCheckedModeBanner = true,
+    this.builder,
+    this.darkTheme,
+    this.accentColor = const Color(0xFF0066D8),
+    this.colorStyle = GlassColorStyle.vivid,
+    this.pureBlack = false,
+    this.backgroundColor,
+    this.quality = LiquidGlassQuality.ultra,
+    this.surfacePreset = GlassSurfacePreset.regular,
+    this.limitButtonDrag = true,
+    this.enabled = true,
+  });
+
+  final String title;
+  final Widget? home;
+  final Map<String, WidgetBuilder> routes;
+  final String? initialRoute;
+  final RouteFactory? onGenerateRoute;
+  final bool debugShowCheckedModeBanner;
+  final TransitionBuilder? builder;
+  final bool? darkTheme;
+  final Color accentColor;
+  final GlassColorStyle colorStyle;
+  final bool pureBlack;
+  final Color? backgroundColor;
+  final LiquidGlassQuality quality;
+  final GlassSurfacePreset surfacePreset;
+  final bool limitButtonDrag;
+  final bool enabled;
+
+  @override
+  Widget build(BuildContext context) {
+    return GlassTheme(
+      darkTheme: darkTheme,
+      accentColor: accentColor,
+      colorStyle: colorStyle,
+      pureBlack: pureBlack,
+      backgroundColor: backgroundColor,
+      quality: quality,
+      surfacePreset: surfacePreset,
+      limitButtonDrag: limitButtonDrag,
+      enabled: enabled,
+      child: Builder(
+        builder: (context) => MaterialApp(
+          title: title,
+          theme: Theme.of(context),
+          debugShowCheckedModeBanner: debugShowCheckedModeBanner,
+          home: home,
+          routes: routes,
+          initialRoute: initialRoute,
+          onGenerateRoute: onGenerateRoute,
+          builder: (context, child) {
+            final wrapped = GlassTheme.appBuilder(context, child);
+            return builder != null ? builder!(context, wrapped) : wrapped;
+          },
+        ),
+      ),
+    );
+  }
+}

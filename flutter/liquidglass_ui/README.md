@@ -4,11 +4,24 @@
 
 ## 依赖接入
 
+本地路径或 Git 仓库方式任选其一：
+
 ```yaml
 dependencies:
+  # 方式 1：Git 依赖（推荐）
   liquidglass_ui:
-    path: ../flutter/liquidglass_ui
+    git:
+      url: https://github.com/SUlTlUS/LiquidGlassUI.git
+      path: flutter/liquidglass_ui
+      ref: v3.0.0
+
+  # 方式 2：本地路径
+  # liquidglass_ui:
+  #   path: ../flutter/liquidglass_ui
 ```
+
+- **高层主入口**：`import 'package:liquidglass_ui/liquidglass_ui.dart';`（`GlassApp`、`GlassTheme`、`GlassButton`、`GlassMenuButton`、`GlassTabBarScaffold` 等）
+- **底层原语入口**：`import 'package:liquidglass_ui/primitives.dart';`（需要直接定制 `LiquidGlass`、`LiquidGlassHost`、`GooSurface`、`FloatingNavigationBar` 时按需引入）
 
 ## 快速上手
 
@@ -16,48 +29,44 @@ dependencies:
 import 'package:flutter/material.dart';
 import 'package:liquidglass_ui/liquidglass_ui.dart';
 
-GlassTheme(
+GlassApp(
   darkTheme: false,
   accentColor: const Color(0xFF0066D8),
+  quality: LiquidGlassQuality.ultra, // 中低端机可切为 LiquidGlassQuality.standard
   surfacePreset: GlassSurfacePreset.regular, // 或 GlassSurfacePreset.pill
-  child: Builder(
-    builder: (context) => MaterialApp(
-      theme: Theme.of(context),
-      // 关键：把唯一根 LiquidGlassHost 挂在 Navigator/Overlay 外层，
-      // 这样 showGlassDialog / GlassMorphMenu / GlassPopupBox 弹窗层才能捕获并折射页面背景。
-      builder: GlassTheme.appBuilder,
-      home: GlassTabBarScaffold(
-        items: const [
-          GlassTab('首页', glyph: GlassGlyphs.dashboard),
-          GlassTab('设置', glyph: GlassGlyphs.settings),
-        ],
-        selectedIndex: selected,
-        onSelectedIndexChange: (i) => setState(() => selected = i),
-        layout: const GlassTabBarLayout(showSearchButton: true),
-        onSearchClick: () {},
-        body: ListView(
-          children: [
-            GlassButtonGroup(
-              child: Row(
-                children: [
-                  GlassButton(onPressed: () {}, child: const Text('左侧')),
-                  const SizedBox(width: 10),
-                  GlassButton(onPressed: () {}, child: const Text('右侧')),
-                ],
+  home: GlassTabBarScaffold(
+    items: const [
+      GlassTab('首页', glyph: GlassGlyphs.dashboard),
+      GlassTab('设置', glyph: GlassGlyphs.settings),
+    ],
+    selectedIndex: selected,
+    onSelectedIndexChange: (i) => setState(() => selected = i),
+    layout: const GlassTabBarLayout(showSearchButton: true),
+    onSearchClick: () {},
+    body: ListView(
+      children: [
+        GlassButtonGroup(
+          child: Row(
+            children: [
+              GlassButton(onPressed: () {}, child: const Text('左侧')),
+              const SizedBox(width: 10),
+              GlassMenuButton(
+                actions: [GlassMenuAction('复制', onPressed: () {})],
+                child: const Text('更多'),
               ),
-            ),
-            // 默认横向拉长形态（64×28 对齐原生）；可选 GlassSwitchStyle.compact
-            GlassSwitch(
-              checked: checked,
-              onChanged: (v) => setState(() => checked = v),
-            ),
-            GlassSlider(
-              value: volume,
-              onChanged: (v) => setState(() => volume = v),
-            ),
-          ],
+            ],
+          ),
         ),
-      ),
+        // 默认横向拉长形态（64×28 对齐原生）；可选 GlassSwitchStyle.compact
+        GlassSwitch(
+          checked: checked,
+          onChanged: (v) => setState(() => checked = v),
+        ),
+        GlassSlider(
+          value: volume,
+          onChanged: (v) => setState(() => volume = v),
+        ),
+      ],
     ),
   ),
 );

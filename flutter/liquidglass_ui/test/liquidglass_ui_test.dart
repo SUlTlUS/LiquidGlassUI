@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:liquidglass_ui/liquidglass_ui.dart';
+import 'package:liquidglass_ui/primitives.dart';
 
 Widget _wrap(Widget child, {bool dark = false, bool pureBlack = false}) {
   return GlassTheme(
@@ -1213,5 +1214,32 @@ void main() {
         expect(stackAncestor.clipBehavior, Clip.none);
       },
     );
+
+    testWidgets('GlassApp and GlassMenuButton work without manual appBuilder wiring', (tester) async {
+      var picked = '';
+      await tester.pumpWidget(
+        GlassApp(
+          darkTheme: false,
+          quality: LiquidGlassQuality.standard,
+          home: Scaffold(
+            body: Center(
+              child: GlassMenuButton(
+                actions: [
+                  GlassMenuAction('复制', onPressed: () => picked = '复制'),
+                ],
+                child: const Text('更多'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(LiquidGlassHost), findsOneWidget);
+      await tester.tap(find.text('更多'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('复制'));
+      await tester.pumpAndSettle();
+      expect(picked, '复制');
+    });
   });
 }

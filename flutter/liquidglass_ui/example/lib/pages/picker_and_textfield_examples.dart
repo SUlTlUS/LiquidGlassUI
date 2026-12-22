@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:liquidglass_ui/liquidglass_ui.dart';
+import 'package:liquidglass_ui/primitives.dart';
 
 // ---------------------------------------------------------------------------
 // 1. Text Fields — 1:1 with `Ios27TextFieldsExample.kt`

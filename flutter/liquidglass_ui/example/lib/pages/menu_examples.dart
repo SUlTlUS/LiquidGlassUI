@@ -3,6 +3,7 @@ import 'dart:ui' show lerpDouble;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:liquidglass_ui/liquidglass_ui.dart';
+import 'package:liquidglass_ui/primitives.dart';
 
 import '../catalog.dart';
 
