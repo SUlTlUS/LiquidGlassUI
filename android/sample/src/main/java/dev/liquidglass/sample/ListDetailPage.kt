@@ -35,10 +35,10 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.text.font.FontWeight
-import com.zeaze.tianyinwallpaper.backdrop.backdrops.*
+import dev.liquidglass.backdrop.backdrops.*
 import dev.liquidglass.GlassButton
-import com.zeaze.tianyinwallpaper.catalog.components.LiquidToggle
-import com.zeaze.tianyinwallpaper.ui.commom.ProgressiveBlurContent
+import dev.liquidglass.catalog.components.LiquidToggle
+import dev.liquidglass.ui.common.ProgressiveBlurContent
 import dev.liquidglass.ios27.*
 import java.text.SimpleDateFormat
 import java.util.Calendar

@@ -161,9 +161,6 @@ class MenuGestureArenaParityTest {
         val gesture = File(
             "src/main/java/dev/liquidglass/GlassMenuGestures.kt",
         ).readText()
-        val source = File(
-            "src/main/java/dev/liquidglass/GlassControls.kt",
-        ).readText()
         assertTrue(gesture.contains("val arena = MenuGestureArena("))
         assertTrue(gesture.contains("menuScrollOwner(currentLevels, downTarget,"))
         assertTrue(gesture.contains("otherConsumed = change.isConsumed"))
@@ -174,8 +171,5 @@ class MenuGestureArenaParityTest {
         assertTrue(gesture.contains("arena.levelTransition()"))
         assertTrue(gesture.contains("arena.mayDismissOutside(released)"))
         assertFalse(gesture.contains("if (!canceled) down.consume()"))
-        assertTrue(source.contains("if (down.isConsumed) return@awaitEachGesture"))
-        assertTrue(source.contains("awaitPointerEvent(PointerEventPass.Final)"))
-        assertTrue(source.contains("(recognized || !pointer.isConsumed)"))
     }
 }

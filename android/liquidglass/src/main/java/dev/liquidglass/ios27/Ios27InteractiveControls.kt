@@ -9,10 +9,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.unit.dp
-import com.zeaze.tianyinwallpaper.backdrop.backdrops.rememberCanvasBackdrop
-import com.zeaze.tianyinwallpaper.catalog.components.LiquidButton
-import com.zeaze.tianyinwallpaper.catalog.components.LiquidSlider
-import com.zeaze.tianyinwallpaper.catalog.components.LiquidToggle
+import dev.liquidglass.backdrop.backdrops.rememberCanvasBackdrop
+import dev.liquidglass.catalog.components.LiquidButton
+import dev.liquidglass.catalog.components.LiquidSlider
+import dev.liquidglass.catalog.components.LiquidToggle
 
 /** Inline controls sample an independent solid surface, never the containing page capture. */
 @Composable

@@ -6,7 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import com.zeaze.tianyinwallpaper.backdrop.backdrops.rememberCanvasBackdrop
+import dev.liquidglass.backdrop.backdrops.rememberCanvasBackdrop
 import dev.liquidglass.*
 import dev.liquidglass.ios27.LocalIos27PageColors
 import dev.liquidglass.GlassStandard

@@ -32,7 +32,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import com.zeaze.tianyinwallpaper.backdrop.backdrops.LayerBackdrop
+import dev.liquidglass.backdrop.backdrops.LayerBackdrop
 import kotlin.math.abs
 import kotlin.math.min
 import kotlin.math.sign

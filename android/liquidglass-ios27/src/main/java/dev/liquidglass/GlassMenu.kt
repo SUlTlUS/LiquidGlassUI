@@ -56,10 +56,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.setValue
-import com.zeaze.tianyinwallpaper.backdrop.Backdrop
-import com.zeaze.tianyinwallpaper.backdrop.backdrops.layerBackdrop
-import com.zeaze.tianyinwallpaper.backdrop.backdrops.rememberCombinedBackdrop
-import com.zeaze.tianyinwallpaper.backdrop.backdrops.rememberLayerBackdrop
+import dev.liquidglass.backdrop.Backdrop
+import dev.liquidglass.backdrop.backdrops.layerBackdrop
+import dev.liquidglass.backdrop.backdrops.rememberCombinedBackdrop
+import dev.liquidglass.backdrop.backdrops.rememberLayerBackdrop
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -153,7 +153,7 @@ fun GlassMorphMenu(
     expanded: Boolean,
     anchor: Rect,
     actions: List<GlassMenuAction>,
-    dark: Boolean,
+    dark: Boolean = isGlassDarkTheme(),
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
     carriedPress: GlassCarriedPress? = null,
@@ -984,7 +984,7 @@ fun GlassMorphMenu(
             SketchMenuRootSurface(motion, card, androidx.compose.ui.geometry.Size(width, height),
                 density, dark, sketchBase, topMenuDepth > 0, nestedProgress, routeState,
                 sourceShadow = if (returnIntoSource && material26)
-                    com.zeaze.tianyinwallpaper.backdrop.shadow.Shadow.Default else null)
+                    dev.liquidglass.backdrop.shadow.Shadow.Default else null)
         } else {
         val rootPower = motion.value.power
         // FlClash _RenderPopupMorph._paintFrame draws the exterior shadow
@@ -1164,7 +1164,7 @@ fun GlassMorphMenu(
         if (sourceSurface != null && returnIntoSource && sourceSurfaceVisible) {
             // Alpha creates an offscreen layer even with clip=false. Its bounds must
             // include the original button's external shadow (2 * radius + offset).
-            val sourceShadow = com.zeaze.tianyinwallpaper.backdrop.shadow.Shadow.Default
+            val sourceShadow = dev.liquidglass.backdrop.shadow.Shadow.Default
             val shadowPadding = sourceShadow.radius * 2f +
                 maxOf(abs(sourceShadow.offset.x.value), abs(sourceShadow.offset.y.value)).dp
             Box(Modifier

@@ -28,7 +28,7 @@ import dev.liquidglass.ios27.Ios27Tokens
 import dev.liquidglass.ios27.LocalIos27PageColors
 import dev.liquidglass.*
 import dev.liquidglass.GlassStandard
-import com.zeaze.tianyinwallpaper.backdrop.backdrops.LayerBackdrop
+import dev.liquidglass.backdrop.backdrops.LayerBackdrop
 
 /** Host-owned examples: Sketch owns pages and navigation; the new library owns mechanisms. */
 internal enum class Ios27MechanismExample(val key: String, val title: String, val hint: String) {
@@ -243,7 +243,7 @@ private fun Ios27ExampleBackdrop() {
 @RequiresApi(33)
 @Composable
 private fun Ios27DemoButton(label: String, dark: Boolean, modifier: Modifier = Modifier,
-    tinted: Boolean = false, ios26Backdrop: com.zeaze.tianyinwallpaper.backdrop.Backdrop? = null,
+    tinted: Boolean = false, ios26Backdrop: dev.liquidglass.backdrop.Backdrop? = null,
     onClick: () -> Unit) {
     val scheme = androidx.compose.material3.MaterialTheme.colorScheme
     GlassButton(

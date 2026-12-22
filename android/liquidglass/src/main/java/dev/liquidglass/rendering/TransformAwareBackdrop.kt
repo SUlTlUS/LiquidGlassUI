@@ -10,8 +10,8 @@ import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.unit.Density
-import com.zeaze.tianyinwallpaper.backdrop.Backdrop
-import com.zeaze.tianyinwallpaper.backdrop.backdrops.LayerBackdrop
+import dev.liquidglass.backdrop.Backdrop
+import dev.liquidglass.backdrop.backdrops.LayerBackdrop
 
 /** Opt-in sampling for nested moving surfaces. The original LayerBackdrop stays unchanged. */
 @Composable

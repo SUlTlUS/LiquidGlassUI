@@ -350,7 +350,7 @@ test('settings is the final tab and owns the single background picker entry',()=
 });
 test('tab bar host uses one renderer for regular and split layouts',()=>{
  const tabBar=read('android/liquidglass-ios27/src/main/java/dev/liquidglass/GlassTabBar.kt');
- const component=read('android/liquidglass/src/main/java/com/zeaze/tianyinwallpaper/catalog/components/LiquidBottomTabs.kt');
+ const component=read('android/liquidglass/src/main/java/dev/liquidglass/catalog/components/LiquidBottomTabs.kt');
  const catalogHost=read('android/sample/src/main/java/dev/liquidglass/sample/Ios27ExampleComponents.kt');
  assert.match(catalogHost,/spec.category == "Tab Bar"[\s\S]*MeloXTabBarExamplePage\(onBack = onBack\)/);
  assert.doesNotMatch(page,/val hasTabs|val hasSeparateSearch|Ios27TabBarExample\(/);

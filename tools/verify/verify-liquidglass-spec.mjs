@@ -13,7 +13,7 @@ for (const [file, marker] of required) {
     if (!fs.existsSync(path.join(root, file))) throw new Error(`Missing spec file: ${file}`);
     if (marker && !read(file).includes(marker)) throw new Error(`Spec marker missing: ${file}`);
 }
-const source = read('android/liquidglass/src/main/java/com/zeaze/tianyinwallpaper/catalog/components/LiquidSlider.kt');
+const source = read('android/liquidglass/src/main/java/dev/liquidglass/catalog/components/LiquidSlider.kt');
 for (const marker of ['sliderThumbTranslation', 'sliderAmbientShadow', 'sliderContactShadow']) {
     if (!source.includes(marker)) throw new Error(`Slider guard missing: ${marker}`);
 }

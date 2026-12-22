@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.*
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.*
-import com.zeaze.tianyinwallpaper.catalog.components.*
+import dev.liquidglass.catalog.components.*
 
 internal class DockAppearance(
     val shape: Shape,

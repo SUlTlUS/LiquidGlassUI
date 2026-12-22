@@ -43,7 +43,7 @@ internal fun dialogActionsSideBySide(width: Int, gap: Int, intrinsicWidths: List
 @Composable
 fun GlassDialog(
     visible: Boolean,
-    dark: Boolean,
+    dark: Boolean = isGlassDarkTheme(),
     title: String,
     onDismissRequest: () -> Unit,
     actions: List<GlassDialogAction> = emptyList(),
@@ -148,7 +148,7 @@ private fun GlassDialogButton(action: GlassDialogAction, dark: Boolean, isDefaul
 /** Field styling used by hasFields dialogs, using Compose text/IME APIs. */
 @androidx.annotation.RequiresApi(33)
 @Composable
-fun GlassDialogTextField(value: String, onValueChange: (String) -> Unit, dark: Boolean,
+fun GlassDialogTextField(value: String, onValueChange: (String) -> Unit, dark: Boolean = isGlassDarkTheme(),
     modifier: Modifier = Modifier, placeholder: String = "", singleLine: Boolean = true,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,

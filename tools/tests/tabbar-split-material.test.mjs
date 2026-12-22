@@ -17,10 +17,10 @@ test('regular and search surfaces use one material and one backdrop provider', (
 });
 
 test('obsolete renderer is absent while shared segmented-selector items remain', () => {
-  const legacy = read('android/liquidglass/src/main/java/com/zeaze/tianyinwallpaper/catalog/components/LiquidBottomTabs.kt');
+  const legacy = read('android/liquidglass/src/main/java/dev/liquidglass/catalog/components/LiquidBottomTabs.kt');
   assert.doesNotMatch(legacy, /fun LiquidBottomTabs|drawBackdrop\(/);
   assert.equal(existsSync(new URL('../../android/liquidglass/src/main/java/dev/liquidglass/ios27/Ios27SplitSearchTabBar.kt', import.meta.url)), false);
-  const segmented = read('android/liquidglass/src/main/java/com/zeaze/tianyinwallpaper/catalog/components/LiquidSegmentedSelector.kt');
+  const segmented = read('android/liquidglass/src/main/java/dev/liquidglass/catalog/components/LiquidSegmentedSelector.kt');
   assert.match(segmented, /LiquidBottomTab\(onClick = onClick\)/);
   assert.match(segmented, /LocalLiquidBottomTabScale provides/);
 });

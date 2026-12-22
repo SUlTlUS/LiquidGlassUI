@@ -21,7 +21,7 @@
 - `sample/src/main/java/dev/liquidglass/sample/IphoneExamples.kt`：目录、页面层级和示例路由。
 - `sample/src/main/java/dev/liquidglass/sample/FigmaSceneView.kt`：离线原生 Canvas 渲染。没有把整页截图作为页面。
 
-本次没有修改 `com/zeaze/tianyinwallpaper/` 下的玻璃运行源码，也没有刷新原始提取基线。按 Windows Kotlin 安全编辑规范，仅对宿主文件做局部补丁。
+本次没有修改 `dev/liquidglass/` 下的玻璃运行源码，也没有刷新原始提取基线。按 Windows Kotlin 安全编辑规范，仅对宿主文件做局部补丁。
 
 ## 已修复的导出/显示问题
 

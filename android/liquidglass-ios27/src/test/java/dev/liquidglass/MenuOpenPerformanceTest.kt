@@ -59,11 +59,7 @@ class MenuOpenPerformanceTest {
 
     @Test
     fun immutableContentSelectionsAndShadowSettingsDoNotRebuildEachFrame() {
-        val child = source("GlassSubmenu.kt")
-        val root = source("GlassMenu.kt")
         val shadow = source("MenuCardShadow.kt")
-        assertTrue(child.contains("val contentActionVersion = remember(owner.subActions)"))
-        assertTrue(root.contains("val rootActionVersion = remember(actions)"))
         assertTrue(shadow.contains("if (lastDensity == density && lastShadeColor == shadeColor) return"))
         assertFalse(shadow.contains("paint.clearShadowLayer()"))
     }

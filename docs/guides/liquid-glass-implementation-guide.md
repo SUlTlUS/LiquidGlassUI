@@ -13,7 +13,7 @@
 
 本项目的实现是两层组合：
 
-1. `backdrop/**` 是直接放进应用包内的底层渲染实现，包名已改为 `com.zeaze.tianyinwallpaper.backdrop`，负责录制图层、坐标换算、RenderEffect、RuntimeShader、高光和阴影。
+1. `backdrop/**` 是直接放进应用包内的底层渲染实现，包名已改为 `dev.liquidglass.backdrop`，负责录制图层、坐标换算、RenderEffect、RuntimeShader、高光和阴影。
 2. `catalog/components/**` 是基于底层实现做出的产品组件，保留上游 LiquidButton/LiquidSlider/LiquidToggle/LiquidBottomTabs 的结构，但加入 Tianyin 的主题、降级、亮度采样、尺寸 token、触摸和页面状态处理。
 
 另外，底层实现通过 `com.kyant.backdrop.RuntimeShader`、`asAndroidRuntimeShader()`、`asComposeShader()` 等 API 接入上游 `backdrop` 库；所以“本地底层源码”和“上游运行时库”都不能漏掉。
@@ -195,7 +195,7 @@ Modifier.drawBackdrop(
 - [`LiquidSegmentedSelector.kt`](liquid-glass-extracted/source/catalog/components/LiquidSegmentedSelector.kt) 是设置页等场景使用的 segmented control；track 用 CanvasBackdrop，indicator 用 track + tabs CombinedBackdrop，并带拖动高光、lens、外/内阴影。
 - [`StripedGlass.kt`](liquid-glass-extracted/source/catalog/components/StripedGlass.kt) 是条纹/波纹玻璃的独立扩展，内部包含 phase 动画、fade mask 和 API 33+ refraction shader。
 - [`PlainFallbackControls.kt`](liquid-glass-extracted/source/catalog/components/PlainFallbackControls.kt) 是低版本或关闭玻璃时的按钮、开关和滑块，不承担玻璃采样。
-- [`WheelPicker.kt`](C:/IDE/Android/tianyinwallpaper/app/src/main/java/com/zeaze/tianyinwallpaper/catalog/components/WheelPicker.kt) 是与玻璃组件配套的分页/滚轮控件，不是底层 LiquidGlass 必需项。
+- [`WheelPicker.kt`](C:/IDE/Android/tianyinwallpaper/app/src/main/java/dev/liquidglass/catalog/components/WheelPicker.kt) 是与玻璃组件配套的分页/滚轮控件，不是底层 LiquidGlass 必需项。
 
 ## 6. 交互与动画辅助类
 
@@ -246,7 +246,7 @@ isEnabled(context) == isSupported && isSwitchEnabled(context)
 
 ### 9.1 根层
 
-[`MainActivity.kt`](C:/IDE/Android/tianyinwallpaper/app/src/main/java/com/zeaze/tianyinwallpaper/MainActivity.kt) 的关键边界：
+[`MainActivity.kt`](C:/IDE/Android/tianyinwallpaper/app/src/main/java/dev/liquidglass/MainActivity.kt) 的关键边界：
 
 1. 从 `LiquidGlassPrefs.isSwitchEnabled(this)` 读取持久化开关。
 2. 用 `LiquidGlassPrefs.isSupported && liquidGlassEnabled` 得到 `enableLiquidGlass`。
@@ -257,7 +257,7 @@ isEnabled(context) == isSupported && isSwitchEnabled(context)
 
 ### 9.2 设置页
 
-[`ui/setting/SettingFragment.kt`](C:/IDE/Android/tianyinwallpaper/app/src/main/java/com/zeaze/tianyinwallpaper/ui/setting/SettingFragment.kt) 的设置页/子页面重复使用同一套模式：
+[`ui/setting/SettingFragment.kt`](C:/IDE/Android/tianyinwallpaper/app/src/main/java/dev/liquidglass/ui/setting/SettingFragment.kt) 的设置页/子页面重复使用同一套模式：
 
 - 页面先计算 `supportsLiquidGlass`、`enableLiquidGlass` 或 `useLiquidGlass`。
 - 玻璃页面创建 `liquidBackdrop`/`topBackdrop`，并给包裹页面的 Box 使用 `layerBackdrop(...)`。
@@ -296,7 +296,7 @@ isEnabled(context) == isSupported && isSwitchEnabled(context)
 - 只添加 `Modifier.alpha(...).background(...)`：这没有 layer sampling、折射、色散、高光和阴影。
 - 把控件自己的 layer 作为自己的 backdrop：会造成递归采样、闪烁或黑色内容。
 - 只复制 `LiquidButton.kt`：真正绘制在 `LiquidButtonCore.kt`，交互又依赖 `InteractiveHighlight.kt` 和底层 backdrop。
-- 只复制 `backdrop` Maven 依赖：当前应用组件导入的是本地 `com.zeaze.tianyinwallpaper.backdrop`，还需要复制本地底层目录；反过来只复制本地目录也会缺少 `com.kyant.backdrop.RuntimeShader` 适配。
+- 只复制 `backdrop` Maven 依赖：当前应用组件导入的是本地 `dev.liquidglass.backdrop`，还需要复制本地底层目录；反过来只复制本地目录也会缺少 `com.kyant.backdrop.RuntimeShader` 适配。
 - 在 API 24-32 直接初始化 `android.graphics.RuntimeShader` 或 lens RenderEffect：必须保留 API guard 和产品 fallback。
 - 把上游 catalog 示例整文件覆盖到 Tianyin：会丢失 `backdrop == null` fallback、外部 `isLightTheme`、亮度自适应、页面状态同步和现有手势保护。
 - 修改组件参数却不更新 `LiquidGlassStyles.kt`：会重新产生分散的魔法数字和浅深色不一致。
@@ -314,19 +314,19 @@ isEnabled(context) == isSupported && isSwitchEnabled(context)
 如果新 App 只需要完整按钮/开关/滑块/底栏风格，最小集合仍然不是单文件：
 
 ```text
-app/src/main/java/com/zeaze/tianyinwallpaper/backdrop/**
-app/src/main/java/com/zeaze/tianyinwallpaper/catalog/components/LiquidButton.kt
-app/src/main/java/com/zeaze/tianyinwallpaper/catalog/components/LiquidButtonCore.kt
-app/src/main/java/com/zeaze/tianyinwallpaper/catalog/components/LiquidButtonGroup.kt
-app/src/main/java/com/zeaze/tianyinwallpaper/catalog/components/LiquidBottomTab.kt
-app/src/main/java/com/zeaze/tianyinwallpaper/catalog/components/LiquidBottomTabs.kt
-app/src/main/java/com/zeaze/tianyinwallpaper/catalog/components/LiquidSlider.kt
-app/src/main/java/com/zeaze/tianyinwallpaper/catalog/components/LiquidToggle.kt
-app/src/main/java/com/zeaze/tianyinwallpaper/catalog/components/LiquidGlassStyles.kt
-app/src/main/java/com/zeaze/tianyinwallpaper/catalog/utils/DampedDragAnimation.kt
-app/src/main/java/com/zeaze/tianyinwallpaper/catalog/utils/InteractiveHighlight.kt
-app/src/main/java/com/zeaze/tianyinwallpaper/catalog/components/PlainFallbackControls.kt
-app/src/main/java/com/zeaze/tianyinwallpaper/utils/LiquidGlassPrefs.kt
+app/src/main/java/dev/liquidglass/backdrop/**
+app/src/main/java/dev/liquidglass/catalog/components/LiquidButton.kt
+app/src/main/java/dev/liquidglass/catalog/components/LiquidButtonCore.kt
+app/src/main/java/dev/liquidglass/catalog/components/LiquidButtonGroup.kt
+app/src/main/java/dev/liquidglass/catalog/components/LiquidBottomTab.kt
+app/src/main/java/dev/liquidglass/catalog/components/LiquidBottomTabs.kt
+app/src/main/java/dev/liquidglass/catalog/components/LiquidSlider.kt
+app/src/main/java/dev/liquidglass/catalog/components/LiquidToggle.kt
+app/src/main/java/dev/liquidglass/catalog/components/LiquidGlassStyles.kt
+app/src/main/java/dev/liquidglass/catalog/utils/DampedDragAnimation.kt
+app/src/main/java/dev/liquidglass/catalog/utils/InteractiveHighlight.kt
+app/src/main/java/dev/liquidglass/catalog/components/PlainFallbackControls.kt
+app/src/main/java/dev/liquidglass/utils/LiquidGlassPrefs.kt
 ```
 
 若目标页面需要亮度自适应、条纹玻璃、SDF 或液态形变，再按第 6 节追加对应文件。上述清单是“原样提取”的复用边界，不是重新实现建议。

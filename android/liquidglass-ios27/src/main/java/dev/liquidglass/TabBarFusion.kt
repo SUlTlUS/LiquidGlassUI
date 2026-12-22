@@ -25,10 +25,10 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import com.lladlam.melox.ui.TabBarFusionPill
-import com.zeaze.tianyinwallpaper.backdrop.Backdrop
-import com.zeaze.tianyinwallpaper.backdrop.drawBackdrop
-import com.zeaze.tianyinwallpaper.backdrop.effects.blur
-import com.zeaze.tianyinwallpaper.backdrop.effects.vibrancy
+import dev.liquidglass.backdrop.Backdrop
+import dev.liquidglass.backdrop.drawBackdrop
+import dev.liquidglass.backdrop.effects.blur
+import dev.liquidglass.backdrop.effects.vibrancy
 import dev.liquidglass.rendering.drawGlassHighlight
 import kotlin.math.abs
 import kotlin.math.ceil

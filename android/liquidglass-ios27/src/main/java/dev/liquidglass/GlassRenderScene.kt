@@ -8,8 +8,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import com.zeaze.tianyinwallpaper.backdrop.backdrops.layerBackdrop
-import com.zeaze.tianyinwallpaper.backdrop.backdrops.rememberLayerBackdrop
+import dev.liquidglass.backdrop.backdrops.layerBackdrop
+import dev.liquidglass.backdrop.backdrops.rememberLayerBackdrop
 
 /** Records only [background] into a sibling Sketch LayerBackdrop for glass overlays in [content]. */
 @RequiresApi(33)

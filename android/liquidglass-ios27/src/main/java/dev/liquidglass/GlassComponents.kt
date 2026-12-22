@@ -9,13 +9,13 @@ import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.unit.Dp
-import com.zeaze.tianyinwallpaper.backdrop.Backdrop
-import com.zeaze.tianyinwallpaper.backdrop.backdrops.rememberCanvasBackdrop
-import com.zeaze.tianyinwallpaper.catalog.components.LiquidButton
-import com.zeaze.tianyinwallpaper.catalog.components.LiquidButtonStyle
-import com.zeaze.tianyinwallpaper.catalog.components.LiquidSlider
-import com.zeaze.tianyinwallpaper.catalog.components.LiquidToggle
-import com.zeaze.tianyinwallpaper.catalog.utils.AdaptiveLuminanceGlassState
+import dev.liquidglass.backdrop.Backdrop
+import dev.liquidglass.backdrop.backdrops.rememberCanvasBackdrop
+import dev.liquidglass.catalog.components.LiquidButton
+import dev.liquidglass.catalog.components.LiquidButtonStyle
+import dev.liquidglass.catalog.components.LiquidSlider
+import dev.liquidglass.catalog.components.LiquidToggle
+import dev.liquidglass.catalog.utils.AdaptiveLuminanceGlassState
 import dev.liquidglass.GlassStandard
 
 /** Shared source or an independent theme-colored fallback. Never captures a control's parent. */

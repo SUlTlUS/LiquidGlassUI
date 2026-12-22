@@ -8,7 +8,7 @@
 
 浅深色是同一实例跟随宿主主题，不是默认并排展示。已从菜单删除的系统场景不重新加回。不得把公开 API 保留的历史示例误当成需要恢复的入口。
 
-本轮没有改受保护的 `com/zeaze/tianyinwallpaper` 玻璃运行目录、原始提取基线、生成 tokens 或手机示例资产。原有八份规范文件与清单的 SHA-256，以及运行目录、原始基线、资产目录的聚合 SHA-256 已固定在 `android-example-visual-contract.json`。
+本轮没有改受保护的 `dev/liquidglass` 玻璃运行目录、原始提取基线、生成 tokens 或手机示例资产。原有八份规范文件与清单的 SHA-256，以及运行目录、原始基线、资产目录的聚合 SHA-256 已固定在 `android-example-visual-contract.json`。
 
 ## 自动复用入口
 

@@ -77,7 +77,7 @@ internal fun shouldDismissBottomSheetDrag(
 @Composable
 fun GlassModal(
     visible: Boolean,
-    dark: Boolean,
+    dark: Boolean = isGlassDarkTheme(),
     title: String,
     onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,

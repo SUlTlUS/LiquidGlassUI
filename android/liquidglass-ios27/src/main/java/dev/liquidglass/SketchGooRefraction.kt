@@ -1,7 +1,7 @@
 package dev.liquidglass
 
-import com.zeaze.tianyinwallpaper.backdrop.BackdropEffectScope
-import com.zeaze.tianyinwallpaper.backdrop.effects.runtimeShaderEffect
+import dev.liquidglass.backdrop.BackdropEffectScope
+import dev.liquidglass.backdrop.effects.runtimeShaderEffect
 
 /**
  * Uses Sketch's live, coordinate-mapped background and native color/blur

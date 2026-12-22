@@ -15,7 +15,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.dp
-import com.zeaze.tianyinwallpaper.backdrop.Backdrop
+import dev.liquidglass.backdrop.Backdrop
 import com.lladlam.melox.ui.glass.*
 import com.lladlam.melox.ui.settings.LocalMeloXFrostedGlass
 import com.lladlam.melox.ui.theme.isMeloXDarkTheme
@@ -64,7 +64,7 @@ fun MeloXTabBar(
     /** Shared material overlay for the navigation bar, search and mini-player. */
     surfaceColor: Color = Color.Unspecified,
     surfaceShape: androidx.compose.ui.graphics.Shape? = null,
-    surfaceLayer: (androidx.compose.ui.graphics.GraphicsLayerScope.(com.zeaze.tianyinwallpaper.catalog.components.LiquidBottomTabsSurface, Float) -> Unit)? = null,
+    surfaceLayer: (androidx.compose.ui.graphics.GraphicsLayerScope.(dev.liquidglass.catalog.components.LiquidBottomTabsSurface, Float) -> Unit)? = null,
     accentColor: Color? = null,
     tabContents: Map<AppTab, MeloXTabContent> = emptyMap(),
     onToneChanged: (Float) -> Unit = {},

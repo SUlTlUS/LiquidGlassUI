@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.GraphicsLayerScope
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
-import com.zeaze.tianyinwallpaper.catalog.components.LiquidBottomTabsSurface
+import dev.liquidglass.catalog.components.LiquidBottomTabsSurface
 import dev.liquidglass.GlassTabBarPreset
 
 /** Pixel-space live geometry for a bottom-bar pill participating in Goo fusion. */

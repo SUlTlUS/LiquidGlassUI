@@ -15,7 +15,7 @@ class SketchFrostContrastTest {
     @Test
     fun backdropIsStillSourcedFromTheSketchModule() {
         val pane = code("src/main/java/dev/liquidglass/SketchGlassBridge.kt")
-        assertTrue(pane.contains("com.zeaze.tianyinwallpaper.backdrop.drawBackdrop"))
+        assertTrue(pane.contains("dev.liquidglass.backdrop.drawBackdrop"))
         assertTrue(pane.contains(".drawBackdrop("))
         assertTrue(pane.contains("backdrop = backdrop"))
         assertTrue(pane.contains("shadow = null"))

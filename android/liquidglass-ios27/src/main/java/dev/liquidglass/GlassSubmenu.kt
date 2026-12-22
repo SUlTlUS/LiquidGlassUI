@@ -51,9 +51,9 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
-import com.zeaze.tianyinwallpaper.backdrop.Backdrop
-import com.zeaze.tianyinwallpaper.backdrop.backdrops.LayerBackdrop
-import com.zeaze.tianyinwallpaper.backdrop.backdrops.layerBackdrop
+import dev.liquidglass.backdrop.Backdrop
+import dev.liquidglass.backdrop.backdrops.LayerBackdrop
+import dev.liquidglass.backdrop.backdrops.layerBackdrop
 
 /**
  * Geometry shared by the visible second-level card and the return transition.

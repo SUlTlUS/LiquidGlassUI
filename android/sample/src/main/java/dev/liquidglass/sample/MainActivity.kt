@@ -32,14 +32,14 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.zeaze.tianyinwallpaper.backdrop.backdrops.rememberLayerBackdrop
-import com.zeaze.tianyinwallpaper.backdrop.backdrops.layerBackdrop
+import dev.liquidglass.backdrop.backdrops.rememberLayerBackdrop
+import dev.liquidglass.backdrop.backdrops.layerBackdrop
 import dev.liquidglass.ios27.*
 import dev.liquidglass.GlassStandard
 import dev.liquidglass.prewarmGlass
 import dev.liquidglass.LocalGlassTabBarPreset
 import dev.liquidglass.GlassTabBarPreset
-import com.zeaze.tianyinwallpaper.ui.commom.ProgressiveBlurContent
+import dev.liquidglass.ui.common.ProgressiveBlurContent
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

@@ -30,8 +30,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import com.zeaze.tianyinwallpaper.backdrop.Backdrop
-import com.zeaze.tianyinwallpaper.backdrop.drawBackdrop
+import dev.liquidglass.backdrop.Backdrop
+import dev.liquidglass.backdrop.drawBackdrop
 import dev.liquidglass.rendering.drawGlassHighlight
 import kotlin.math.min
 
@@ -109,7 +109,7 @@ internal fun SketchGlassPane(
     glowStrength: Float,
     glowReachDp: Float? = null,
     glowWash: Float = 0f,
-    exportedBackdrop: com.zeaze.tianyinwallpaper.backdrop.backdrops.LayerBackdrop? = null,
+    exportedBackdrop: dev.liquidglass.backdrop.backdrops.LayerBackdrop? = null,
     pillTints: List<Color> = emptyList(),
     clipShape: Shape? = null,
 ) {

@@ -29,7 +29,7 @@ class GooOpticsParityTest {
 
     @Test
     fun bothGooShadersPrioritizeSmoothMinimumBeforeOptionalProfile() {
-        val highlight = shaderText("flclash_control_highlight.agsl")
+        val highlight = shaderText("glass_control_highlight.agsl")
         val lens = shaderText("sketch_goo_lens.agsl")
         val controlEntry = highlight.substringAfter("void rimGeometry(")
         val lensEntry = lens.substringAfter("void gooGeometry(")

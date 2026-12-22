@@ -118,7 +118,7 @@ Ios27ListSection(
 
 页面层使用 `dev.liquidglass.ios27`；只改此包、sample 宿主及 token 生成器。生成文件不要手改：执行 `node tools/generate-ios27-tokens.mjs`，再用 `--check` 校验。
 
-`com.zeaze.tianyinwallpaper` 下 48 个 Kotlin 文件全部保持提取原文。不要给玻璃按钮、底栏、滑块、开关套用这里的尺寸或字体；不要覆盖其 style、着色器、动画。顶部 ProgressiveBlurContent 与底栏仍在被采样页面的外部，避免自我录制递归。
+`dev.liquidglass` 下 48 个 Kotlin 文件全部保持提取原文。不要给玻璃按钮、底栏、滑块、开关套用这里的尺寸或字体；不要覆盖其 style、着色器、动画。顶部 ProgressiveBlurContent 与底栏仍在被采样页面的外部，避免自我录制递归。
 
 ## 验证
 

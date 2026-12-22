@@ -10,11 +10,11 @@ $required = @(
     'dev/liquidglass/ios27/Ios27PageThemeKt',
     'dev/liquidglass/ios27/Ios27ListsKt',
     'dev/liquidglass/ios27/Ios27Tokens',
-    'com/zeaze/tianyinwallpaper/ui/commom/ProgressiveBlurContentKt',
-    'com/zeaze/tianyinwallpaper/backdrop/DrawBackdropModifierKt',
-    'com/zeaze/tianyinwallpaper/catalog/components/LiquidBottomTabsSurface',
-    'com/zeaze/tianyinwallpaper/catalog/components/LiquidToggleKt',
-    'com/zeaze/tianyinwallpaper/catalog/components/LiquidSliderKt'
+    'dev/liquidglass/ui/common/ProgressiveBlurContentKt',
+    'dev/liquidglass/backdrop/DrawBackdropModifierKt',
+    'dev/liquidglass/catalog/components/LiquidBottomTabsSurface',
+    'dev/liquidglass/catalog/components/LiquidToggleKt',
+    'dev/liquidglass/catalog/components/LiquidSliderKt'
 )
 $ios27Required = @(
     'dev/liquidglass/GlassBackdropKt',
@@ -31,7 +31,7 @@ $ios27Required = @(
     'dev/liquidglass/SketchMaterialCache',
     'dev/liquidglass/GlassGlyphs'
 )
-$ios27Assets = @('flclash_control_highlight', 'sketch_goo_lens', 'ios26_fusion_feather')
+$ios27Assets = @('glass_control_highlight', 'sketch_goo_lens', 'ios26_fusion_feather')
 function Read-ZipEntry($entry) {
     $inputStream = $entry.Open()
     $buffer = [System.IO.MemoryStream]::new()

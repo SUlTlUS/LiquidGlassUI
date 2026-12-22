@@ -3,7 +3,7 @@ description: >-
   Flutter iOS 27 Liquid Glass UI component library adapted from FlClash,
   aligned 1-to-1 with the native Compose dev.liquidglass components for
   Android < 13 and cross-platform Flutter apps.
-version: 2.1.7
+version: 3.0.0
 publish_to: none
 
 environment:

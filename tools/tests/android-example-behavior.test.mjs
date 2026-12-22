@@ -56,7 +56,7 @@ export function snapshot() {
   const originalDocs = ['AGENTS.md', 'docs/guides/figma-page-adaptation.md', 'docs/guides/ios27-page-adaptation.md',
     'docs/guides/glass-backdrop-integration.md', 'docs/guides/listening-mode-selector.md', 'docs/guides/melox-tabbar.md',
     'docs/guides/native-framework-examples.md', 'docs/audits/liquid-glass-merged-files.json'];
-  const protectedTrees = ['android/liquidglass/src/main/java/com/zeaze/tianyinwallpaper',
+  const protectedTrees = ['android/liquidglass/src/main/java/dev/liquidglass',
     'docs/baselines/liquid-glass-extracted/source', 'android/sample/src/main/assets/iphone-examples'];
   return {
     visual: Object.fromEntries(visualFiles.map(name => [name, visualContract(approvedPressMaskProjection(name, read(name)))])),

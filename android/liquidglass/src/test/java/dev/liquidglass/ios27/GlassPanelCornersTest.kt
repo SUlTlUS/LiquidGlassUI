@@ -5,11 +5,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
-import com.zeaze.tianyinwallpaper.backdrop.AmbientHighlightShaderString
-import com.zeaze.tianyinwallpaper.backdrop.DefaultHighlightShaderString
-import com.zeaze.tianyinwallpaper.backdrop.RoundedRectRefractionShaderString
-import com.zeaze.tianyinwallpaper.backdrop.RoundedRectRefractionWithDispersionShaderString
-import com.zeaze.tianyinwallpaper.backdrop.ShapeProvider
+import dev.liquidglass.backdrop.AmbientHighlightShaderString
+import dev.liquidglass.backdrop.DefaultHighlightShaderString
+import dev.liquidglass.backdrop.RoundedRectRefractionShaderString
+import dev.liquidglass.backdrop.RoundedRectRefractionWithDispersionShaderString
+import dev.liquidglass.backdrop.ShapeProvider
 import org.junit.Assert.*
 import org.junit.Test
 

@@ -2,7 +2,7 @@
 
 ## 已接入的入口
 
-继续调用 `com.zeaze.tianyinwallpaper.ui.commom.ProgressiveBlurContent`，不用每个页面检测 ROM。库在运行时选择系统实现；系统接口不可访问时回退到原 Compose 模糊算法。框架宿主现在根据顶部实际布局给出覆盖范围，工具栏仍保持在模糊层上面；未提供顶部高度的旧调用保留 128dp 兼容值。
+继续调用 `dev.liquidglass.ui.common.ProgressiveBlurContent`，不用每个页面检测 ROM。库在运行时选择系统实现；系统接口不可访问时回退到原 Compose 模糊算法。框架宿主现在根据顶部实际布局给出覆盖范围，工具栏仍保持在模糊层上面；未提供顶部高度的旧调用保留 128dp 兼容值。
 
 ```kotlin
 ProgressiveBlurContent(

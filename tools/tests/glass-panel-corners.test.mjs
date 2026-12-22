@@ -5,7 +5,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 
 const root = path.resolve(import.meta.dirname, '../..');
-const active = 'android/liquidglass/src/main/java/com/zeaze/tianyinwallpaper/';
+const active = 'android/liquidglass/src/main/java/dev/liquidglass/';
 const baseline = 'docs/baselines/liquid-glass-extracted/source/';
 const read = file => fs.readFileSync(path.join(root, file), 'utf8').replaceAll('\r\n', '\n');
 const source = read(active + 'backdrop/Shaders.kt');

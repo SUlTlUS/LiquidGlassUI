@@ -39,8 +39,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.WindowInsets
-import com.zeaze.tianyinwallpaper.backdrop.Backdrop
-import com.zeaze.tianyinwallpaper.backdrop.backdrops.rememberCanvasBackdrop
+import dev.liquidglass.backdrop.Backdrop
+import dev.liquidglass.backdrop.backdrops.rememberCanvasBackdrop
 import dev.liquidglass.GlassButton
 import dev.liquidglass.ios27.Ios27DisclosureIndicator
 import dev.liquidglass.ios27.Ios27IndicatorVariant
@@ -72,7 +72,7 @@ internal fun Ios27ActivityViewExample(
     val actionSurface = Color(0xFF787880).copy(alpha = if (dark) 0.20f else 0.10f)
     // Inline glass belongs to the share sheet, not to the page behind it.
     // Sampling the lower page leaks wallpaper colors through the sheet buttons.
-    val buttonBackdrop = com.zeaze.tianyinwallpaper.backdrop.backdrops.rememberLayerBackdrop()
+    val buttonBackdrop = dev.liquidglass.backdrop.backdrops.rememberLayerBackdrop()
     var collaborate by rememberSaveable { mutableStateOf(false) }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val sheetTop = WindowInsets.safeDrawing.asPaddingValues().calculateTopPadding()

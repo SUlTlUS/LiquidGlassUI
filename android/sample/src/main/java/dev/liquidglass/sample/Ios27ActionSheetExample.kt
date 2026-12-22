@@ -15,7 +15,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.zeaze.tianyinwallpaper.backdrop.Backdrop
+import dev.liquidglass.backdrop.Backdrop
 import dev.liquidglass.ios27.Ios27PageColors
 import dev.liquidglass.ios27.Ios27Tokens
 import dev.liquidglass.ios27.LiquidDialogLayer

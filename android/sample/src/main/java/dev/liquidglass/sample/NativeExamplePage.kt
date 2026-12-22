@@ -48,9 +48,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
-import com.zeaze.tianyinwallpaper.backdrop.backdrops.*
-import com.zeaze.tianyinwallpaper.catalog.components.*
-import com.zeaze.tianyinwallpaper.ui.commom.ProgressiveBlurContent
+import dev.liquidglass.backdrop.backdrops.*
+import dev.liquidglass.catalog.components.*
+import dev.liquidglass.ui.common.ProgressiveBlurContent
 import dev.liquidglass.ios27.*
 import dev.liquidglass.sample.DemoActionButton as Ios27ActionButton
 import kotlinx.coroutines.delay
@@ -73,6 +73,7 @@ private fun NativeExamplePageContent(entry: IphoneExample, onBack: () -> Unit, o
     val colors = LocalIos27PageColors.current
     val dark = !MaterialTheme.colors.isLight
     val context = LocalContext.current
+    @Suppress("DEPRECATION")
     val clipboard = LocalClipboardManager.current
     val scroll = rememberScrollState()
     val scope = rememberCoroutineScope()

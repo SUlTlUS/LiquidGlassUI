@@ -4,6 +4,10 @@
 
 ## 修改边界
 
+- 2026-12-22 发布 `3.0.0`：保留高层/底层两层入口（新增 `GlassBackdropState`/`rememberGlassBackdropState`/`glassBackdropSource`/`GlassBackdropScope`、`GlassMenuButton`，浮层组件 `dark` 默认跟随 `isGlassDarkTheme()`，收口 `Ios26FusionGroup`/`GlassMotion` 为 `internal`；保留 `GlassBackdropProvider`/`GlassPane`/`dev.liquidglass.backdrop.*` 底层入口并新增纯原生 Android View 入口 `dev.liquidglass.view.GlassViewEffect` 供系统 App Hook 使用）；修复 `ui/commom` 拼写为 `dev.liquidglass.ui.common` 并重命名 `flclash_control_highlight.agsl` 为 `glass_control_highlight.agsl`；修复遗留单测与示例编译警告。
+
+- 2026-12-22 按用户明确授权将底层 `:liquidglass` 模块包名从 `com.zeaze.tianyinwallpaper.*` 统一重构为 `dev.liquidglass.*`（源码目录迁移至 `android/liquidglass/src/main/java/dev/liquidglass/{backdrop,catalog,ui}`，单测与 sample `WheelPicker` 同步迁移），并更新全部引用、校验脚本、指南文档与审计清单。
+
 - 2026-12-22 按用户明确授权让 iOS 27 复用 iOS 26 相同的机制和交互，不再单开一套：`GlassButton` 统一复用 `LiquidButton`（`LiquidButtonCore` + `InteractiveHighlight` + `LocalGlassButtonMotion` + `LocalGlassButtonLighting`），`GlassButtonGroup` 统一复用 `Ios26FusionGroup`（单遍连续 SDF 融合层绘制于前景下方，26/27 均对齐原 27 `blur → gooAwareSketchLens(12dp, 24dp) → vibrancy`），不再路由至独立的 `ElasticGlassButton` / `GooGlassGroup` / `24.dp` 外扩包装；iOS 27 仅通过 `resolveGlassButtonParams` 调整材质参数（常规/着色 `surfaceColor`、关闭 `BlendMode.Hue` 叠色、关闭外阴影 `showShadow = false`、通过 `LocalGlassButtonTinted` / `tintedHighlight` 保留常规与着色高光参数）。同日按用户授权将 `FlClashDockShape` 重命名为 `GlassDockShape` 并让 iOS 26/27 底栏统一使用，随后删除已废弃的非 Sketch 位图抓帧/GPU Atlas/FlClash 旁路文件及无用着色器（`GlassBackdropBlur.kt`、`GlassCapturePlanner.kt`、`GlassCaptureRoot.kt`、`GlassCombinedAtlas.kt`、`GlassControlFallback.kt`、`GlassGpuFrostAtlas.kt`、`GlassGpuResidentAtlas.kt`、`FlClashContrastTint.kt`、`FlClashHazeEffect.kt`、`FlClashDockMotion.kt` 及 `flclash_glass.agsl`、`flclash_glass_compat.agsl`、`sketch_contrast_tint.agsl`），并移除剩余旧版兼容项（`HighlightStyle.Default` `@Deprecated` 构造、`Ios27DisclosureVariant` 别名、`meloXLiquidBottomBar` 冗余 `refractionHeight` 参数、`GlassMenuAction.symbol` 字段）。
 
 - 2026-12-03 按用户明确授权对照 `suqi8/coui` 与本地 `Settings 17.0.0` 提取基线在独立模块 `COUI/`（`:coui`）中构建声明式 ColorOS 17 系统组件库 `dev.liquidglass.coui`（保留原 `dev.liquidglass.coloros17` 底层会话 API 兼容）：新增 `CouiNativeTheme` / `CouiSessionState` / `CouiCatalogGallery` 及全部真实存在系统组件的声明式 Compose 封装（跳过 Settings 17.0.0 中不存在的相机、锁屏/数字键盘等），仅直接调用系统组件不仿制假控件，并提供独立本地 Maven 发布任务 `packageCouiLibrary`（`dev.liquidglass:coui-native:2.1.7`，与 `packageLibrary` 完全分离）。
@@ -37,7 +41,7 @@
 - 底栏截图反馈后，`DrawBackdropModifier.kt` 增加默认 null 的 `surfaceLayerBlock`：27 高光必须放在外阴影之后的独立材质层，不得再注入参与背景逆变换的 `layerBlock`，也不得用外层裁切隐藏矩形阴影。两个已授权核心文件的改动均保留基线并单独审核。
 - 机制库不包含演示 UI。按用户最新“演示要融入当前项目，不要直接把原来的搬过来”的要求，七个组件示例由 `android/sample/src/main/java/dev/liquidglass/sample/Ios27NativeExamples.kt` 实现，从“手机示例 → iOS 27”进入，复用现有导航、页面框架、tokens 与新机制库；禁止重新导入源项目的 `GlassShowcase` / `GlassVerificationPage`。新机制源码、资产、工具、测试及宿主改动哈希在 `docs/ios27/merge-manifest.json`；旧运行源码哈希不可通过更新清单掩盖修改。新机制修改后需维护清单并执行 `node tools/verify/verify-ios27-merge.mjs`、`node --test tools/ios27/native-examples.test.mjs`、新库单测、Lint 和产物校验。接入说明见 `docs/ios27/README.md`。用户本次明确要求先完成代码和构建，真机由用户验收。
 
-- `android/liquidglass/src/main/java/com/zeaze/tianyinwallpaper/` 是玻璃运行源码。默认只读，不得整目录覆盖。
+- `android/liquidglass/src/main/java/dev/liquidglass/{backdrop,catalog,ui}/` 是玻璃运行源码（原 `com/zeaze/tianyinwallpaper/`，2026-12-22 经用户授权统一包名）。默认只读，不得整目录覆盖。
 - 原始基线在 `docs/baselines/liquid-glass-extracted/source/`，不能刷新或覆盖来掩盖改动。
 - 允许改玻璃源码时，只改用户明确授权的文件；把文件、原因、baseline SHA-256、merged SHA-256 写入 `docs/audits/liquid-glass-merged-files.json`。
 - 页面、列表、颜色、间距和 Figma 适配放在 `dev/liquidglass/ios27` 或 sample 宿主；不要通过修改玻璃组件解决页面布局问题。
@@ -104,8 +108,8 @@
 
 ### 1. 构建环境与版本单一来源
 
-- **Android 原生**（`android/` 下 4 个 Gradle 模块：`:liquidglass`、`:melox-tabbar`、`:liquidglass-ios27`、`:sample`）：JDK 21、Gradle Wrapper `9.7.1`、AGP `9.3.1`、Kotlin Compose `2.4.10`、`compileSdk = 37`、`minSdk = 33`。组件库版本号唯一定义在根目录 `build.gradle.kts`（当前 `2.1.7`，覆盖上文历史记录中的旧版本号）。
-- **Flutter 端**（`flutter/liquidglass_ui/`，纯 iOS 27）：Dart SDK `>=3.10.0 <4.0.0`、Flutter `>=3.29.0`；示例工程 Android `minSdk = 24`、JDK 17、Gradle Wrapper `9.7.1`。版本号定义在 `flutter/liquidglass_ui/pubspec.yaml`（当前 `2.1.7`，发布时与 Android 端保持一致）。
+- **Android 原生**（`android/` 下 4 个 Gradle 模块：`:liquidglass`、`:melox-tabbar`、`:liquidglass-ios27`、`:sample`）：JDK 21、Gradle Wrapper `9.7.1`、AGP `9.3.1`、Kotlin Compose `2.4.10`、`compileSdk = 37`、`minSdk = 33`。组件库版本号唯一定义在根目录 `build.gradle.kts`（当前 `3.0.0`，覆盖上文历史记录中的旧版本号）。
+- **Flutter 端**（`flutter/liquidglass_ui/`，纯 iOS 27）：Dart SDK `>=3.10.0 <4.0.0`、Flutter `>=3.29.0`；示例工程 Android `minSdk = 24`、JDK 17、Gradle Wrapper `9.7.1`。版本号定义在 `flutter/liquidglass_ui/pubspec.yaml`（当前 `3.0.0`，发布时与 Android 端保持一致）。
 
 ### 2. Android 原生构建命令
 

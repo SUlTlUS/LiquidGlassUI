@@ -4,11 +4,11 @@ import android.graphics.RenderEffect
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.unit.LayoutDirection
-import com.zeaze.tianyinwallpaper.backdrop.BackdropEffectScope
-import com.zeaze.tianyinwallpaper.backdrop.effects.blur
-import com.zeaze.tianyinwallpaper.backdrop.effects.colorControls
-import com.zeaze.tianyinwallpaper.backdrop.effects.lens
-import com.zeaze.tianyinwallpaper.backdrop.effects.vibrancy
+import dev.liquidglass.backdrop.BackdropEffectScope
+import dev.liquidglass.backdrop.effects.blur
+import dev.liquidglass.backdrop.effects.colorControls
+import dev.liquidglass.backdrop.effects.lens
+import dev.liquidglass.backdrop.effects.vibrancy
 
 internal val LocalSketchMaterialCache = staticCompositionLocalOf<SketchMaterialCache?> { null }
 

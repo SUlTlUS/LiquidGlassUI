@@ -60,7 +60,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.zeaze.tianyinwallpaper.backdrop.Backdrop
+import dev.liquidglass.backdrop.Backdrop
 import dev.liquidglass.ios27.Ios27PageColors
 import dev.liquidglass.ios27.Ios27Tokens
 import dev.liquidglass.ios27.ios27PressedClickable

@@ -1,3 +1,5 @@
+@file:Suppress("DEPRECATION")
+
 package dev.liquidglass.sample
 
 import androidx.compose.foundation.background

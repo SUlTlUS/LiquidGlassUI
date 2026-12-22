@@ -8,8 +8,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.IntSize
-import com.zeaze.tianyinwallpaper.catalog.utils.DampedDragState
-import com.zeaze.tianyinwallpaper.catalog.utils.inspectDragGestures
+import dev.liquidglass.catalog.utils.DampedDragState
+import dev.liquidglass.catalog.utils.inspectDragGestures
 import kotlinx.coroutines.CoroutineScope
 
 class PublicDampedDragAnimation(

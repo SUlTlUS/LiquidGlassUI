@@ -22,9 +22,9 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
-import com.zeaze.tianyinwallpaper.backdrop.drawBackdrop
-import com.zeaze.tianyinwallpaper.backdrop.effects.*
-import com.zeaze.tianyinwallpaper.backdrop.shadow.Shadow
+import dev.liquidglass.backdrop.drawBackdrop
+import dev.liquidglass.backdrop.effects.*
+import dev.liquidglass.backdrop.shadow.Shadow
 import dev.liquidglass.rendering.*
 import kotlin.math.*
 
@@ -103,7 +103,7 @@ internal fun fusionColorRuns(colors: List<Pair<Color, Color>>): List<IntRange> {
  */
 @RequiresApi(33)
 @Composable
-fun Ios26FusionGroup(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
+internal fun Ios26FusionGroup(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
     val registry = remember { FusionRegistry() }
     val density = LocalDensity.current.density
     Box(modifier.onGloballyPositioned {

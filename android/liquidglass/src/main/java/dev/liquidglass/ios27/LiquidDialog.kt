@@ -24,16 +24,16 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kyant.shapes.Capsule
-import com.zeaze.tianyinwallpaper.backdrop.Backdrop
-import com.zeaze.tianyinwallpaper.backdrop.ShapeProvider
-import com.zeaze.tianyinwallpaper.backdrop.backdrops.LayerBackdrop
-import com.zeaze.tianyinwallpaper.backdrop.drawBackdrop
-import com.zeaze.tianyinwallpaper.backdrop.effects.blur
-import com.zeaze.tianyinwallpaper.backdrop.effects.colorControls
-import com.zeaze.tianyinwallpaper.backdrop.effects.lens
-import com.zeaze.tianyinwallpaper.backdrop.highlight.Highlight
-import com.zeaze.tianyinwallpaper.backdrop.shadow.Shadow
-import com.zeaze.tianyinwallpaper.backdrop.shadow.ShadowElement
+import dev.liquidglass.backdrop.Backdrop
+import dev.liquidglass.backdrop.ShapeProvider
+import dev.liquidglass.backdrop.backdrops.LayerBackdrop
+import dev.liquidglass.backdrop.drawBackdrop
+import dev.liquidglass.backdrop.effects.blur
+import dev.liquidglass.backdrop.effects.colorControls
+import dev.liquidglass.backdrop.effects.lens
+import dev.liquidglass.backdrop.highlight.Highlight
+import dev.liquidglass.backdrop.shadow.Shadow
+import dev.liquidglass.backdrop.shadow.ShadowElement
 
 /**
  * Reusable Liquid Glass dialog shell. The caller supplies only the dialog content;

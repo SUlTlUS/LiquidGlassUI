@@ -26,9 +26,9 @@ class ModalHighlightParityTest {
         val modalSurface = source("GlassModalSurface.kt")
         assertTrue(modalSurface.contains("GlassStyle.alert(dark)"))
         assertTrue(modalSurface.contains("LocalGlassMenuHighlight.current == GlassMenuHighlight.Ios26"))
-        assertTrue(modalSurface.contains("if (!ios26Highlight && (useSketch || nativeRimFallback))"))
+        assertTrue(modalSurface.contains("if (!ios26Highlight)"))
         assertTrue(modalSurface.contains("GlassMenuRim("))
-        assertTrue(modalSurface.contains("roundRectRadii = roundRectRadii"))
+        assertTrue(modalSurface.contains("roundRectRadii = null"))
         // Opaque sheets (Fullscreen Stack, Activity View) stay on the solidColor branch without rim.
         val solidBranch = modalSurface.substringAfter("if (solidColor != null) {").substringBefore("} else {")
         assertFalse(solidBranch.contains("GlassMenuRim("))

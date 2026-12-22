@@ -27,9 +27,9 @@ import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import com.zeaze.tianyinwallpaper.backdrop.Backdrop
-import com.zeaze.tianyinwallpaper.backdrop.backdrops.LayerBackdrop
-import com.zeaze.tianyinwallpaper.backdrop.backdrops.rememberLayerBackdrop
+import dev.liquidglass.backdrop.Backdrop
+import dev.liquidglass.backdrop.backdrops.LayerBackdrop
+import dev.liquidglass.backdrop.backdrops.rememberLayerBackdrop
 import dev.liquidglass.ios27.LocalIos27PageColors
 import dev.liquidglass.ios27.ios27AndroidPane
 import com.lladlam.melox.ui.AppTab

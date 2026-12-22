@@ -6,7 +6,7 @@ import { test } from 'node:test';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const read = relative => fs.readFileSync(path.join(root, relative), 'utf8');
 const bridge = read('android/liquidglass/src/main/java/dev/liquidglass/components/ColorOs17ProgressiveBlur.kt');
-const entry = read('android/liquidglass/src/main/java/com/zeaze/tianyinwallpaper/ui/commom/ProgressiveBlurContent.kt');
+const entry = read('android/liquidglass/src/main/java/dev/liquidglass/ui/common/ProgressiveBlurContent.kt');
 
 test('uses the vendor background interface and never substitutes own-content blur', () => {
     assert.ok(bridge.includes('com.oplus.graphics.OplusRenderEffect'));

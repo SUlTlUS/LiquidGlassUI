@@ -2,7 +2,7 @@ package com.lladlam.melox.ui.glass
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalView
-import com.zeaze.tianyinwallpaper.backdrop.Backdrop
+import dev.liquidglass.backdrop.Backdrop
 
 /*
  * 液态玻璃的**能力门控**（2026-10-01 新增）。

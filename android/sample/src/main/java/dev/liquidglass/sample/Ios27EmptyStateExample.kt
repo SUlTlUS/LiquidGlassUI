@@ -26,7 +26,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import com.zeaze.tianyinwallpaper.backdrop.backdrops.rememberCanvasBackdrop
+import dev.liquidglass.backdrop.backdrops.rememberCanvasBackdrop
 import dev.liquidglass.GlassButton
 import dev.liquidglass.ios27.Ios27PageColors
 import dev.liquidglass.ios27.Ios27Tokens
@@ -131,7 +131,7 @@ internal fun Ios27EmptyStateExample(
 @Composable
 private fun EmptyStateButton(
     onClick: () -> Unit,
-    backdrop: com.zeaze.tianyinwallpaper.backdrop.Backdrop,
+    backdrop: dev.liquidglass.backdrop.Backdrop,
     tint: Color,
     description: String,
     modifier: Modifier,

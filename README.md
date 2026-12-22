@@ -2,15 +2,17 @@
 
 面向 Android 13 及以上版本的 Jetpack Compose 液态玻璃组件库，提供 iOS 26 / 27 风格的材质、高光、按钮运动，以及按钮融合、标签栏、菜单、Popup 和模态组件。使用原生 Android 渲染，无需 Flutter 运行时。
 
-公开 API 统一位于 `dev.liquidglass`，当前库版本为 **2.1.0**。
+公开 API 统一位于 `dev.liquidglass`，当前库版本为 **3.0.0**。
 
 ## 组件能力
 
 | 类别 | 主要入口 |
 | --- | --- |
 | 主题与效果 | `GlassTheme`、`GlassStandard`、`GlassEffects`、`GlassEffectScope` |
-| 背景采样 | `GlassScene`、`GlassBackdropProvider` |
-| 按钮与融合 | `GlassButton`、`GlassButtonGroup` |
+| 背景采样（高层） | `GlassScene`、`rememberGlassBackdropState`、`glassBackdropSource`、`GlassBackdropScope` |
+| 背景与材质（底层 / Hook） | `GlassBackdropProvider`、`currentGlassBackdrop`、`GlassPane`、`dev.liquidglass.backdrop.*` |
+| 原生 View Hook（无 Compose） | `dev.liquidglass.view.GlassViewEffect`、`GlassViewStyle` |
+| 按钮与融合 | `GlassButton`、`GlassButtonGroup`、`GlassMenuButton` |
 | 开关与滑块 | `GlassSwitch`、`GlassSlider` |
 | 标签栏 | `GlassTabBar`、`GlassTabBarScaffold`、`GlassTab` |
 | 标签栏布局与预设 | `GlassTabBarLayout`、`GlassTabBarDefaults`、`GlassTabBarPreset` |
@@ -55,7 +57,7 @@ android {
 }
 
 dependencies {
-    implementation("dev.liquidglass:liquidglass-ui:2.1.0")
+    implementation("dev.liquidglass:liquidglass-ui:3.0.0")
 }
 ```
 
@@ -94,7 +96,7 @@ GlassTheme(standard = GlassStandard.Ios27) {
 }
 ```
 
-开关和滑块的业务状态由调用者持有。已有独立背景采样层时，可使用 `GlassBackdropProvider(backdrop) { ... }` 接入。
+开关和滑块的业务状态由调用者持有。需要手动分离背景层时，普通 Compose 页面可使用不透明句柄 `rememberGlassBackdropState()` + `Modifier.glassBackdropSource(state)` + `GlassBackdropScope(state) { ... }`；Hook 系统 App 或桥接自定义 `Backdrop` 时，可继续直接使用底层入口 `GlassBackdropProvider(backdrop) { ... }`、`GlassPane` 与 `dev.liquidglass.backdrop.*`。
 
 **采样层级必须独立。** `GlassScene` 只录制背景，玻璃控件位于兄弟层；不要让控件采样包含自身的录制层，否则可能触发递归渲染和崩溃。图片背景、行内控件及 Popup 的接入方式见[背景采样规范](docs/guides/glass-backdrop-integration.md)。
 

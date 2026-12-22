@@ -3,7 +3,7 @@
 本文说明本项目中 `liquidglass` Android Compose 框架的接入和使用方式，重点覆盖两层 API：
 
 - **页面层**：`dev.liquidglass.ios27`，负责页面主题、列表、按压反馈、常用控件和弹窗外壳。
-- **玻璃组件层**：`com.zeaze.tianyinwallpaper`，负责真实 Liquid Glass 的背景采样、折射、模糊、高光、阴影和交互组件。
+- **玻璃组件层**：`dev.liquidglass`，负责真实 Liquid Glass 的背景采样、折射、模糊、高光、阴影和交互组件。
 
 如果只是开发普通业务页面，优先使用页面层；只有需要自定义玻璃外观时，再直接使用底层 Backdrop API。
 
@@ -53,7 +53,7 @@ import dev.liquidglass.ios27.*
 以及底层组件：
 
 ```kotlin
-import com.zeaze.tianyinwallpaper.catalog.components.*
+import dev.liquidglass.catalog.components.*
 ```
 
 ### 2.2 直接使用 AAR
@@ -328,7 +328,7 @@ Default
 渐进模糊可以和 Top Toolbar 同时使用；如果页面顶部没有标题、返回按钮和操作按钮，也可以单独使用：
 
 ```kotlin
-import com.zeaze.tianyinwallpaper.ui.commom.ProgressiveBlurContent
+import dev.liquidglass.ui.common.ProgressiveBlurContent
 ```
 
 基本调用：
@@ -1293,7 +1293,7 @@ sample/src/main/java/dev/liquidglass/sample/Ios27PickerExample.kt
 `WheelPicker` 当前位于：
 
 ```text
-sample/src/main/java/com/zeaze/tianyinwallpaper/catalog/components/WheelPicker.kt
+sample/src/main/java/dev/liquidglass/catalog/components/WheelPicker.kt
 ```
 
 如果后续需要把它正式变成 library 公共 API，应先迁入 `liquidglass` 模块，不要从其他项目复制多个版本。

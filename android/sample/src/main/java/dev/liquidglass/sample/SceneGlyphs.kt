@@ -101,7 +101,7 @@ internal fun loadSceneGlyph(context: Context, file: String, nodeName: String, oc
         0 -> path.close()
         1 -> { path.moveTo(data.getDouble(i).toFloat(), data.getDouble(i + 1).toFloat()); i += 2 }
         2 -> { path.lineTo(data.getDouble(i).toFloat(), data.getDouble(i + 1).toFloat()); i += 2 }
-        3 -> { path.quadraticBezierTo(data.getDouble(i).toFloat(), data.getDouble(i + 1).toFloat(),
+        3 -> { path.quadraticTo(data.getDouble(i).toFloat(), data.getDouble(i + 1).toFloat(),
             data.getDouble(i + 2).toFloat(), data.getDouble(i + 3).toFloat()); i += 4 }
         4 -> { path.cubicTo(data.getDouble(i).toFloat(), data.getDouble(i + 1).toFloat(),
             data.getDouble(i + 2).toFloat(), data.getDouble(i + 3).toFloat(),
@@ -133,7 +133,7 @@ internal fun parseSceneText(node: JSONObject): SceneText? {
             0 -> path.close()
             1 -> { path.moveTo(data.getDouble(i).toFloat(), data.getDouble(i + 1).toFloat()); i += 2 }
             2 -> { path.lineTo(data.getDouble(i).toFloat(), data.getDouble(i + 1).toFloat()); i += 2 }
-            3 -> { path.quadraticBezierTo(data.getDouble(i).toFloat(), data.getDouble(i + 1).toFloat(),
+            3 -> { path.quadraticTo(data.getDouble(i).toFloat(), data.getDouble(i + 1).toFloat(),
                 data.getDouble(i + 2).toFloat(), data.getDouble(i + 3).toFloat()); i += 4 }
             4 -> { path.cubicTo(data.getDouble(i).toFloat(), data.getDouble(i + 1).toFloat(),
                 data.getDouble(i + 2).toFloat(), data.getDouble(i + 3).toFloat(),

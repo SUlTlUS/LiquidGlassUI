@@ -13,15 +13,15 @@ import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
-import com.zeaze.tianyinwallpaper.backdrop.backdrops.LayerBackdrop
-import com.zeaze.tianyinwallpaper.backdrop.backdrops.layerBackdrop
+import dev.liquidglass.backdrop.backdrops.LayerBackdrop
+import dev.liquidglass.backdrop.backdrops.layerBackdrop
 
 /** Adapt authored modal geometry to the shared glass pane, recording only its material for toolbar buttons. */
 @RequiresApi(33)
 @Composable
 fun GlassModalSurface(
     shape: Shape,
-    dark: Boolean,
+    dark: Boolean = isGlassDarkTheme(),
     modifier: Modifier = Modifier,
     exportedBackdrop: LayerBackdrop? = null,
     solidColor: Color? = null,

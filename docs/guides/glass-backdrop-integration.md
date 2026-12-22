@@ -18,7 +18,7 @@ Popup 内按钮的来源由底层页面与 Popup 表面组成，两者的祖先�
 | `sample/src/main/java/dev/liquidglass/sample/PopupBackground.kt` | 系统选图、URI 保存、异步限尺寸解码、居中裁切绘制 |
 | `sample/src/main/java/dev/liquidglass/sample/Ios27PickerExample.kt` | Inline 日历，接收 `background: Backdrop`；Compact 为实色分组 |
 | `sample/src/main/java/dev/liquidglass/sample/Ios27ColorPickerDialog.kt` | Color Picker，接收宿主 `backdrop`，作为页面兄弟覆盖层 |
-| `liquidglass/src/main/java/com/zeaze/tianyinwallpaper/backdrop/backdrops/LayerBackdrop.kt` | 已有窗口坐标映射实现，默认只读 |
+| `liquidglass/src/main/java/dev/liquidglass/backdrop/backdrops/LayerBackdrop.kt` | 已有窗口坐标映射实现，默认只读 |
 | `docs/color-picker-material.md` | 当前材质参数及其来源 |
 
 这些 sample 接口是 internal；用于新 app 时连同宿主适配代码移植，不能仅添加玻璃库依赖就假设接口公开可用。

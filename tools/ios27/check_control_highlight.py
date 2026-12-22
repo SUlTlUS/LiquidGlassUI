@@ -15,7 +15,7 @@ import skia
 
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_SHADER = ROOT / 'android/liquidglass-ios27/src/main/assets/shaders/flclash_control_highlight.agsl'
+DEFAULT_SHADER = ROOT / 'android/liquidglass-ios27/src/main/assets/shaders/glass_control_highlight.agsl'
 
 
 def capsule_curve():

@@ -61,7 +61,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.compose.material.Text
-import com.zeaze.tianyinwallpaper.backdrop.Backdrop
+import dev.liquidglass.backdrop.Backdrop
 import dev.liquidglass.ios27.Ios27ListRows
 import dev.liquidglass.ios27.Ios27ListSection
 import dev.liquidglass.ios27.Ios27PageColors

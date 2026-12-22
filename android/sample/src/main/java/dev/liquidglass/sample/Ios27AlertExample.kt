@@ -9,7 +9,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.zeaze.tianyinwallpaper.backdrop.Backdrop
+import dev.liquidglass.backdrop.Backdrop
 import dev.liquidglass.sample.Ios26Modal as LiquidDialog
 import dev.liquidglass.ios27.LiquidDialogButton
 import dev.liquidglass.ios27.Ios27PageColors

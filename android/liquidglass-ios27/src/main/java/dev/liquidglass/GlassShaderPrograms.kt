@@ -13,7 +13,7 @@ import kotlinx.coroutines.launch
 /** Immutable source is shared; each pane owns its mutable shader uniforms. */
 @androidx.annotation.RequiresApi(33)
 internal object GlassShaderPrograms {
-    const val Control = "shaders/flclash_control_highlight.agsl"
+    const val Control = "shaders/glass_control_highlight.agsl"
     private val sources = ConcurrentHashMap<String, String>()
     private val prepared = ConcurrentHashMap<String, RuntimeShader>()
     // The dock has two visible surfaces. Never share their mutable uniforms.

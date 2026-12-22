@@ -23,11 +23,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntSize
-import com.zeaze.tianyinwallpaper.backdrop.Backdrop
-import com.zeaze.tianyinwallpaper.backdrop.drawBackdrop
+import dev.liquidglass.backdrop.Backdrop
+import dev.liquidglass.backdrop.drawBackdrop
 import dev.liquidglass.rendering.drawGlassHighlight
 import dev.liquidglass.rendering.drawGlassShadow
-import com.zeaze.tianyinwallpaper.backdrop.shadow.Shadow
+import dev.liquidglass.backdrop.shadow.Shadow
 import kotlin.math.roundToInt
 
 internal data class MenuRootMotion(

@@ -46,7 +46,7 @@ test('unified chrome retains original spring and drag lifecycle', () => {
 });
 test('unified optics use shared core and keep custom highlight outside sampling transforms', () => {
   const output = read(prefix + 'ui/glass/MeloXBackdropComponents.kt');
-  assert.match(output, /import com.zeaze.tianyinwallpaper.backdrop.drawBackdrop/);
+  assert.match(output, /import dev.liquidglass.backdrop.drawBackdrop/);
   assert.doesNotMatch(output, /import com.kyant.backdrop/);
   assert.match(output, /surfaceLayerBlock = decoration\?\.let/);
   assert.match(output, /rememberCombinedBackdrop\(backdrop, panelBackdrop \?: backdrop\)/);

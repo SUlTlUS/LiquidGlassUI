@@ -30,12 +30,12 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.foundation.ScrollState
-import com.zeaze.tianyinwallpaper.backdrop.backdrops.LayerBackdrop
-import com.zeaze.tianyinwallpaper.backdrop.backdrops.layerBackdrop
-import com.zeaze.tianyinwallpaper.backdrop.backdrops.rememberLayerBackdrop
-import com.zeaze.tianyinwallpaper.backdrop.Backdrop
+import dev.liquidglass.backdrop.backdrops.LayerBackdrop
+import dev.liquidglass.backdrop.backdrops.layerBackdrop
+import dev.liquidglass.backdrop.backdrops.rememberLayerBackdrop
+import dev.liquidglass.backdrop.Backdrop
 import dev.liquidglass.GlassButton
-import com.zeaze.tianyinwallpaper.ui.commom.ProgressiveBlurContent
+import dev.liquidglass.ui.common.ProgressiveBlurContent
 import dev.liquidglass.ios27.*
 import dev.liquidglass.GlassStandard
 import kotlinx.coroutines.Dispatchers
@@ -151,7 +151,7 @@ internal fun BoxScope.ExampleNavBar(
     onBack: () -> Unit,
     onReference: () -> Unit,
     onTrailing: () -> Unit,
-    backdrop: com.zeaze.tianyinwallpaper.backdrop.Backdrop?,
+    backdrop: dev.liquidglass.backdrop.Backdrop?,
     fallbackTitle: String? = null,
     trailingOverflow: Boolean = false,
     showTrailing: Boolean = true,

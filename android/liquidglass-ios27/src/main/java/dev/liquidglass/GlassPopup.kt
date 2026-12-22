@@ -38,9 +38,9 @@ import androidx.compose.ui.unit.*
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.first
 import kotlin.math.roundToInt
-import com.zeaze.tianyinwallpaper.backdrop.backdrops.layerBackdrop
-import com.zeaze.tianyinwallpaper.backdrop.backdrops.rememberLayerBackdrop
-import com.zeaze.tianyinwallpaper.backdrop.backdrops.rememberCombinedBackdrop
+import dev.liquidglass.backdrop.backdrops.layerBackdrop
+import dev.liquidglass.backdrop.backdrops.rememberLayerBackdrop
+import dev.liquidglass.backdrop.backdrops.rememberCombinedBackdrop
 import dev.liquidglass.rendering.rememberTransformAwareBackdrop
 
 data class GlassPopupProperties(
@@ -173,7 +173,7 @@ internal fun GlassPopupDismissLayer(modal: Boolean, dismiss: () -> Unit) {
 /** Generic content shares the menu's source/drop/platter geometry and route clock. */
 @androidx.annotation.RequiresApi(33)
 @Composable
-fun <T> GlassPopup(state: GlassPopupState<T>, anchor: GlassPopupAnchor, dark: Boolean,
+fun <T> GlassPopup(state: GlassPopupState<T>, anchor: GlassPopupAnchor, dark: Boolean = isGlassDarkTheme(),
     modifier: Modifier = Modifier, properties: GlassPopupProperties = GlassPopupProperties(),
     placement: GlassMenuPlacement = GlassMenuPlacement.OverAnchorEnd, avoid: Rect? = null,
     title: String = "弹出窗口", onResult: (T?) -> Unit = {},
@@ -295,7 +295,7 @@ fun <T> GlassPopup(state: GlassPopupState<T>, anchor: GlassPopupAnchor, dark: Bo
             if (sourceSurface != null && handoff > 0f) {
                 // An alpha layer is bounded even when clip=false. Measure the shadow
                 // padding outside the button so the handoff never crops it to a rectangle.
-                val shadow = com.zeaze.tianyinwallpaper.backdrop.shadow.Shadow.Default
+                val shadow = dev.liquidglass.backdrop.shadow.Shadow.Default
                 val shadowPadding = shadow.radius * 2f +
                     maxOf(kotlin.math.abs(shadow.offset.x.value), kotlin.math.abs(shadow.offset.y.value)).dp
                 Box(Modifier.layout { measurable, constraints ->
@@ -323,7 +323,7 @@ fun <T> GlassPopup(state: GlassPopupState<T>, anchor: GlassPopupAnchor, dark: Bo
                         scaleX = frame.droplet.width / origin.width
                         scaleY = frame.droplet.height / origin.height
                         alpha = handoff
-                    }, contentScale = ContentScale.FillBounds)
+                    }, contentScale = ContentScale.Fit)
             val contentTransform = popupContentTransform(card.size, frame.platter)
             val contentScale = contentTransform.scale.coerceAtLeast(.001f)
             val shape = GenericShape { _, _ -> addPath(gooPlatterOutline(

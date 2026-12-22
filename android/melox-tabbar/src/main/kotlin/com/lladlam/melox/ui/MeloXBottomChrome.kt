@@ -37,8 +37,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
 import androidx.compose.ui.util.lerp
 import androidx.compose.ui.zIndex
-import com.zeaze.tianyinwallpaper.backdrop.backdrops.*
-import com.zeaze.tianyinwallpaper.catalog.utils.InteractiveHighlight
+import dev.liquidglass.backdrop.backdrops.*
+import dev.liquidglass.catalog.utils.InteractiveHighlight
 import com.kyant.shapes.Capsule
 import com.lladlam.melox.R
 import com.lladlam.melox.ui.animation.*

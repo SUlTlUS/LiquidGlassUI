@@ -24,7 +24,7 @@ internal fun glassPillScales(pills: List<GlassPill>): FloatArray = FloatArray(12
     else pill.halfHeight / pill.restHalfHeight.coerceAtLeast(.001f)
 }
 
-object GlassMotion {
+internal object GlassMotion {
     const val PRESS_STIFFNESS = 165f
     const val PRESS_DAMPING = .8f
     const val POPUP_STIFFNESS = 400f

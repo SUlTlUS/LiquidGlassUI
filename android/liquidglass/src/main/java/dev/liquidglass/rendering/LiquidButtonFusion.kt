@@ -5,9 +5,9 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.isSpecified
-import com.zeaze.tianyinwallpaper.backdrop.Backdrop
-import com.zeaze.tianyinwallpaper.catalog.components.LiquidButtonStyle
-import com.zeaze.tianyinwallpaper.catalog.utils.AdaptiveLuminanceGlassState
+import dev.liquidglass.backdrop.Backdrop
+import dev.liquidglass.catalog.components.LiquidButtonStyle
+import dev.liquidglass.catalog.utils.AdaptiveLuminanceGlassState
 
 data class LiquidButtonFusionMaterial(
     val backdrop: Backdrop,

@@ -1,13 +1,13 @@
 package dev.liquidglass
 
-import com.zeaze.tianyinwallpaper.catalog.components.LiquidBottomTabsSurface
+import dev.liquidglass.catalog.components.LiquidBottomTabsSurface
 import java.io.File
 import org.junit.Assert.*
 import org.junit.Test
 
 class Ios27DockBodyTest {
     @Test fun surfaceEffectIsInsideShadowsAndOutsideTheMaterialOnly() {
-        val source = File("../liquidglass/src/main/java/com/zeaze/tianyinwallpaper/backdrop/DrawBackdropModifier.kt").readText()
+        val source = File("../liquidglass/src/main/java/dev/liquidglass/backdrop/DrawBackdropModifier.kt").readText()
             .substringAfter("fun Modifier.drawBackdrop(")
         val shadow = source.indexOf("ShadowElement(")
         val effect = source.indexOf("Modifier.graphicsLayer(surfaceLayerBlock)")
@@ -45,12 +45,12 @@ class Ios27DockBodyTest {
         val player = File("../melox-tabbar/src/main/kotlin/com/lladlam/melox/ui/player/MeloXIOSMiniPlayer.kt").readText()
         assertTrue(player.contains(".meloXLiquidBottomBar("))
         assertFalse(highlight26.contains("if (standard)"))
-        val modifier26 = File("../liquidglass/src/main/java/com/zeaze/tianyinwallpaper/backdrop/highlight/HighlightModifier.kt").readText()
+        val modifier26 = File("../liquidglass/src/main/java/dev/liquidglass/backdrop/highlight/HighlightModifier.kt").readText()
         assertTrue(modifier26.contains("shape = shapeProvider.innerShape,"))
         assertTrue(modifier26.contains("GyroscopeHighlight.angleDegrees("))
         assertFalse(modifier26.contains("GyroscopeBloom"))
         assertFalse(modifier26.contains("GyroscopeHighlightShader"))
-        val style26 = File("../liquidglass/src/main/java/com/zeaze/tianyinwallpaper/backdrop/highlight/HighlightStyle.kt").readText()
+        val style26 = File("../liquidglass/src/main/java/dev/liquidglass/backdrop/highlight/HighlightStyle.kt").readText()
         assertTrue(style26.contains("val followDeviceTilt: Boolean = true"))
         assertFalse(style26.contains("sensorRotation"))
         assertFalse(style26.contains("useCapsuleNormal"))
@@ -107,7 +107,7 @@ class Ios27DockBodyTest {
         assertFalse(File("src/main/java/dev/liquidglass/GlassDock.kt").exists())
         assertFalse(bar.contains("FlClashDockMotion("))
         assertFalse(bar.contains("pointerInput("))
-        val legacy = File("../liquidglass/src/main/java/com/zeaze/tianyinwallpaper/catalog/components/LiquidBottomTabs.kt").readText()
+        val legacy = File("../liquidglass/src/main/java/dev/liquidglass/catalog/components/LiquidBottomTabs.kt").readText()
         assertTrue(legacy.contains("enum class LiquidBottomTabsSurface"))
         assertFalse(legacy.contains("fun LiquidBottomTabs"))
     }

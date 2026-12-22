@@ -106,8 +106,8 @@ class GooGeometrySlotsTest {
             .takeIf { it.isFile } ?:
             File("liquidglass-ios27/src/main/java/dev/liquidglass/GooPairOutline.kt")
         val source = sourceFile.readText()
-        assertTrue(source.contains("outline.op(contours, bridge, Path.Op.UNION)"))
+        assertTrue(source.contains("outline.op(bodies, bridge, Path.Op.UNION)"))
         assertFalse(source.contains("outline.addPath(bridge)"))
-        assertTrue(source.contains("outline.op(platePath, dropPath, Path.Op.UNION)"))
+        assertTrue(source.contains(".op(platePath, dropPath, Path.Op.UNION)"))
     }
 }

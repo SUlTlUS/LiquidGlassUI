@@ -2,7 +2,7 @@ package dev.liquidglass
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import com.zeaze.tianyinwallpaper.catalog.components.LiquidButtonStyle
+import dev.liquidglass.catalog.components.LiquidButtonStyle
 import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.cos

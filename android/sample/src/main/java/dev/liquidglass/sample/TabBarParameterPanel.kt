@@ -22,7 +22,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import dev.liquidglass.GlassTabBarLayout
 import dev.liquidglass.GlassTabBarPreset
-import com.zeaze.tianyinwallpaper.backdrop.backdrops.rememberCanvasBackdrop
+import dev.liquidglass.backdrop.backdrops.rememberCanvasBackdrop
 import dev.liquidglass.ios27.*
 import java.io.Serializable
 import kotlin.math.roundToInt
