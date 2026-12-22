@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.0.0
+
+- Synchronize Flutter package (`liquidglass_ui`) and example app version to `3.0.0` alongside Android native `3.0.0`.
+- Add high-level `GlassMenuButton` widget aligning 1-to-1 with Android `dev.liquidglass.GlassMenuButton`.
+
 ## 2.1.7
 
 - Synchronize package and example version declarations with Android 2.1.7 (FIFO commit queue, `SideEffect` sync, host-rejection reconciliation, and press stretch reset in `MeloXBottomChrome`).

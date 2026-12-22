@@ -1,4 +1,4 @@
-# liquidglass_ui (Flutter · iOS 27 · v2.1.4)
+# liquidglass_ui (Flutter · iOS 27 · v3.0.0)
 
 基于 FlClash 原生 Flutter 液态玻璃引擎（`liquid_glass.dart`、`liquid_glass_capture.dart`、`shaders/liquid_glass.frag`、`goo.dart`、`navigation_dock.dart`、`popup.dart`、`dialog.dart`、`switch.dart` 与 124 个矢量图标）剥离业务依赖后封装的 **iOS 27 Flutter 组件库**，公开 API 与原生 Jetpack Compose 库（`dev.liquidglass`）一一对应，供 **Android 13 以下系统（API 24+）** 及跨平台 Flutter 项目使用。
 
@@ -81,7 +81,7 @@ GlassTheme(
 | `GlassSlider` | `GlassSlider` | 连续 `Ticker` 阻尼弹簧 + 即时抢占手势 + `LiquidGlass` 折射透镜与端点对齐规范 |
 | `GlassTabBar` / `GlassTabBarScaffold` / `GlassTab` / `GlassTabBarLayout` | `GlassTabBar` / `GlassTabBarScaffold` / `GlassTab` / `GlassTabBarLayout` | FlClash `FloatingNavigationBar` + 与右侧搜索按钮共享 `GooSurface` 融合 + 展开态无裁切水珠透镜 + 收缩/播放器联动画 |
 | `MeloXIOSMiniPlayer` / `MeloXPlayerScaffold` | `GlassMiniPlayer` / `GlassPlayerScaffold` / `GlassPlaybackState` / `GlassTrack` | 48dp 胶囊迷你播放器（横滑切歌、收缩联动、点击展开全屏播放页） |
-| `GlassMorphMenu` / `GlassMenuAction` / `GlassMenuSection` | `GlassMorphMenu` / `GlassMenuAction` / `GlassMenuSection` / `showGlassMorphMenu` | FlClash `CommonPopupBox` + `CommonPopupMenu` |
+| `GlassMorphMenu` / `GlassMenuButton` / `GlassMenuAction` / `GlassMenuSection` | `GlassMorphMenu` / `GlassMenuButton` / `GlassMenuAction` / `GlassMenuSection` / `showGlassMorphMenu` | FlClash `CommonPopupBox` + `CommonPopupMenu` |
 | `GlassPopup` / `GlassPopupBox` / `GlassPopupState` / `GlassPopupProperties` | `GlassPopupBox<T>` / `GlassPopupController<T>` / `GlassPopupProperties` / `showGlassPopup` | FlClash `CommonPopupRoute<T>` + `PopupCardSurface` |
 | `GlassModal` / `GlassModalTransition` | `GlassModal` / `GlassModalTransition` | 支持折射玻璃 / 实色 / 堆叠背景层（`behindSurface`）与自定义圆角边距 |
 | `GlassDialog` / `GlassAlert` / `GlassDialogAction` / `GlassDialogTextField` | `GlassDialog` / `GlassAlert` / `GlassDialogAction` / `GlassDialogTextField` / `showGlassDialog` | FlClash `CommonDialog` + `showFloatingDialog` + `FilledInputTheme` |

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../flclash/icons/icons.dart';
 import '../flclash/popup.dart';
+import 'glass_button.dart';
+import 'glass_theme.dart';
 
 /// Inline menu section header corresponding to `dev.liquidglass.GlassMenuSection`.
 class GlassMenuSection {
@@ -71,6 +73,61 @@ class GlassMorphMenu extends StatelessWidget {
       popupBuilder: (_) => CommonPopupMenu(
         items: [for (final action in actions) action._toFlClash()],
         maxVisibleItems: maxVisibleItems,
+      ),
+    );
+  }
+}
+
+/// Ready-to-use high-level menu button corresponding to
+/// `dev.liquidglass.GlassMenuButton`, combining [GlassButton] and
+/// [GlassMorphMenu] without requiring a manual target builder.
+class GlassMenuButton extends StatelessWidget {
+  const GlassMenuButton({
+    super.key,
+    required this.actions,
+    required this.child,
+    this.maxVisibleItems,
+    this.placement = PopupPlacement.overAnchorEnd,
+    this.tint,
+    this.surfaceColor,
+    this.surfacePreset,
+    this.height = 52.0,
+    this.minWidth,
+    this.width,
+    this.padding = const EdgeInsets.symmetric(horizontal: 16),
+    this.enabled = true,
+  });
+
+  final List<GlassMenuAction> actions;
+  final Widget child;
+  final int? maxVisibleItems;
+  final PopupPlacement placement;
+  final Color? tint;
+  final Color? surfaceColor;
+  final GlassSurfacePreset? surfacePreset;
+  final double height;
+  final double? minWidth;
+  final double? width;
+  final EdgeInsetsGeometry padding;
+  final bool enabled;
+
+  @override
+  Widget build(BuildContext context) {
+    return GlassMorphMenu(
+      actions: actions,
+      maxVisibleItems: maxVisibleItems,
+      placement: placement,
+      builder: (_, open) => GlassButton(
+        onPressed: enabled ? open : null,
+        tint: tint,
+        surfaceColor: surfaceColor,
+        surfacePreset: surfacePreset,
+        height: height,
+        minWidth: minWidth,
+        width: width,
+        padding: padding,
+        enabled: enabled,
+        child: child,
       ),
     );
   }

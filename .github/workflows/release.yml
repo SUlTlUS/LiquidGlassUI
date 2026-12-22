@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   release:
-    name: Build & Publish Release
+    name: Build & Publish Android + Flutter Release
     runs-on: ubuntu-latest
 
     steps:
@@ -42,6 +42,12 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
       - name: Run Node spec and extraction checks
         run: |
           node tools/verify/verify-extraction.mjs
@@ -49,7 +55,7 @@ jobs:
           node tools/generate/generate-ios27-tokens.mjs --check
           node --test tools/ios27/native-examples.test.mjs
 
-      - name: Clean previous dist/maven and run tests, Release APK, and Maven packaging
+      - name: Run Android tests, build Release APK, and package Maven
         run: |
           chmod +x gradlew
           rm -rf dist/maven
@@ -60,6 +66,16 @@ jobs:
             :sample:assembleRelease \
             packageLibrary \
             --no-daemon --console=plain
+
+      - name: Run Flutter analyze, test, and build example Release APK
+        run: |
+          cd flutter/liquidglass_ui
+          flutter pub get
+          flutter analyze
+          flutter test
+          cd example
+          flutter pub get
+          flutter build apk --release --obfuscate --split-debug-info=build/app/outputs/symbols
 
       - name: Package release assets
         id: package
@@ -72,14 +88,28 @@ jobs:
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
 
           mkdir -p release-assets
+
+          # Android native sample Release APK & Maven repository
           cp android/sample/build/outputs/apk/release/sample-release.apk \
             "release-assets/LiquidGlassSketch-${VERSION}-release.apk"
-
           (cd dist && zip -r "../release-assets/LiquidGlassUI-${VERSION}-maven.zip" maven)
+
+          # Flutter example Release APK & clean Flutter package zip
+          cp flutter/liquidglass_ui/example/build/app/outputs/flutter-apk/app-release.apk \
+            "release-assets/LiquidGlassUI-Flutter-${VERSION}-release.apk"
+          (cd flutter && zip -r "../release-assets/LiquidGlassUI-Flutter-${VERSION}-package.zip" liquidglass_ui \
+            -x "liquidglass_ui/build/*" \
+            -x "liquidglass_ui/.dart_tool/*" \
+            -x "liquidglass_ui/example/build/*" \
+            -x "liquidglass_ui/example/.dart_tool/*" \
+            -x "liquidglass_ui/example/android/.gradle/*" \
+            -x "liquidglass_ui/example/android/app/build/*")
 
           (cd release-assets && sha256sum \
             "LiquidGlassSketch-${VERSION}-release.apk" \
-            "LiquidGlassUI-${VERSION}-maven.zip" > SHA256SUMS.txt)
+            "LiquidGlassUI-${VERSION}-maven.zip" \
+            "LiquidGlassUI-Flutter-${VERSION}-release.apk" \
+            "LiquidGlassUI-Flutter-${VERSION}-package.zip" > SHA256SUMS.txt)
 
           ls -lh release-assets
 
@@ -93,4 +123,6 @@ jobs:
           files: |
             release-assets/LiquidGlassSketch-${{ steps.package.outputs.version }}-release.apk
             release-assets/LiquidGlassUI-${{ steps.package.outputs.version }}-maven.zip
+            release-assets/LiquidGlassUI-Flutter-${{ steps.package.outputs.version }}-release.apk
+            release-assets/LiquidGlassUI-Flutter-${{ steps.package.outputs.version }}-package.zip
             release-assets/SHA256SUMS.txt
