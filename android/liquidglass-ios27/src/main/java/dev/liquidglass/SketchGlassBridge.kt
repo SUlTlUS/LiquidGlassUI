@@ -173,6 +173,7 @@ internal fun SketchGlassPane(
         (morph != null && morph.platter.width > 100f * density)
     val ios26 = LocalGlassMenuHighlight.current == GlassMenuHighlight.Ios26
     val tintSurface = LocalGlassMenuSurfaceTint.current
+    val menuOptical = LocalGlassMenuOpticalParams.current
     var paneSize by remember { mutableStateOf(IntSize.Zero) }
     val ios26Shape = remember(path, paneSize, actualRadiusPx, ios26, clipShape) {
         if (ios26 && clipShape == null) menuHighlightShape(path ?: gooPlatterOutline(
@@ -226,7 +227,7 @@ internal fun SketchGlassPane(
                 if (pills.isNotEmpty() && gooLens != null && !menu) {
                     materialCache.applyGoo(this, gooLens, pills, blendsDp)
                 } else {
-                    materialCache.apply(this, menu, actualRadiusPx)
+                    materialCache.apply(this, menu, actualRadiusPx, menuOptical)
                 }
             },
             // Optical material only. No Sketch highlight: retain FlClash.
@@ -238,9 +239,11 @@ internal fun SketchGlassPane(
                 // separate material shader and never Sketch Highlight.
                 if (tintSurface) {
                     if (tintedRegions.isEmpty()) {
-                        if (style.tint.alpha > 0f) drawRect(style.tint)
+                        val scaledAlpha = (style.tint.alpha * menuOptical.tintAlphaScale).coerceIn(0f, 0.96f)
+                        if (scaledAlpha > 0f) drawRect(style.tint.copy(alpha = scaledAlpha))
                     } else tintedRegions.forEach { (body, tint) ->
-                        if (tint.alpha > 0f) clipPath(body) { drawRect(tint) }
+                        val scaledAlpha = (tint.alpha * menuOptical.tintAlphaScale).coerceIn(0f, 0.96f)
+                        if (scaledAlpha > 0f) clipPath(body) { drawRect(tint.copy(alpha = scaledAlpha)) }
                     }
                 }
             },

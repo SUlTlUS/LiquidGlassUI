@@ -14,24 +14,41 @@ internal val LocalSketchMaterialCache = staticCompositionLocalOf<SketchMaterialC
 
 /** Shared immutable filters; backdrop pixels still come from Sketch each draw. */
 internal class SketchMaterialCache {
-    private data class Key(val size: Size, val radius: Float, val density: Float,
-        val fontScale: Float, val direction: LayoutDirection, val menu: Boolean)
+    private data class Key(
+        val size: Size,
+        val radius: Float,
+        val density: Float,
+        val fontScale: Float,
+        val direction: LayoutDirection,
+        val menu: Boolean,
+        val optical: GlassMenuOpticalParams = GlassMenuOpticalParams(),
+    )
     private data class Value(val effect: RenderEffect?, val padding: Float)
     private val filters = object : LinkedHashMap<Key, Value>(32, .75f, true) {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Key, Value>?): Boolean = size > 32
     }
 
-    fun apply(scope: BackdropEffectScope, menu: Boolean, radius: Float) = with(scope) {
-        val key = Key(size, radius, density, fontScale, layoutDirection, menu)
+    fun apply(
+        scope: BackdropEffectScope,
+        menu: Boolean,
+        radius: Float,
+        optical: GlassMenuOpticalParams = GlassMenuOpticalParams(),
+    ) = with(scope) {
+        val key = Key(size, radius, density, fontScale, layoutDirection, menu, optical)
         val cached = filters[key]
         if (cached != null) {
             renderEffect = cached.effect
             padding = cached.padding
         } else {
-            // The same Sketch functions, ordering and parameters as each pane
-            // previously used. No shared bitmap or preblur changes edge samples.
-            blur((if (menu) 12f else 2f) * density)
-            lens((if (menu) 24f else 12f) * density, (if (menu) 48f else 24f) * density)
+            val blurDp = ((if (menu) 12f else 2f) * optical.blurScale).coerceIn(0f, 36f)
+            if (blurDp > 0.05f) {
+                blur(blurDp * density)
+            }
+            val lensH = ((if (menu) 24f else 12f) * optical.bevelScale).coerceIn(0f, 48f)
+            val lensA = ((if (menu) 48f else 24f) * optical.refractionScale).coerceIn(0f, 80f)
+            if (lensH > 0.5f && lensA > 0.05f) {
+                lens(lensH * density, lensA * density)
+            }
             if (menu) colorControls(saturation = 1.15f) else vibrancy()
             filters[key] = Value(renderEffect, padding)
         }

@@ -28,6 +28,7 @@ import androidx.compose.ui.util.lerp
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.util.fastCoerceAtMost
 import dev.liquidglass.backdrop.Backdrop
 import dev.liquidglass.backdrop.backdrops.LayerBackdrop
@@ -60,6 +61,9 @@ val LocalMeloXBackdrop = staticCompositionLocalOf<Backdrop?> { null }
 
 /** One material override for all surfaces owned by the tab bar. */
 internal val LocalBottomBarSurfaceColor = staticCompositionLocalOf { Color.Unspecified }
+internal val LocalBottomBarBlurRadius = staticCompositionLocalOf { Dp.Unspecified }
+internal val LocalBottomBarLensHeight = staticCompositionLocalOf { Dp.Unspecified }
+internal val LocalBottomBarLensAmount = staticCompositionLocalOf { Dp.Unspecified }
 
 /**
  * 底部 chrome（底栏 / 播放栏 / 搜索键）共用的**暗度标量 d**：0 = 亮式，1 = 暗式。
@@ -258,20 +262,23 @@ fun Modifier.meloXLiquidBottomBar(
     val standard = LocalNavigationPreset.current == GlassTabBarPreset.Standard
     val decoration = LocalNavigationLight.current
     val showOuterShadow = LocalNavigationOuterShadow.current
+    val blurOverride = LocalBottomBarBlurRadius.current
+    val lensHeightOverride = LocalBottomBarLensHeight.current
+    val lensAmountOverride = LocalBottomBarLensAmount.current
+    val effectiveBlur = if (blurOverride.isSpecified) blurOverride else if (standard) 8.dp else 2.dp
+    val effectiveLensH = if (lensHeightOverride.isSpecified) lensHeightOverride else 24.dp
+    val effectiveLensA = if (lensAmountOverride.isSpecified) lensAmountOverride else 24.dp
     return drawBackdrop(
         backdrop = backdrop,
         shape = { shape },
         effects = {
             vibrancy()
-            // ── 逐项照搬 kyant0 官方 `LiquidBottomTabs` 面板层（2026-09-25）────────
-            //   官方源 `app/src/commonMain/.../components/LiquidBottomTabs.kt` 第 1 层：
-            //     effects = { vibrancy(); blur(...); lens(24f.dp.toPx(), 24f.dp.toPx()) }
-            //     onDrawSurface = { drawRect(containerColor) }
-            //   ⚠ 不变约束：面板 blur 必须 ≥ 捕获层 blur，两处永远同值。
-            //     二者一旦不等，「指示器 / 折射混乱」就会重现 —— 成因是锐利的页面内容
-            //     穿进 lens，被放大链撕成碎片；排查该症状第一步看本行，别先去动 lens。
-            blur((if (standard) 8.dp else 2.dp).toPx())
-            lens(24.dp.toPx(), 24.dp.toPx())
+            if (effectiveBlur.value > 0.05f) {
+                blur(effectiveBlur.toPx())
+            }
+            if (effectiveLensH.value > 0.5f && effectiveLensA.value > 0.05f) {
+                lens(effectiveLensH.toPx(), effectiveLensA.toPx())
+            }
         },
         highlight = if (decoration != null) null else ({ Highlight.Default }),
         surfaceLayerBlock = decoration?.let { decorate -> ({ decorate(this, LiquidBottomTabsSurface.Track, 1f) }) },
@@ -335,6 +342,12 @@ fun Modifier.meloXLiquidCaptureLayer(
     val standard = LocalNavigationPreset.current == GlassTabBarPreset.Standard
     val decoration = LocalNavigationLight.current
     val showOuterShadow = LocalNavigationOuterShadow.current
+    val blurOverride = LocalBottomBarBlurRadius.current
+    val lensHeightOverride = LocalBottomBarLensHeight.current
+    val lensAmountOverride = LocalBottomBarLensAmount.current
+    val effectiveBlur = if (blurOverride.isSpecified) blurOverride else if (standard) 8.dp else 2.dp
+    val effectiveLensH = if (lensHeightOverride.isSpecified) lensHeightOverride else 24.dp
+    val effectiveLensA = if (lensAmountOverride.isSpecified) lensAmountOverride else 24.dp
     if (MeloXSettingsRuntime.frostedGlassEnabled) {
         return drawBackdrop(
             backdrop = backdrop,
@@ -351,26 +364,11 @@ fun Modifier.meloXLiquidCaptureLayer(
         shape = { shape },
         effects = {
             vibrancy()
-            // ── 逐项照搬 kyant0 官方 `LiquidBottomTabs` 捕获层（2026-09-25）────────
-            //   官方源 `app/src/commonMain/.../components/LiquidBottomTabs.kt` 第 2 层：
-            //     effects = { val p = pressProgress
-            //                 vibrancy(); blur(8f.dp.toPx()); lens(24dp * p, 24dp * p) }
-            //     highlight = { Highlight.Default.copy(alpha = p) }
-            //     onDrawSurface = { drawRect(containerColor) }
-            //     // ← 没有 shadow、没有 innerShadow
-            //   ⚠ blur 必须与面板同值：改一处就必须改另一处，二者不等即重现折射混乱。
-            blur((if (standard) 8.dp else 2.dp).toPx())
-            // ⚠ **静息（p≈0）必须整段跳过 lens，不能传 lens(0, 0)**。
-            //   AGSL 里：`if (-sd >= refractionHeight) return content.eval(coord);`
-            //   refractionHeight = 0 时，形状内部（sd ≤ 0）全部提前返回 —— 但**抗锯齿边缘
-            //   那些 sd > 0 的像素会落入下一行**：
-            //     `float d = circleMap(1.0 - -sd / refractionHeight) * refractionAmount;`
-            //   ⇒ 除以 0 ⇒ ±Inf ⇒ `sqrt(1 - Inf²)` ⇒ NaN ⇒ `content.eval(NaN)`，
-            //   GLSL ES 下采样 NaN 坐标行为未定义（Adreno 上碰巧无害，Mali/老驱动可能花屏
-            //   甚至触发 GPU fault）。
-            //   跳过 lens 的输出与「提前返回」逐像素相同 —— 折痕本来就只在按压时出现。
-            if (p > 0.001f) {
-                lens(24.dp.toPx() * p, 24.dp.toPx() * p)
+            if (effectiveBlur.value > 0.05f) {
+                blur(effectiveBlur.toPx())
+            }
+            if (p > 0.001f && effectiveLensH.value > 0.5f && effectiveLensA.value > 0.05f) {
+                lens(effectiveLensH.toPx() * p, effectiveLensA.toPx() * p)
             }
         },
         highlight = if (decoration != null) null else ({ Highlight.Default.copy(alpha = p) }),

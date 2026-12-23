@@ -109,6 +109,7 @@ internal fun SketchMenuRootSurface(
     val shadow = remember { MenuShadowPaintState() }
     val ios26 = LocalGlassMenuHighlight.current == GlassMenuHighlight.Ios26
     val tintSurface = LocalGlassMenuSurfaceTint.current
+    val menuOptical = LocalGlassMenuOpticalParams.current
     val rim = if (!ios26) remember { GlassMenuRimRenderer() } else null
     val context = LocalContext.current
     val highlight = if (!ios26) remember(context) { ControlHighlightRenderer(context) } else null
@@ -169,10 +170,11 @@ internal fun SketchMenuRootSurface(
                 })
                 .drawBackdrop(backdrop, shape = { shape }, effects = {
                     val g = geometry()
-                    materials.apply(this, g.menu, g.radius)
+                    materials.apply(this, g.menu, g.radius, menuOptical)
                 }, highlight = null, shadow = null, onDrawSurface = {
-                    val tint = geometry().material.tint
-                    if (tintSurface && tint.alpha > 0f) drawRect(tint)
+                    val rawTint = geometry().material.tint
+                    val scaledAlpha = (rawTint.alpha * menuOptical.tintAlphaScale).coerceIn(0f, 0.96f)
+                    if (tintSurface && scaledAlpha > 0f) drawRect(rawTint.copy(alpha = scaledAlpha))
                 }),
             ) {}
             if (rim != null) Canvas(Modifier.fillMaxSize()) {

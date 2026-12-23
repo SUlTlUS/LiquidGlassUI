@@ -8,7 +8,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.Dp
 import com.lladlam.melox.ui.*
 import dev.liquidglass.backdrop.Backdrop
 import dev.liquidglass.backdrop.backdrops.LayerBackdrop
@@ -42,6 +44,10 @@ fun GlassTabBar(
     actionIndices: Set<Int> = emptySet(),
     panelDecoration: (androidx.compose.ui.graphics.drawscope.DrawScope.() -> Unit)? = null,
     animateSearchVisibility: Boolean = false,
+    surfaceColor: Color = Color.Unspecified,
+    blurRadius: Dp = Dp.Unspecified,
+    lensHeight: Dp = Dp.Unspecified,
+    lensAmount: Dp = Dp.Unspecified,
 ) {
     if (items.isEmpty()) return
     val tabs = remember(items.size) { List(items.size) { AppTab.custom(it.toString()) } }
@@ -95,8 +101,11 @@ fun GlassTabBar(
             icons = icons,
             tabContents = tabContents,
             preset = preset, layout = layout,
-            surfaceColor = if (material27) GlassStyle.interpolate(
+            surfaceColor = if (surfaceColor.isSpecified) surfaceColor else if (material27) GlassStyle.interpolate(
                 GlassStyle.regular(false), GlassStyle.regular(true), tone).tint else Color.Unspecified,
+            blurRadius = blurRadius,
+            lensHeight = lensHeight,
+            lensAmount = lensAmount,
             surfaceShape = appearance?.shape ?: dockShape,
             surfaceLayer = if (highlight27) appearance?.layer else null,
             accentColor = accentColor, minimized = collapsed, frostedGlass = frosted, automaticTone = adaptToBackground,

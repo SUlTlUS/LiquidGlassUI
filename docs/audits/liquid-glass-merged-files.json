@@ -5091,9 +5091,9 @@
     {
       "path": "catalog/components/LiquidSlider.kt",
       "kind": "user-authorized-local-change",
-      "reason": "1.0.11 endpoint bounds plus 1.0.10 idle dual shadow; pressed optical effects preserved",
+        "reason": "Keep thumb bounds, idle shadows and pressed optics. Soundbar opts into a mirrored active track ramp for its outer Liquid Glass slider so maximum fills the visible track.",
       "baseline": "b7300498040189382bb6fd298f3711a10d39c367ddf640a1841e9325673fdf34",
-      "merged": "89bbf2b60106eb73ccf283213337b859c14fa6e9bc633057f0e05a0d520a665d"
+        "merged": "f6f532a0b75e7ab47fd44808a7b23438d7b2ac9d88d16fa704fc5c2d6aba918f"
     },
     {
       "path": "catalog/components/LiquidToggle.kt",

@@ -63,6 +63,9 @@ fun MeloXTabBar(
     layout: GlassTabBarLayout = GlassTabBarLayout(),
     /** Shared material overlay for the navigation bar, search and mini-player. */
     surfaceColor: Color = Color.Unspecified,
+    blurRadius: androidx.compose.ui.unit.Dp = androidx.compose.ui.unit.Dp.Unspecified,
+    lensHeight: androidx.compose.ui.unit.Dp = androidx.compose.ui.unit.Dp.Unspecified,
+    lensAmount: androidx.compose.ui.unit.Dp = androidx.compose.ui.unit.Dp.Unspecified,
     surfaceShape: androidx.compose.ui.graphics.Shape? = null,
     surfaceLayer: (androidx.compose.ui.graphics.GraphicsLayerScope.(dev.liquidglass.catalog.components.LiquidBottomTabsSurface, Float) -> Unit)? = null,
     accentColor: Color? = null,
@@ -98,6 +101,9 @@ fun MeloXTabBar(
     SideEffect { onToneChanged(tone) }
     CompositionLocalProvider(
         LocalBottomBarSurfaceColor provides surfaceColor,
+        LocalBottomBarBlurRadius provides blurRadius,
+        LocalBottomBarLensHeight provides lensHeight,
+        LocalBottomBarLensAmount provides lensAmount,
         LocalNavigationPreset provides preset,
         LocalNavigationShape provides surfaceShape,
         LocalNavigationLight provides surfaceLayer,

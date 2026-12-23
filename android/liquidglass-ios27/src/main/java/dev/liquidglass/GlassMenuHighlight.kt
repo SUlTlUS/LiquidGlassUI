@@ -15,11 +15,27 @@ internal val LocalGlassMenuHighlight = staticCompositionLocalOf { GlassMenuHighl
 
 internal val LocalGlassMenuSurfaceTint = staticCompositionLocalOf { true }
 
+data class GlassMenuOpticalParams(
+    val blurScale: Float = 1f,
+    val tintAlphaScale: Float = 1f,
+    val refractionScale: Float = 1f,
+    val bevelScale: Float = 1f,
+)
+
+val LocalGlassMenuOpticalParams = staticCompositionLocalOf { GlassMenuOpticalParams() }
+
 /** Scope menu surfaces separately from dialogs and sheets sharing the same renderer. */
 @Composable
-fun GlassMenuMaterialScope(standard: GlassStandard = currentGlassMaterial(), content: @Composable () -> Unit) {
-    CompositionLocalProvider(LocalGlassMenuSurfaceTint provides (standard != GlassStandard.Ios26),
-        content = content)
+fun GlassMenuMaterialScope(
+    standard: GlassStandard = currentGlassMaterial(),
+    opticalParams: GlassMenuOpticalParams = GlassMenuOpticalParams(),
+    content: @Composable () -> Unit,
+) {
+    CompositionLocalProvider(
+        LocalGlassMenuSurfaceTint provides (standard != GlassStandard.Ios26),
+        LocalGlassMenuOpticalParams provides opticalParams,
+        content = content,
+    )
 }
 
 // A new immutable shape per contour invalidates the iOS 26 outline cache during Goo motion.

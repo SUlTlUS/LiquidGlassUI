@@ -17,6 +17,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -50,6 +51,9 @@ import dev.liquidglass.backdrop.ShapeProvider
 import com.kyant.shapes.Capsule
 import kotlinx.coroutines.flow.collectLatest
 
+/** Let a transparent pressed thumb reveal a completely filled track at maximum. */
+val LocalSliderFillToEnd = staticCompositionLocalOf { false }
+
 @Composable
 fun LiquidSlider(
     value: () -> Float,
@@ -63,6 +67,7 @@ fun LiquidSlider(
     dragWholeTrack: Boolean = false
 ) {
     val accentColor = MaterialTheme.colors.primary
+    val fillToEnd = LocalSliderFillToEnd.current
     val trackColor =
         if (isLightTheme) Color(0xFF787878).copy(0.2f)
         else Color(0xFF787880).copy(0.36f)
@@ -76,11 +81,14 @@ fun LiquidSlider(
         contentAlignment = Alignment.CenterStart
     ) {
         val trackWidth = constraints.maxWidth
+        val thumbWidthPx = with(androidx.compose.ui.platform.LocalDensity.current) { 40.dp.toPx() }
+        val travelPx = (trackWidth.toFloat() - thumbWidthPx).coerceAtLeast(1f)
 
         val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
         fun valueForPositionX(positionX: Float): Float {
             if (trackWidth <= 0) return value().coerceIn(valueRange)
-            val delta = (valueRange.endInclusive - valueRange.start) * (positionX / trackWidth)
+            val fraction = ((positionX - thumbWidthPx / 2f) / travelPx).coerceIn(0f, 1f)
+            val delta = (valueRange.endInclusive - valueRange.start) * fraction
             return (if (isLtr) valueRange.start + delta else valueRange.endInclusive - delta)
                 .coerceIn(valueRange)
         }
@@ -109,7 +117,7 @@ fun LiquidSlider(
                     if (!didDrag) {
                         didDrag = dragAmount.x != 0f
                     }
-                    val delta = (valueRange.endInclusive - valueRange.start) * (dragAmount.x / trackWidth)
+                    val delta = (valueRange.endInclusive - valueRange.start) * (dragAmount.x / travelPx)
                     currentOnValueChange(
                         if (isLtr) (targetValue + delta).coerceIn(valueRange)
                         else (targetValue - delta).coerceIn(valueRange)
@@ -133,11 +141,7 @@ fun LiquidSlider(
                     .background(trackColor)
                     .pointerInput(animationScope) {
                         detectTapGestures { position ->
-                            val delta = (valueRange.endInclusive - valueRange.start) * (position.x / trackWidth)
-                            val targetValue =
-                                (if (isLtr) valueRange.start + delta
-                                else valueRange.endInclusive - delta)
-                                    .coerceIn(valueRange)
+                            val targetValue = valueForPositionX(position.x)
                             dampedDragAnimation.animateToValue(targetValue)
                             currentOnValueChange(targetValue)
                             currentOnValueChangeFinished?.invoke()
@@ -154,7 +158,12 @@ fun LiquidSlider(
                     .height(6f.dp)
                     .layout { measurable, constraints ->
                         val placeable = measurable.measure(constraints)
-                        val width = (constraints.maxWidth * dampedDragAnimation.progress).fastRoundToInt()
+                        val width = sliderActiveTrackWidth(
+                            trackWidth = constraints.maxWidth.toFloat(),
+                            thumbWidth = thumbWidthPx,
+                            progress = dampedDragAnimation.progress,
+                            fillToEnd = fillToEnd,
+                        ).fastRoundToInt()
                         layout(width, placeable.height) {
                             placeable.place(0, 0)
                         }
@@ -267,9 +276,21 @@ fun LiquidSlider(
 // The original pressed shadow is restored at progress=1; optical effects are unchanged.
 internal fun sliderThumbTranslation(trackWidth: Float, thumbWidth: Float, progress: Float, isLtr: Boolean): Float {
     val travel = (trackWidth - thumbWidth).coerceAtLeast(0f)
-    val offset = (trackWidth * progress - thumbWidth / 2f).coerceIn(0f, travel)
+    val offset = travel * progress.coerceIn(0f, 1f)
     // Box is aligned to Start, so RTL translates left from its right-aligned origin.
     return if (isLtr) offset else -offset
+}
+
+internal fun sliderActiveTrackWidth(trackWidth: Float, thumbWidth: Float, progress: Float, fillToEnd: Boolean = false): Float {
+    val p = progress.coerceIn(0f, 1f)
+    if (trackWidth <= 0f || p <= 0f) return 0f
+    val clampedThumb = thumbWidth.coerceIn(0f, trackWidth)
+    val travel = (trackWidth - clampedThumb).coerceAtLeast(0f)
+    // Mirror the start ramp in the last 5% when the host wants a full end cap.
+    // The thumb always keeps its own travel and pointer mapping.
+    val centerOffset = (clampedThumb * 0.5f) * (p / 0.05f).coerceIn(0f, 1f)
+    val endOffset = if (fillToEnd) (clampedThumb * 0.5f) * ((p - 0.95f) / 0.05f).coerceIn(0f, 1f) else 0f
+    return (travel * p + centerOffset + endOffset).coerceIn(0f, trackWidth)
 }
 
 internal fun sliderAmbientShadow(pressProgress: Float): Shadow = Shadow(
