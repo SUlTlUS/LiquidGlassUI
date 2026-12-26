@@ -38,7 +38,7 @@ class SketchFrostContrastTest {
     @Test
     fun sourceStyleTintIsAppliedOnceNotTwice() {
         val pane = code("src/main/java/dev/liquidglass/SketchGlassBridge.kt")
-        assertTrue(pane.contains("if (style.tint.alpha > 0f) drawRect(style.tint)"))
+        assertTrue(pane.contains("if (scaledAlpha > 0f) drawRect(style.tint.copy(alpha = scaledAlpha))"))
         assertFalse(pane.contains("BlendMode.Hue"))
     }
 }
