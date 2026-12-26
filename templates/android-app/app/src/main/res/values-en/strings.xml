@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LiquidGlass Template</string>
+
+    <!-- Bottom tabs -->
+    <string name="tab_home">Home</string>
+    <string name="tab_home_title">Home</string>
+    <string name="tab_features">Features</string>
+    <string name="tab_features_title">Features</string>
+    <string name="tab_settings">Settings</string>
+    <string name="tab_settings_title">Settings</string>
+    <string name="action_quick">Quick Action</string>
+
+    <!-- Home -->
+    <string name="section_overview">Overview</string>
+    <string name="row_template_status">Status</string>
+    <string name="status_ready">Ready</string>
+    <string name="status_disabled">Disabled</string>
+    <string name="row_current_material">Material</string>
+    <string name="row_open_detail">Open Detail Page</string>
+    <string name="section_navigation">Navigation</string>
+    <string name="detail_page_title">Details</string>
+
+    <!-- Features -->
+    <string name="section_switches">Switches</string>
+    <string name="row_enable_feature">Enable Feature</string>
+    <string name="row_compact_mode">Compact Layout</string>
+    <string name="row_accent_detail">Advanced Option</string>
+    <string name="section_sliders">Sliders</string>
+    <string name="slider_intensity">Intensity</string>
+    <string name="slider_corner_scale">Corner Scale</string>
+    <string name="slider_default">Default</string>
+    <string name="slider_reset">Reset</string>
+
+    <!-- Settings -->
+    <string name="section_interface">Interface</string>
+    <string name="row_material">Material</string>
+    <string name="section_modal_demos">Modals</string>
+    <string name="row_option_inspector">Preset Inspector</string>
+    <string name="inspector_title">Select Preset</string>
+    <string name="option_balanced">Balanced</string>
+    <string name="option_subtle">Subtle</string>
+    <string name="option_vivid">Vivid</string>
+    <string name="option_contrast">High Contrast</string>
+    <string name="row_reset_all">Reset All Settings</string>
+    <string name="section_about">About</string>
+    <string name="about_app_version">Version</string>
+    <string name="about_android_version">Android</string>
+    <string name="about_device_model">Device</string>
+
+    <!-- Dialogs & Toasts -->
+    <string name="dialog_cancel">Cancel</string>
+    <string name="dialog_reset_title">Reset All Settings</string>
+    <string name="dialog_reset_message">Reset all switches, sliders, and preset selections to their defaults?</string>
+    <string name="dialog_reset_confirm">Reset</string>
+    <string name="dialog_action_title">Quick Action</string>
+    <string name="dialog_action_message">This dialog is triggered by the independent action button next to the tab bar.</string>
+    <string name="dialog_action_confirm">OK</string>
+    <string name="toast_reset_done">Defaults restored</string>
+    <string name="toast_quick_done">Done</string>
+
+    <!-- Accessibility -->
+    <string name="cd_back">Back</string>
+    <string name="cd_done">Done</string>
+    <string name="cd_selected">Selected</string>
+</resources>

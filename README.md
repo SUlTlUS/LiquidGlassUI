@@ -1,202 +1,123 @@
+<div align="center">
+
 # LiquidGlass UI
 
-面向 Android 13 及以上版本的 Jetpack Compose 液态玻璃组件库，提供 iOS 26 / 27 风格的材质、高光、按钮运动，以及按钮融合、标签栏、菜单、Popup 和模态组件。使用原生 Android 渲染，无需 Flutter 运行时。
+**将通透灵动的 iOS 26 / iOS 27 液态玻璃美学与触感交互带入 Android 与 Flutter 应用**
 
-公开 API 统一位于 `dev.liquidglass`，当前库版本为 **3.0.0**。
+<p>
+  <a href="https://github.com/SUlTlUS/LiquidGlassUI/releases">
+    <img src="https://img.shields.io/github/v/release/SUlTlUS/LiquidGlassUI?style=flat-square&label=Release" alt="Release" />
+  </a>
+  <img src="https://img.shields.io/badge/Platform-Android%2013%2B%20%7C%20Flutter-0A84FF?style=flat-square" alt="Platform" />
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT--NC-orange?style=flat-square" alt="License" />
+  </a>
+  <a href="https://github.com/SUlTlUS/LiquidGlassUI/stargazers">
+    <img src="https://img.shields.io/github/stars/SUlTlUS/LiquidGlassUI?style=flat-square" alt="Stars" />
+  </a>
+</p>
 
-## 组件能力
+<p>
+  <a href="#features">特性亮点</a> ·
+  <a href="#components">组件一览</a> ·
+  <a href="#platforms">多端支持</a> ·
+  <a href="#get-started">立即体验</a> ·
+  <a href="#docs">文档导航</a> ·
+  <a href="#license">开源许可</a>
+</p>
 
-| 类别 | 主要入口 |
+</div>
+
+---
+
+LiquidGlass UI（当前版本 **3.0.0**）是一套专注于现代移动界面的液态玻璃组件库。它围绕光影折射、流光高光与自然阻尼动效打造，为 Android 与 Flutter 应用提供视觉统一、手感细腻、开箱即用的新一代界面体验。
+
+> **设计理念**：让界面拥有如同真实液体与光学玻璃般的呼吸感——背景清晰可透、边缘流光柔和、每次轻触与滑动都伴随恰到好处的弹性回馈。
+
+<a id="features"></a>
+
+## ✨ 特性亮点
+
+- **通透细腻的光学质感**：呈现自然的背景折射、柔和雾化与随状态变化的流光高光，并自动适配浅色与深色界面。
+- **双风格自由切换**：内置 iOS 26 与 iOS 27 两套设计标准，支持按整体切换，也可将材质、高光与按钮动效自由搭配。
+- **自然灵动的流体交互**：按钮具备弹性按压与相邻液态融合效果，开关、滑块与底栏共享丝滑的阻尼过渡节奏。
+- **清透与着色双外观**：既能驾驭多彩壁纸与沉浸式图片背景，也能融入极简克制的日常内容页面。
+- **覆盖高频场景**：从基础按钮、表单控件到悬浮导航栏、多级菜单与模态面板，一整套风格统一、开箱即用。
+- **多端协同支持**：同时覆盖 Android 原生与 Flutter 跨平台体验，并提供独立维护的 ColorOS 系统原生扩展。
+
+<a id="components"></a>
+
+## 🧩 组件一览
+
+| 类别 | 包含组件与体验 |
 | --- | --- |
-| 主题与效果 | `GlassTheme`、`GlassStandard`、`GlassEffects`、`GlassEffectScope` |
-| 背景采样（高层） | `GlassScene`、`rememberGlassBackdropState`、`glassBackdropSource`、`GlassBackdropScope` |
-| 背景与材质（底层 / Hook） | `GlassBackdropProvider`、`currentGlassBackdrop`、`GlassPane`、`dev.liquidglass.backdrop.*` |
-| 原生 View Hook（无 Compose） | `dev.liquidglass.view.GlassViewEffect`、`GlassViewStyle` |
-| 按钮与融合 | `GlassButton`、`GlassButtonGroup`、`GlassMenuButton` |
-| 开关与滑块 | `GlassSwitch`、`GlassSlider` |
-| 标签栏 | `GlassTabBar`、`GlassTabBarScaffold`、`GlassTab` |
-| 标签栏布局与预设 | `GlassTabBarLayout`、`GlassTabBarDefaults`、`GlassTabBarPreset` |
-| 多级菜单 | `GlassMorphMenu`、`GlassMenuAction` |
-| Popup | `GlassPopup`、`rememberGlassPopupState`、`GlassPopupSourceContent` |
-| 模态、对话框与输入 | `GlassModal`、`GlassDialog`、`GlassDialogTextField` |
+| 基础交互 | 液态玻璃按钮、相邻按钮液态融合组、菜单按钮 |
+| 表单与控制 | 开关、滑块、分段选择器、文本输入框 |
+| 导航与媒体 | 悬浮标签栏、独立搜索与快捷操作按钮、迷你播放器联动 |
+| 浮层与面板 | 多级形变菜单、轻弹层、确认对话框、底部与全屏模态页 |
+| 主题与外观 | 浅色 / 深色模式自适应、清透 / 着色外观预览与调节 |
 
-标签栏支持紧凑布局、收缩、独立操作按钮和播放器插槽，默认使用 MeloX 材质预设。开关、滑块及底栏交互共用实现，材质与高光可独立选择。
+<a id="platforms"></a>
 
-## 快速接入
+## 🌍 多端支持
 
-### 1. 生成本地 Maven 仓库
+| 平台版本 | 适用范围 | 特点说明 |
+| --- | --- | --- |
+| **Android 原生版** | Android 13+ | 专注原生级顺滑体验，完整提供 iOS 26 / iOS 27 双风格与丰富示例 |
+| **[Flutter 跨平台版](flutter/liquidglass_ui/README.md)** | 跨平台 / 更广泛 Android 设备 | 与原生体验对齐的 iOS 27 风格组件库，开箱即用，助力多端一致呈现 |
+| **[ColorOS 扩展（COUI）](COUI/README.md)** | ColorOS 17 系统环境 | 独立维护的扩展模块，直接呈现与系统风格高度一致的原生界面元素 |
 
-在本仓库根目录运行：
+<a id="get-started"></a>
 
-```powershell
-.\gradlew.bat packageLibrary --no-daemon --console=plain
-```
+## 🚀 立即体验
 
-产物位于 `dist/maven/`，包含 AAR、源码及传递依赖元数据。请将整个 Maven 目录交付给消费者项目；顶层 AAR 不内嵌其余两个库，不能只复制一个 AAR。
+1. **下载体验示例应用**
+   前往 [GitHub Releases](https://github.com/SUlTlUS/LiquidGlassUI/releases) 下载 Android 原生版或 Flutter 版示例安装包，在设备上直观体验液态玻璃材质、双风格切换、主题外观与完整交互动效。
+2. **集成到你的应用**
+   浏览下方文档导航，选择你所在的平台指南或起步模板，按步骤即可快速接入。
 
-### 2. 添加依赖
+<a id="docs"></a>
 
-在消费者项目的 `settings.gradle.kts` 中添加生成的仓库路径：
+## 📚 文档导航
 
-```kotlin
-dependencyResolutionManagement {
-    repositories {
-        google()
-        mavenCentral()
-        maven { url = uri("path/to/dist/maven") }
-    }
-}
-```
-
-在应用模块启用 Compose，设置 `minSdk = 33`，并添加依赖：
-
-```kotlin
-android {
-    defaultConfig { minSdk = 33 }
-    buildFeatures { compose = true }
-}
-
-dependencies {
-    implementation("dev.liquidglass:liquidglass-ui:3.0.0")
-}
-```
-
-消费者项目还需配置 Compose 编译器插件及兼容的 Kotlin、Compose 和 Java 工具链。本仓库使用的版本见下方构建环境；仓库内宿主直接依赖 `project(":liquidglass-ios27")`。
-
-### 3. 提供背景与控件
-
-以下示例放在 Composable 函数中，`BackgroundContent()` 替换为应用自身的图片或页面背景：
-
-```kotlin
-import androidx.compose.foundation.layout.*
-import androidx.compose.material3.Text
-import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import dev.liquidglass.*
-
-var checked by rememberSaveable { mutableStateOf(false) }
-var value by rememberSaveable { mutableFloatStateOf(0.5f) }
-
-GlassTheme(standard = GlassStandard.Ios27) {
-    GlassScene(
-        modifier = Modifier.fillMaxSize(),
-        background = { BackgroundContent() },
-    ) {
-        Column(
-            modifier = Modifier.padding(24.dp),
-            verticalArrangement = Arrangement.spacedBy(20.dp),
-        ) {
-            GlassButton(onClick = { checked = !checked }) { Text("切换") }
-            GlassSwitch(checked = checked, onCheckedChange = { checked = it })
-            GlassSlider(value = value, onValueChange = { value = it })
-        }
-    }
-}
-```
-
-开关和滑块的业务状态由调用者持有。需要手动分离背景层时，普通 Compose 页面可使用不透明句柄 `rememberGlassBackdropState()` + `Modifier.glassBackdropSource(state)` + `GlassBackdropScope(state) { ... }`；Hook 系统 App 或桥接自定义 `Backdrop` 时，可继续直接使用底层入口 `GlassBackdropProvider(backdrop) { ... }`、`GlassPane` 与 `dev.liquidglass.backdrop.*`。
-
-**采样层级必须独立。** `GlassScene` 只录制背景，玻璃控件位于兄弟层；不要让控件采样包含自身的录制层，否则可能触发递归渲染和崩溃。图片背景、行内控件及 Popup 的接入方式见[背景采样规范](docs/guides/glass-backdrop-integration.md)。
-
-## 选择标准与效果
-
-`GlassTheme(standard = ...)` 切换整体标准。`GlassEffects` 可分别指定材质、高光与按钮拖拽效果，三项为 `null` 时跟随整体标准：
-
-```kotlin
-GlassTheme(
-    standard = GlassStandard.Ios26,
-    effects = GlassEffects(
-        highlight = GlassStandard.Ios27,
-        buttonDragEffect = GlassStandard.Ios27,
-        limitButtonDrag = false,
-    ),
-) {
-    GlassButton(onClick = {}) { Text("打开") }
-}
-```
-
-上例使用 26 材质、27 高光与按钮运动，并关闭附加拖拽限制。
-
-- **按钮轮廓**：26 拉伸原始轮廓；27 按实时尺寸重画轮廓。轮廓随按钮拖拽效果切换，独立于材质。
-- **拖拽限制**：`limitButtonDrag` 默认 `true`，同时作用于两种按钮效果；关闭后取消附加距离衰减和绘制余量限制。
-- **局部覆盖**：使用 `GlassEffectScope`，通过 `LocalGlassEffects.current.copy(...)` 保留当前其他设置。
-- **浮层动画**：菜单、Popup、子菜单与模态共用 27 动画，不读取按钮拖拽效果。
-
-完整参数、标签栏示例和旧 API 迁移表见[组件库指南](docs/guides/component-library.md)。2.0.1 的输入框参数见[输入组件接入说明](docs/guides/toscreen-input-2.0.1.md)。
-
-## 构建示例应用
-
-当前仓库构建环境：
-
-| 项目 | 配置 |
+| 文档 | 说明 |
 | --- | --- |
-| Android 最低版本 | Android 13 / API 33 |
-| Android SDK | compileSdk 37 |
-| JDK / JVM 目标 | 21 |
-| Gradle Wrapper | 9.7.1 |
-| Android Gradle Plugin | 9.3.1 |
-| Kotlin Compose 插件 | 2.4.10 |
-| Compose BOM（UI / 导航模块） | 2026.06.00 |
+| [Android 组件库指南](docs/guides/component-library.md) | 完整的接入方式、外观配置与常用组件说明 |
+| [Android 应用起步模板](templates/android-app/README.md) | 从零开始搭建项目的参考模板 |
+| [Flutter 版本说明](flutter/liquidglass_ui/README.md) | Flutter 跨平台组件库的使用与组件对照 |
+| [ColorOS (COUI) 扩展说明](COUI/README.md) | ColorOS 17 独立扩展模块说明 |
+| [视觉与背景融合说明](docs/guides/glass-backdrop-integration.md) | 图片背景、滚动页面与浮层的视觉呈现规范 |
+| [项目协作规范](AGENTS.md) | 仓库维护约定与贡献前的必读准则 |
 
-配置本机 Android SDK 路径后，在仓库根目录运行：
+<a id="community"></a>
 
-```powershell
-# 示例 APK
-.\gradlew.bat :sample:assembleDebug --no-daemon --console=plain
+## 🤝 社区与反馈
 
-# 本地 Maven 分发仓库
-.\gradlew.bat packageLibrary --no-daemon --console=plain
-```
+LiquidGlass UI 仍在持续打磨与演进。如果你在体验过程中有新的想法、视觉建议，或遇到了任何问题：
 
-示例 APK 位于 `android/sample/build/outputs/apk/debug/sample-debug.apk`。普通构建和打包不会自动发送文件或操作手机。
+- 欢迎前往 [GitHub Issues](https://github.com/SUlTlUS/LiquidGlassUI/issues) 提交反馈、建议或问题报告
+- 关注 [GitHub Releases](https://github.com/SUlTlUS/LiquidGlassUI/releases) 获取最新版本的更新动态与示例安装包
+- 欢迎参与讨论、分享你的界面作品，或提交改进建议
 
-示例应用提供按钮、标签栏、Popup、多级菜单及主题等演示，设置页可切换整体标准和单项效果。构建成功仅说明产物生成完成，交互手感、背景采样和视觉效果仍需在设备上验收。
+<a id="license"></a>
 
-## 目录结构
+## 📄 开源许可
 
-```text
-android/
-  liquidglass/         共享光学核心与基础控件
-  melox-tabbar/        复用核心的标签栏渲染与交互
-  liquidglass-ios27/   公开组件 API、主题及 iOS 27 机制
-  sample/              示例应用
-flutter/
-  liquidglass_ui/      纯 Dart / FragmentShader 跨平台 iOS 27 Package 与示例
-docs/
-  guides/              接入与架构指南
-  notes/               专题设计与合并备忘录
-  audits/              审计清单与变更记录（changes/）
-  baselines/           冻结的提取基线与 Figma 原始测量
-  ios27/               iOS 27 机制合并来源、清单与设备验收
-  validation/          截图与交互/像素对比报告
-tools/
-  verify/              校验脚本与产物检查
-  generate/            提取与 Token 生成脚本
-  device/              设备端验收与回归脚本
-  tests/               Node 静态回归测试
-  figma-reader/        Figma 解析、导出与页面检查
-  ios27/               iOS 27 专项检查与字形生成
-vendor/                上游来源
-dist/maven/            生成的本地 Maven 仓库
-.tmp/                  临时输出（不提交）
-```
+本项目原创代码及整体内容采用 **[MIT Non-Commercial License (MIT-NC)](LICENSE)**：
 
-高层 UI 模块依赖导航模块与核心，导航模块依赖核心。三个发布坐标分别为 `liquidglass-ui`、`liquidglass-navigation`、`liquidglass-core`，由 Maven 元数据传递依赖，共享同一套光学核心。
+- 允许免费用于个人学习、学术研究、非营利开源项目与功能评估
+- **任何商业用途**（包括商业产品集成、付费或含广告应用、商业服务及企业内部商业部署）均需事先获得版权方书面授权
 
-模块名与历史文件名保留部分来源标记；新代码以 `dev.liquidglass` 的公开入口为准。临时产物和目录归属约定见[临时输出说明](tools/TEMP_OUTPUTS.md)。
+仓库中部分子模块保留其各自引入的上游开源许可证（如 Apache-2.0 与 GPL-3.0）。在分发或二次发布时，请一并保留以下许可文件：
 
-## 文档与许可
+- [项目主许可（MIT-NC）](LICENSE)
+- [Android UI 模块许可](android/liquidglass-ios27/LICENSE)
+- [导航模块许可](android/melox-tabbar/LICENSE)
+- [核心模块许可](android/liquidglass/src/main/resources/META-INF/liquidglass-core/LICENSE)
+- [Flutter 模块许可](flutter/liquidglass_ui/LICENSE)
 
-- [组件库接入、参数与迁移](docs/guides/component-library.md)
-- [背景采样集成](docs/guides/glass-backdrop-integration.md)
-- [iOS 26 / 27 合并来源与审计](docs/ios27/README.md)
-- [MeloX 来源与集成](docs/guides/melox-tabbar.md)
-- [项目修改约束](AGENTS.md)
+---
 
-本仓库原创代码及整体项目采用 **MIT Non-Commercial License (MIT-NC)**，仅限非商业用途使用，商业使用需事先获得版权方书面授权，详见根目录 [LICENSE](LICENSE)。
-
-各子模块中引入的上游开源组件仍保留其原始许可证与来源声明（UI 与导航模块含 GPL-3.0，核心发布声明含 Apache-2.0）。分发时请一并保留：[项目主许可（MIT-NC）](LICENSE)、[UI 许可](android/liquidglass-ios27/LICENSE)、[导航许可](android/melox-tabbar/LICENSE)、[核心许可](android/liquidglass/src/main/resources/META-INF/liquidglass-core/LICENSE)。
-
-`docs/baselines/*-extracted/` 和 `vendor/` 中的原始来源用于溯源。历史文档可能含旧入口或旧行为描述，当前接入以公开 API、构建配置及组件库指南为准。
+<div align="center">
+  如果 LiquidGlass UI 对你有帮助，欢迎点亮一个 ⭐️ Star 支持本项目持续更新
+</div>

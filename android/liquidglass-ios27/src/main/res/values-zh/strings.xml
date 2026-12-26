@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lg_page_title">Liquid Glass</string>
+    <string name="lg_preview_headline">欢迎来到 Apple Park</string>
+    <string name="lg_preview_subtitle">加利福尼亚，库比蒂诺</string>
+    <string name="lg_preview_body">了解 Apple Park 的设计与历史，领略其独特的自然之美。</string>
+    <string name="lg_preview_architecture">建筑</string>
+    <string name="lg_preview_architecture_body">Apple Park 专为漫步与探索而建。创新的设计元素彰显了开放性及其与自然的联结。</string>
+    <string name="lg_preview_pond">池塘</string>
+    <string name="lg_preview_pond_body">这里树木环绕，水波拍岸，是园区最宁静的一隅。</string>
+    <string name="lg_preview_rainbow">彩虹</string>
+    <string name="lg_preview_rainbow_body">彩虹是 Apple Park 最具标志性的景观之一，每个看到的人都心怀喜悦。</string>
+    <string name="lg_preview_search">搜索</string>
+    <string name="lg_tint_caption">“透明”更通透，“色调”可增加不透明度，提升内容和控制项的对比度。</string>
+    <string name="lg_mode_clear">更透明</string>
+    <string name="lg_mode_balanced">默认</string>
+    <string name="lg_mode_tinted">色调更深</string>
+    <string name="lg_cd_back">返回</string>
+</resources>

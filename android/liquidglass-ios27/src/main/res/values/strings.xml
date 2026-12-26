@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lg_page_title">Liquid Glass</string>
+    <string name="lg_preview_headline">Welcome to Apple Park</string>
+    <string name="lg_preview_subtitle">Cupertino, California</string>
+    <string name="lg_preview_body">Explore the design and history of Apple Park, and take in its unique natural beauty.</string>
+    <string name="lg_preview_architecture">Architecture</string>
+    <string name="lg_preview_architecture_body">Apple Park was designed for walking and exploring. Its open spaces connect the buildings to the landscape around them.</string>
+    <string name="lg_preview_pond">The Pond</string>
+    <string name="lg_preview_pond_body">Surrounded by trees, with water lapping at the shore, the pond is one of the quietest corners of the park.</string>
+    <string name="lg_preview_rainbow">The Rainbow</string>
+    <string name="lg_preview_rainbow_body">The rainbow is one of the most recognizable sights at Apple Park. It brings joy to everyone who sees it.</string>
+    <string name="lg_preview_search">Search</string>
+    <string name="lg_tint_caption">Clear is more transparent, while Tinted increases opacity to improve contrast for content and controls.</string>
+    <string name="lg_mode_clear">More Transparent</string>
+    <string name="lg_mode_balanced">Default</string>
+    <string name="lg_mode_tinted">More Tinted</string>
+    <string name="lg_cd_back">Back</string>
+</resources>

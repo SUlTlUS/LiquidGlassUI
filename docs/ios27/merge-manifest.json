@@ -1464,10 +1464,10 @@
     {
       "path": "android/sample/src/main/java/dev/liquidglass/sample/IphoneExamples.kt",
       "baselineSha256": "130bfb57943198883f349dba6b1d34d4ca1e7670066ce0884fc091a249703d83",
-      "mergedSha256": "6b723ac0be648f27213881c38d14cc666bedbb072c02f3b5798fbc049d0c6ebb",
+      "mergedSha256": "8b5d6a0c7dcbc4d662e420c9953a8b6f8ab1df2c3846d7aa5f18d814819742c3",
       "beforeLibraryApiSha256": "9cdc53856d145051d7baa3c378bcdf6720d766d3a58818dfc7f352ae0919fde9",
       "libraryApiReview": "docs/component-library-changes.json",
-      "latestReview": "Remove ColorOS 17 catalog and route to decouple android/sample from COUI/.",
+      "latestReview": "Add Liquid Glass appearance page route to IphoneExamples catalog.",
       "beforeCouiExtractionSha256": "802a287e0f1abfb782a3b7a45dd5ac25b00470e0069619651a603c510a265422"
     },
     {

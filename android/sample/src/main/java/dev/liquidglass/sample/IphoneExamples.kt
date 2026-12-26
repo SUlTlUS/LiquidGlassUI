@@ -81,6 +81,10 @@ internal const val ListeningModeExampleKey = "listening-mode"
 private val ListeningModeExampleEntry = IphoneExample(
     ListeningModeExampleKey, "Listening Mode", "四档听音模式", "",
 )
+internal const val LiquidGlassAppearanceExampleKey = "liquid-glass-appearance"
+private val LiquidGlassAppearanceExampleEntry = IphoneExample(
+    LiquidGlassAppearanceExampleKey, "Liquid Glass", "液态玻璃外观", "",
+)
 private val Ios27MechanismExamples = Ios27MechanismExample.entries.map {
     IphoneExample(it.key, if (it == Ios27MechanismExample.Menu) "Menus" else "通用演示", it.title, "")
 }
@@ -298,7 +302,7 @@ private fun IphoneExamplesMiuix(
                     )
                 }
             }.filterNot { it.category in HiddenPhoneExampleCategories || it.category == "Tab Bar" } + MeloXTabBarExampleEntry + ListeningModeExampleEntry +
-                Ios27MechanismExamples
+                LiquidGlassAppearanceExampleEntry + Ios27MechanismExamples
         }
     }
 
@@ -317,7 +321,7 @@ private fun IphoneExamplesMiuix(
         buildList<IphoneRoute> {
             add(IphoneRoute.Root)
             if (initialEntry != null) {
-                if (initialEntry.key !in setOf(ListeningModeExampleKey, MeloXTabBarExampleKey)) {
+                if (initialEntry.key !in setOf(ListeningModeExampleKey, MeloXTabBarExampleKey, LiquidGlassAppearanceExampleKey)) {
                     add(IphoneRoute.Category(initialEntry.category))
                 }
                 add(IphoneRoute.Example(initialEntry.key))
@@ -366,6 +370,7 @@ private fun IphoneExamplesMiuix(
                         onSecondaryStateChanged(true)
                         backStack.add(when (name) {
                             "Listening Mode" -> IphoneRoute.Example(ListeningModeExampleKey)
+                            "Liquid Glass" -> IphoneRoute.Example(LiquidGlassAppearanceExampleKey)
                             "Tab Bar" -> IphoneRoute.Example(MeloXTabBarExampleKey)
                             else -> IphoneRoute.Category(name)
                         })
@@ -400,6 +405,8 @@ private fun IphoneExamplesMiuix(
                 MeloXTabBarExamplePage(onBack = popBack)
             } else if (entry?.key == ListeningModeExampleKey) {
                 SampleGlassTheme(GlassStandard.Ios26) { ListeningModeExamplePage(onBack = popBack) }
+            } else if (entry?.key == LiquidGlassAppearanceExampleKey) {
+                LiquidGlassAppearanceExamplePage(onBack = popBack)
             } else if (entry != null) {
                 Ios27ExampleContent(
                     spec = Ios27ExampleSpec(
@@ -598,7 +605,7 @@ private fun IphoneRootBackPreview(
     val pageBackdrop = rootBackdrop ?: rememberExamplePageBackdrop(colors.page)
     val categories = entries.groupBy { it.category }
     val categoryGroups = listOf(
-        listOf("通用演示"),
+        listOf("通用演示", "Liquid Glass"),
         listOf(
             "Toolbars - Top",
             "Toolbars - Bottom",
