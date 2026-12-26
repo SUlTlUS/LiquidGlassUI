@@ -4834,9 +4834,10 @@
     {
       "path": "backdrop/DrawBackdropModifier.kt",
       "baseline": "2f1d48fce46d7b23e5360a8bcf4541f4598444229e50b2e4897e97b23718cf89",
-      "merged": "6461058b6c0f60d0f403cbe77554f8dec18aadd29c492600d28182bd8d82b1dd",
+      "merged": "91397782a5c9cc4cf6fb448b3b18177b2f8da728ef7de83aa0500f1e8e08cb99",
+      "beforeOpticalOverridesSha256": "6461058b6c0f60d0f403cbe77554f8dec18aadd29c492600d28182bd8d82b1dd",
       "beforeDockEdgeChange": "9acc0d8e8bcf7729c5018aebb635c19a56385b092a4a818444ea94b49c7134e9",
-      "reason": "Deep cleanup: shared button math, shared damped motion and press highlight, unreachable pre-33 branches and unused sample functions removed",
+      "reason": "Commit 51a2ddd: call invalidateDraw() in invalidateDrawCache() so backdrop draw invalidation triggers redraws. Previously: Deep cleanup: shared button math, shared damped motion and press highlight, unreachable pre-33 branches and unused sample functions removed",
       "buttonContourDecoupleReview": "docs/button-contour-decouple-changes.json",
       "notes": "docs/deep-cleanup-changes.json",
       "beforeDeepCleanupSha256": "76b2733ca66b8e56b825a9237e134a2ce91787fbaad95ae243f2e319a0287a11"
