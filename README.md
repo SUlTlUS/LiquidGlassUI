@@ -10,7 +10,7 @@
   </a>
   <img src="https://img.shields.io/badge/Platform-Android%2013%2B%20%7C%20Flutter-0A84FF?style=flat-square" alt="Platform" />
   <a href="LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT--NC-orange?style=flat-square" alt="License" />
+    <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="License" />
   </a>
   <a href="https://github.com/SUlTlUS/LiquidGlassUI/stargazers">
     <img src="https://img.shields.io/github/stars/SUlTlUS/LiquidGlassUI?style=flat-square" alt="Stars" />
@@ -103,18 +103,39 @@ LiquidGlass UI 仍在持续打磨与演进。如果你在体验过程中有新�
 
 ## 📄 开源许可
 
-本项目原创代码及整体内容采用 **[MIT Non-Commercial License (MIT-NC)](LICENSE)**：
+本仓库整体及合并分发产物采用 **[GNU General Public License v3.0 (GPL-3.0)](LICENSE)** 许可协议（因仓库包含并链接了 GPL-3.0 上游组件 FlClash 与 MeloX-Android，已移除原先与 GPL-3.0 不兼容的 MIT-NC 限制）。
 
-- 允许免费用于个人学习、学术研究、非营利开源项目与功能评估
-- **任何商业用途**（包括商业产品集成、付费或含广告应用、商业服务及企业内部商业部署）均需事先获得版权方书面授权
+### 模块许可边界
 
-仓库中部分子模块保留其各自引入的上游开源许可证（如 Apache-2.0 与 GPL-3.0）。在分发或二次发布时，请一并保留以下许可文件：
+| 模块 / 产物 | 独立许可证 | 说明 |
+| --- | --- | --- |
+| `:liquidglass` (`dev.liquidglass:liquidglass-core`) | **Apache-2.0** | 基于 `Kyant0/AndroidLiquidGlass` 修改，单独分发时适用 Apache-2.0 |
+| `:coui` (`dev.liquidglass:coui-native`) | **Apache-2.0** | ColorOS 17 系统组件声明式封装，独立于 GPL 模块 |
+| `:melox-tabbar` (`dev.liquidglass:liquidglass-navigation`) | **GPL-3.0** | 提取自 `lladlam/MeloX-Android` |
+| `:liquidglass-ios27` (`dev.liquidglass:liquidglass-ui`) | **GPL-3.0** | 移植自 `chen08209/FlClash`，并依赖 `:liquidglass` 与 `:melox-tabbar` |
+| `flutter/liquidglass_ui` | **GPL-3.0** | 移植自 `chen08209/FlClash` Flutter 引擎与组件 |
+| `:sample` 及整仓合并分发 | **GPL-3.0** | 含 GPL-3.0 组件的组合作品整体遵循 GPL-3.0 |
 
-- [项目主许可（MIT-NC）](LICENSE)
-- [Android UI 模块许可](android/liquidglass-ios27/LICENSE)
-- [导航模块许可](android/melox-tabbar/LICENSE)
-- [核心模块许可](android/liquidglass/src/main/resources/META-INF/liquidglass-core/LICENSE)
-- [Flutter 模块许可](flutter/liquidglass_ui/LICENSE)
+### 上游归属
+
+- **[Kyant0/AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass)** — Apache License 2.0（`:liquidglass` 核心渲染与组件基础）
+- **[chen08209/FlClash](https://github.com/chen08209/FlClash)** — GNU GPL-3.0（`:liquidglass-ios27` 与 `flutter/liquidglass_ui` 光学、动效与图标）
+- **[lladlam/MeloX-Android](https://github.com/lladlam/MeloX-Android)** — GNU GPL-3.0（`:melox-tabbar` 底部导航栏与迷你播放器）
+- **[miuix-kotlin-multiplatform/miuix](https://github.com/miuix-kotlin-multiplatform/miuix)** — Apache License 2.0（仅 `:sample` 示例应用导航 `miuix-nav-android`）
+- **[Flutter Engine](https://github.com/flutter/flutter)** — BSD-3-Clause（`FlutterRSuperellipse.kt` 圆角超椭圆拟合参考）
+- **[suqi8/coui](https://github.com/suqi8/coui)** — ColorOS / COUI 接口对照参考（`:coui` 模块）
+
+### 许可与声明文件
+
+在分发或二次发布时，请一并保留以下许可与声明文件：
+
+- [项目主许可（GPL-3.0）](LICENSE)
+- [归属声明（NOTICE）](NOTICE)
+- [第三方组件完整声明（THIRD_PARTY_NOTICES.md）](THIRD_PARTY_NOTICES.md)
+- [核心模块许可（Apache-2.0）](android/liquidglass/LICENSE) / [NOTICE](android/liquidglass/NOTICE)
+- [Android UI 模块许可（GPL-3.0）](android/liquidglass-ios27/LICENSE) / [NOTICE](android/liquidglass-ios27/NOTICE)
+- [导航模块许可（GPL-3.0）](android/melox-tabbar/LICENSE) / [AndroidLiquidGlass 许可](android/melox-tabbar/LICENSE-AndroidLiquidGlass)
+- [Flutter 模块许可（GPL-3.0）](flutter/liquidglass_ui/LICENSE) / [NOTICE](flutter/liquidglass_ui/NOTICE)
 
 ---
 

@@ -1,0 +1,60 @@
+LiquidGlass UI
+Copyright (C) 2026 LiquidGlassUI contributors
+
+This repository as a whole is licensed under the GNU General Public License v3.0
+(see LICENSE), because it incorporates and links GPL-3.0 upstream software.
+Individual standalone modules retain their respective licenses as noted below.
+
+================================================================================
+Third-Party Notices and Attributions
+================================================================================
+
+1. Kyant0/AndroidLiquidGlass
+   Repository: https://github.com/Kyant0/AndroidLiquidGlass
+   License: Apache License 2.0
+   Used in:
+     - android/liquidglass (dev.liquidglass:liquidglass-core, standalone Apache-2.0)
+     - Maven dependencies: io.github.kyant0:backdrop:2.0.1, io.github.kyant0:shapes:1.2.1
+   Modifications:
+     - Package refactored from com.zeaze.tianyinwallpaper.* to dev.liquidglass.*
+     - Adapted optical rendering, button/slider/toggle/tab components, and
+       highlighting APIs for LiquidGlassUI (2026).
+
+2. chen08209/FlClash
+   Repository: https://github.com/chen08209/FlClash
+   Upstream commit: 7fd417fb9a9a277c6a9339a8ac87f907df7c25f7
+   Copyright (C) 2024-2026 chen08209 and FlClash contributors
+   License: GNU General Public License v3.0 (GPL-3.0)
+   Used in:
+     - android/liquidglass-ios27 (dev.liquidglass:liquidglass-ui)
+     - flutter/liquidglass_ui (Dart sources & shaders/liquid_glass.frag)
+   Modifications:
+     - Ported and adapted to native Jetpack Compose / AGSL (:liquidglass-ios27)
+       and packaged into standalone Flutter library (flutter/liquidglass_ui) (2026).
+
+3. lladlam/MeloX-Android
+   Repository: https://github.com/lladlam/MeloX-Android
+   Upstream commit: 723aa764462386440b76aed5df362dadf63a096f
+   License: GNU General Public License v3.0 (GPL-3.0)
+   Used in:
+     - android/melox-tabbar (dev.liquidglass:liquidglass-navigation)
+   Modifications:
+     - Extracted bottom navigation chrome, mini player, and damped drag helpers
+       for LiquidGlassUI (2026).
+
+4. miuix-kotlin-multiplatform/miuix
+   Repository: https://github.com/miuix-kotlin-multiplatform/miuix
+   Dependency: top.yukonga.miuix.kmp:miuix-nav-android:0.9.4-rc01
+   License: Apache License 2.0
+   Used in:
+     - android/sample (example application navigation only; not bundled in library modules)
+
+5. Flutter Engine (round_superellipse_param.cc)
+   Repository: https://github.com/flutter/flutter
+   Copyright 2013 The Flutter Authors. All rights reserved.
+   License: BSD-3-Clause
+   Used in:
+     - android/liquidglass-ios27/src/main/java/dev/liquidglass/FlutterRSuperellipse.kt
+
+For complete provenance details, license texts, and modification summaries,
+see THIRD_PARTY_NOTICES.md.

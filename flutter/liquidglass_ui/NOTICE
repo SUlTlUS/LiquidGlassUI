@@ -1,0 +1,19 @@
+liquidglass_ui (Flutter)
+Copyright (C) 2026 LiquidGlassUI contributors
+
+This package is licensed under the GNU General Public License v3.0 (see LICENSE).
+
+Third-party attribution:
+
+  chen08209/FlClash
+  Repository: https://github.com/chen08209/FlClash
+  Upstream commit: 7fd417fb9a9a277c6a9339a8ac87f907df7c25f7
+  Copyright (C) 2024-2026 chen08209 and FlClash contributors
+  License: GNU General Public License v3.0 (GPL-3.0)
+
+Modifications (2026):
+  - Extracted and stripped FlClash business dependencies from liquid_glass.dart,
+    liquid_glass_capture.dart, shaders/liquid_glass.frag, goo.dart,
+    navigation_dock.dart, popup.dart, dialog.dart, switch.dart, and icons.
+  - Packaged as standalone Flutter library liquidglass_ui aligned with the
+    native Compose dev.liquidglass APIs.

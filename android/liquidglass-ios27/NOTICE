@@ -1,0 +1,29 @@
+liquidglass-ui (:liquidglass-ios27)
+Copyright (C) 2026 LiquidGlassUI contributors
+
+This module is licensed under the GNU General Public License v3.0 (see LICENSE).
+
+Third-party attributions:
+
+1. chen08209/FlClash
+   Repository: https://github.com/chen08209/FlClash
+   Upstream commit: 7fd417fb9a9a277c6a9339a8ac87f907df7c25f7
+   Copyright (C) 2024-2026 chen08209 and FlClash contributors
+   License: GNU General Public License v3.0 (GPL-3.0)
+   Notes: Ported and adapted to native Jetpack Compose / AGSL (2026).
+
+2. Flutter Engine (round_superellipse_param.cc)
+   Repository: https://github.com/flutter/flutter
+   Copyright 2013 The Flutter Authors. All rights reserved.
+   License: BSD-3-Clause
+   Notes: Used in dev/liquidglass/FlutterRSuperellipse.kt.
+
+3. Kyant0/AndroidLiquidGlass (via :liquidglass dependency)
+   Repository: https://github.com/Kyant0/AndroidLiquidGlass
+   Copyright 2025 Kyant
+   License: Apache License 2.0
+
+4. lladlam/MeloX-Android (via :melox-tabbar dependency)
+   Repository: https://github.com/lladlam/MeloX-Android
+   Upstream commit: 723aa764462386440b76aed5df362dadf63a096f
+   License: GNU General Public License v3.0 (GPL-3.0)

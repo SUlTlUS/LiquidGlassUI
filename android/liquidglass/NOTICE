@@ -1,0 +1,17 @@
+liquidglass-core (:liquidglass)
+Copyright (C) 2026 LiquidGlassUI contributors
+
+This module is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This module contains code derived from and depends on:
+
+  Kyant0/AndroidLiquidGlass
+  Repository: https://github.com/Kyant0/AndroidLiquidGlass
+  Copyright 2025 Kyant
+  License: Apache License 2.0
+  Dependencies: io.github.kyant0:backdrop:2.0.1, io.github.kyant0:shapes:1.2.1
+
+Modifications (2026):
+  - Package renamed to dev.liquidglass.* (including ui/commom -> ui/common).
+  - Adapted for LiquidGlassUI with optional surfaceLayerBlock/surfaceShape hooks,
+    button lighting/motion locals, and Sketch integration.
