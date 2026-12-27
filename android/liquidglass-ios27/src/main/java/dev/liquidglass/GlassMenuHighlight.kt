@@ -34,6 +34,8 @@ data class GlassMenuOpticalParams(
     val tintAlphaScale: Float = 1f,
     val refractionScale: Float = 1f,
     val bevelScale: Float = 1f,
+    val blurRadiusPx: Float? = null,
+    val tintLuma: Float? = null,
 )
 
 val LocalGlassMenuOpticalParams = staticCompositionLocalOf { GlassMenuOpticalParams() }

@@ -61,15 +61,16 @@ fun BackdropEffectScope.colorControls(
     contrast: Float = 1f,
     saturation: Float = 1f
 ) {
-    if (brightness == 0f && contrast == 1f && saturation == 1f) {
+    val resolved = saturationOverride ?: saturation
+    if (brightness == 0f && contrast == 1f && resolved == 1f) {
         return
     }
 
-    colorFilter(colorControlsColorFilter(brightness, contrast, saturation))
+    colorFilter(colorControlsColorFilter(brightness, contrast, resolved))
 }
 
 fun BackdropEffectScope.vibrancy() {
-    colorFilter(VibrantColorFilter)
+    if (saturationOverride == null) colorFilter(VibrantColorFilter) else colorControls()
 }
 
 private val VibrantColorFilter = colorControlsColorFilter(saturation = 1.5f)

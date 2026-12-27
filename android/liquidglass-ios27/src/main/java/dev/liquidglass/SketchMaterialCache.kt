@@ -36,6 +36,7 @@ internal class SketchMaterialCache {
         val direction: LayoutDirection,
         val menu: Boolean,
         val optical: GlassMenuOpticalParams = GlassMenuOpticalParams(),
+        val saturationOverride: Float?,
     )
     private data class Value(val effect: RenderEffect?, val padding: Float)
     private val filters = object : LinkedHashMap<Key, Value>(32, .75f, true) {
@@ -48,16 +49,15 @@ internal class SketchMaterialCache {
         radius: Float,
         optical: GlassMenuOpticalParams = GlassMenuOpticalParams(),
     ) = with(scope) {
-        val key = Key(size, radius, density, fontScale, layoutDirection, menu, optical)
+        val key = Key(size, radius, density, fontScale, layoutDirection, menu, optical, saturationOverride)
         val cached = filters[key]
         if (cached != null) {
             renderEffect = cached.effect
             padding = cached.padding
         } else {
-            val blurDp = ((if (menu) 12f else 2f) * optical.blurScale).coerceIn(0f, 36f)
-            if (blurDp > 0.05f) {
-                blur(blurDp * density)
-            }
+            val blurPx = optical.blurRadiusPx
+                ?: (((if (menu) 12f else 2f) * optical.blurScale).coerceIn(0f, 36f) * density)
+            if (blurPx > 0.05f) blur(blurPx)
             val lensH = ((if (menu) 24f else 12f) * optical.bevelScale).coerceIn(0f, 48f)
             val lensA = ((if (menu) 48f else 24f) * optical.refractionScale).coerceIn(0f, 80f)
             if (lensH > 0.5f && lensA > 0.05f) {

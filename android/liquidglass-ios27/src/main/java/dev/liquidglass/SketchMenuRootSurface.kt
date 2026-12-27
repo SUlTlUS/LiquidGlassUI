@@ -188,7 +188,11 @@ internal fun SketchMenuRootSurface(
                 }, highlight = null, shadow = null, onDrawSurface = {
                     val rawTint = geometry().material.tint
                     val scaledAlpha = (rawTint.alpha * menuOptical.tintAlphaScale).coerceIn(0f, 0.96f)
-                    if (tintSurface && scaledAlpha > 0f) drawRect(rawTint.copy(alpha = scaledAlpha))
+                    if (tintSurface && scaledAlpha > 0f) {
+                        val luma = menuOptical.tintLuma
+                        drawRect(if (luma == null) rawTint.copy(alpha = scaledAlpha)
+                            else rawTint.copy(red = luma, green = luma, blue = luma, alpha = scaledAlpha))
+                    }
                 }),
             ) {}
             if (rim != null) Canvas(Modifier.fillMaxSize()) {

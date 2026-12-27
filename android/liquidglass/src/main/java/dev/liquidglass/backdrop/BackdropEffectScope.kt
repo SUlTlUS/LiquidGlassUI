@@ -30,7 +30,11 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import com.kyant.backdrop.RuntimeShader
 
+/** Optional absolute saturation for glass effects in this subtree. */
+val LocalBackdropSaturation = androidx.compose.runtime.compositionLocalOf<Float?> { null }
+
 sealed interface BackdropEffectScope : Density, RuntimeShaderCache {
+    val saturationOverride: Float? get() = null
 
     val size: Size
 
@@ -45,6 +49,7 @@ sealed interface BackdropEffectScope : Density, RuntimeShaderCache {
 
 internal abstract class BackdropEffectScopeImpl : BackdropEffectScope, RuntimeShaderCache {
 
+    override var saturationOverride: Float? = null
     override var density: Float = 1f
     override var fontScale: Float = 1f
     override var size: Size = Size.Unspecified
@@ -87,6 +92,7 @@ internal abstract class BackdropEffectScopeImpl : BackdropEffectScope, RuntimeSh
     }
 
     fun reset() {
+        saturationOverride = null
         density = 1f
         fontScale = 1f
         size = Size.Unspecified
