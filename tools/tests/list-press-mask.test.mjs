@@ -6,6 +6,7 @@ const lib = 'android/liquidglass/src/main/java/dev/liquidglass/ios27/';
 const sample = 'android/sample/src/main/java/dev/liquidglass/sample/';
 
 test('separator drawing and its inset/thickness remain at the original position', () => {
+  assert.match(read(lib + 'Ios27Tokens.kt'), /const val SeparatorRenderHeight = 1f\b/);
   const lists = read(lib + 'Ios27Lists.kt');
   assert.match(lists, /drawRect\(color, topLeft = Offset\(inset, 0f\),\s*size = Size\(\(size.width - 2 \* inset\).coerceAtLeast\(0f\), Ios27Tokens.SeparatorRenderHeight.dp.toPx\(\)\)\)/);
   assert.match(lists, /listPressMaskEdges\(Ios27Tokens.SeparatorRenderHeight.dp, topSeparator, bottomSeparator\)/);

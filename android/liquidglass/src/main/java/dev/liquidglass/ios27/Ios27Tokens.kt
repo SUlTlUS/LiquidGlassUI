@@ -20,7 +20,7 @@ object Ios27Tokens {
     const val RowVerticalPadding = 11f
     const val SeparatorInset = 16f
     const val SeparatorHeight = 1f
-    const val SeparatorRenderHeight = 2f
+    const val SeparatorRenderHeight = 1f
     const val SectionHeaderHeight = 42f
     const val ProminentHeaderHeight = 45f
     const val ExtraProminentHeaderHeight = 48f

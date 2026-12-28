@@ -45,9 +45,7 @@ const dimensions = {
     RowVerticalPadding: s.components.listRow.paddingVertical,
     SeparatorInset: s.components.listRow.separatorInset,
     SeparatorHeight: s.components.listRow.separatorHeight,
-    // Figma's 1pt separator is rendered at the reference capture scale as a
-    // visibly stronger 2dp Android line. Keep this centralized for reuse.
-    SeparatorRenderHeight: s.components.listRow.separatorHeight * 2,
+    SeparatorRenderHeight: s.components.listRow.separatorHeight,
     SectionHeaderHeight: s.components.listRow.sectionHeaderNested,
     ProminentHeaderHeight: s.components.listRow.sectionHeaderProminent,
     ExtraProminentHeaderHeight: s.components.listRow.sectionHeaderExtraProminent,

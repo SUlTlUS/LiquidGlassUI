@@ -3270,6 +3270,14 @@
   ],
   "reviewedLegacyChanges": [
     {
+      "path": "android/liquidglass/src/main/java/dev/liquidglass/ios27/Ios27Tokens.kt",
+      "baselineSha256": "d2e418ac27bb9c0ff66d6f61f659ea4d12543934eb7c81f862b6d5921345503f",
+      "mergedSha256": "296f3e2f752060567ccb6f30f46a36c3d6f471d72b99cb6ad7ca1a6287cf72e3",
+      "date": "2026-12-28",
+      "authorization": "User requested the reference separator thickness in LiquidGlassUI.",
+      "reason": "Render Android list separators at the design thickness of 1dp."
+    },
+    {
       "path": "android/liquidglass/src/main/java/com/zeaze/tianyinwallpaper/catalog/components/LiquidBottomTabs.kt",
       "baselineSha256": "4c9c1530db1488c54f437888665a3c68dfbf88af0b6b25bd755e03a2c52681cb",
       "mergedSha256": "ac9402c3dd0ab075d51d782e80264fbb2ff387eda77c32e61fea02670f0d2a24",
